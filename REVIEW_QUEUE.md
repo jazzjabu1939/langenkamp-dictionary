@@ -25,6 +25,7 @@
 
 | Date | Item | Notes |
 |------|------|-------|
+| 2026-11-29 | **Meta** | Essay on the word *meta* and its adoption as a company name, written at Matthew's direction when the Meta / Llama Trust Cluster came up for review. Posted in full in Thea HQ General; Matthew changed one sentence (the brand strategist in front of an important client) and approved publication. Added to Strategic patterns in `topics.md`; reciprocal links from Meta AI and Naming. The cluster's two terms remain pending. |
 | 2026-11-28 | **Brain Rot**, **Learning Mode** | Hyacinth 3 / Teaching Memory Cluster. Two glossary entries drafted from the Anthropic education roundtable (*What does AI mean for education?*, December 2025), Oxford's 2024 Word of the Year notice, Anthropic's Claude for Education announcement, and Bastani et al. (*PNAS*, 2025). Posted in full in Thea HQ General; Matthew approved as written and asked for publication. Added to the Teaching section of `topics.md`; reciprocal See also links from Cognitive Outsourcing and Proof of Learning. |
 | 2026-11-21 | **Prompt Injection**, **Agency**, **Agent Maintenance**, **Context Lock-In**, **Open Skills**, **Simulacrum** | Six new entries from a fresh pass on the May candidate list, plus *Simulacrum* from the Nov 20 Copenhagen shoe / Gibson conversation. Matthew approved drafting and posting in one step ("Draft and post"). Candidate list triage: *Agent Owner's Card* already lives in Agent Ownership; *Loop of Loops* to be folded into Agentic Loop; *Simon Willison* covered inside Prompt Injection; newspaper, passing-name, and fragment candidates dropped. |
 | 2026-11-11 | **On Beginning as one text file** | Added `beginning/guide.txt` (whole guide in plain text, links made absolute, short notes for a helping AI) and root `llms.txt`. One pointer sentence each on the hub and Troubleshooting; page formatting unchanged per Matthew. **Maintenance:** after editing any On Beginning page, run `python3 scripts/build-beginning-txt.py` (`--check` verifies). |
@@ -129,6 +130,7 @@ The checklist below is the **authoritative active queue**. The detailed sections
 <!-- ACTIVE_REVIEW_QUEUE_START -->
 - [x] **Backup Performance Art** — published October 8, 2026 at `/entries/backup-performance-art/`. <!-- terms=1 added=2026-05-19 -->
 - [x] **Hyacinth 3 / Teaching Memory Cluster** — Brain Rot and Learning Mode published November 28, 2026 at `/entries/brain-rot/` and `/entries/learning-mode/`. <!-- terms=2 added=2026-05-18 -->
+- [x] **Meta (the word)** — published November 29, 2026 at `/entries/meta/`. <!-- terms=1 added=2026-11-29 -->
 - [ ] **Meta / Llama Trust Cluster** — 2 proposed terms: Open Weights, Closed Habits; World Model <!-- terms=2 added=2026-05-16 -->
 - [ ] **Sally (the Sovereignty Experiment)** — 1 proposed term <!-- terms=1 added=2026-05-10 -->
 - [ ] **Claudia / Multi-Agent Specialisation** — 1 proposed term <!-- terms=1 added=2026-05-10 -->
@@ -160,7 +162,9 @@ The checklist below is the **authoritative active queue**. The detailed sections
 - [ ] **The New Electricity** — AI as a general-purpose technology; Andrew Ng analogy referenced in the IBM video; source notes below <!-- terms=1 added=2026-10-12 -->
 <!-- ACTIVE_REVIEW_QUEUE_END -->
 
-**Updated November 28, 2026:** 28 review units covering 30 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). Brain Rot and Learning Mode were published November 28; the Prompt Injection line was checked off because that entry was published November 21.
+**Updated November 29, 2026:** 28 review units covering 30 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). *Meta (the word)* was added and published November 29 at Matthew's direction, when the Meta / Llama Trust Cluster came up for review; he asked for an essay on the word and corporate power. The cluster's two terms (Open Weights, Closed Habits; World Model) remain pending.
+
+**Earlier count, November 28, 2026:** 28 review units covering 30 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). Brain Rot and Learning Mode were published November 28; the Prompt Injection line was checked off because that entry was published November 21.
 
 **Earlier count, October 12, 2026:** 30 review units covering 33 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). Nine new terms and one existing-entry review unit were added from the IBM video conversation on October 12. Backup Performance Art was published October 8. The three remaining Neuroscience-AI terms were published September 13. *Invented Worlds* was merged into *Reality Contact* and the proposed *Biological Hallucination / Machine Hallucination* entry; *Reality Contact*, *Yann LeCun*, and *The Nine Tripod Cauldrons / 九鼎* were published as standalone entries; *Harness Engineering* was merged into the published *Harness* entry. Published, superseded, maintenance-only, and polish-only headings are not counted.
 

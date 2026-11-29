@@ -128,5 +128,6 @@ When naming an agent component, file, tool, sub-agent, or skill:
 
 ## Further reading
 
+- [Meta](/entries/meta/) — what happens to a common word when a very large company adopts it as a name.
 - [Zhengming (正名)](/entries/zhengming/) — the historical concern with proper names and roles, and our application to actual AI capabilities.
 - [Thea Fleet](/entries/thea-fleet/) — a current example of naming a bounded experimental project so collaborators can remember and communicate its scope.

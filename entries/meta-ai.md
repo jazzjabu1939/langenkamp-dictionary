@@ -4,7 +4,7 @@ kind: glossary
 title: "Meta AI"
 permalink: /entries/meta-ai/
 date: 2026-05-12
-last_revised: 2026-09-06
+last_revised: 2026-11-29
 summary: "Meta's overlapping AI research, model, and consumer-product efforts, including FAIR, the Meta AI assistant, and Llama."
 draft: false
 published: true
@@ -24,6 +24,7 @@ The attempted acquisition of *[Manus](/entries/manus/)* is a useful strategic ca
 
 ## See also
 
+- *[Meta](/entries/meta/)* — the word, and what the company took when it adopted it
 - *[Llama](/entries/llama/)*
 - *[Manus](/entries/manus/)*
 - *[Commercial Legibility](/entries/commercial-legibility/)*
