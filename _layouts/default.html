@@ -13,6 +13,13 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', '{{ site.google_analytics }}');
+      // Visitor probe: does the browser report itself as automated, and what time zone is its clock set to?
+      try {
+        var probeAuto = navigator.webdriver === true ? 'a1' : (navigator.webdriver === false ? 'a0' : 'ax');
+        var probeTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'unknown';
+        gtag('event', ('probe_' + probeAuto + '_' + probeTz.replace(/[^A-Za-z0-9]/g, '_')).slice(0, 40),
+             { probe_automated: probeAuto, probe_tz: probeTz });
+      } catch (e) {}
     </script>
     {% endif %}
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -674,6 +681,8 @@
           <div class="footer-row">
             <em>A personal, non-commercial site. Views are my own and do not represent the University of Massachusetts Amherst.</em>
           </div>
+          <!-- Not shown to readers; robots.txt forbids the target. A visit there is a crawler that follows links and ignores the rule. -->
+          <a href="{{ '/visitor-check/' | relative_url }}" rel="nofollow" tabindex="-1" aria-hidden="true" style="display:none">Visitor check</a>
         </div>
       </footer>
     </main>
