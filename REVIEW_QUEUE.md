@@ -131,7 +131,7 @@ The checklist below is the **authoritative active queue**. The detailed sections
 - [x] **Backup Performance Art** — published October 8, 2026 at `/entries/backup-performance-art/`. <!-- terms=1 added=2026-05-19 -->
 - [x] **Hyacinth 3 / Teaching Memory Cluster** — Brain Rot and Learning Mode published November 28, 2026 at `/entries/brain-rot/` and `/entries/learning-mode/`. <!-- terms=2 added=2026-05-18 -->
 - [x] **Meta (the word)** — published November 29, 2026 at `/entries/meta/`. <!-- terms=1 added=2026-11-29 -->
-- [ ] **Meta / Llama Trust Cluster** — 2 proposed terms: Open Weights, Closed Habits; World Model <!-- terms=2 added=2026-05-16 -->
+- [ ] **Open Weights, Closed Habits / World Model** — the 2 terms left from the Meta / Llama Trust Cluster (source notes under that heading below); renamed December 2, 2026 so the morning reminder does not read as the published Meta essay <!-- terms=2 added=2026-05-16 -->
 - [ ] **Sally (the Sovereignty Experiment)** — 1 proposed term <!-- terms=1 added=2026-05-10 -->
 - [ ] **Claudia / Multi-Agent Specialisation** — 1 proposed term <!-- terms=1 added=2026-05-10 -->
 - [ ] **Buy The Ticket, Take The Ride** — 1 proposed term <!-- terms=1 added=2026-05-10 -->
