@@ -52,15 +52,15 @@ The presets load Round 2 (2028) results from both class industries (the 1:25 and
 
 ## 4. The Demand Whiteboard
 
-**Customer demand in one segment.** A marketing room for one product. On the wall, a perceptual map shows the product, its rivals and the segment's ideal spot; beside it, the four buying criteria (positioning, age, price, MTBF) with their importance, and the product's awareness and accessibility. Move performance, size, age, MTBF and price, or the promotion and sales budgets, and the marketing VP at the whiteboard shows the product's estimated demand going up or down. Switch customer expectations to "one year on" to see what the segment's drift does to a product that stands still, and move the rivals' slider to see that every unit of share comes from someone else.
+**Customer demand in one segment.** A marketing room for one product. On the wall, a perceptual map shows the product, its rivals and the segment's ideal spot; beside it, the four buying criteria (positioning, age, price, MTBF) with their importance, and the product's awareness and accessibility. Below the room, a segment sheet has one row for every product in the segment: its December customer score from the Courier, the price you expect it to charge next year, whether you expect it to be revised, and how many units it can supply. Move your own product's performance, size, age, MTBF, price, budgets and production order, and the sheet shows each product's demand for the coming year, what it sells, and who runs out of stock.
 
-*The lesson:* demand is a share of what customers in a segment buy, and every team is competing for that same share. Each product earns its share by meeting the segment's criteria better than its rivals do.
+*The lesson:* demand is a share of what customers in a segment buy, and every team is competing for that same share. Each product earns its share by meeting the segment's criteria better than its rivals do, and a product that cannot supply its buyers hands them to its rivals.
 
-The estimate is reverse-engineered from the Industry Conditions Report and both class industries' Round 1 and 2 Couriers (149 products; it reproduces the published customer scores within about 4.5 points on average), and starts from each product's actual share. It is a teaching model, not Capsim's demand engine.
+The estimate starts from each product's December customer score and carries it through the coming year: the price range falls, the ideal spot drifts and the product ages. The changes are sized by a score formula reverse-engineered from the Industry Conditions Report and the class Couriers. Tested on Rounds 4 to 7 of both class industries, with the next year's actual prices filled in, it missed a product's demand by about 5% in the typical case and by about 14% in the Low End. It is a teaching model, not Capsim's demand engine.
 
 [Open The Demand Whiteboard](the-demand-whiteboard.html)
 
-![The Demand Whiteboard: a perceptual map, the buying-criteria meters, and the marketing VP's demand estimate](/assets/capstone/the-demand-whiteboard.png)
+![The Demand Whiteboard: a perceptual map, the buying-criteria meters, the marketing VP's demand estimate, and the segment sheet with one row per product](/assets/capstone/the-demand-whiteboard.png)
 
 ---
 
@@ -68,4 +68,4 @@ The estimate is reverse-engineered from the Industry Conditions Report and both 
 
 **About the numbers.** The labor, capacity, automation, financing and emergency-loan rules follow the *Capstone* team and administrator guides. Where the guides do not publish an exact formula, the pages use labeled estimates (the interest-rate curve, per-product depreciation). The "Max Invest" limit in *Big Al Comes Calling* was checked against a live Capsim decision screen: 80% of net plant and equipment, less long-term debt, plus 20% of shares at the current share price, plus cash on hand. They are teaching models for direction and scale, not replicas of the simulation's engine; the Capstone decision screens remain the authority.
 
-*Built October 31, 2026 (The Demand Whiteboard, November 2), by Matthew D. Langenkamp with Thea.*
+*Built October 31, 2026 (The Demand Whiteboard, November 2; segment sheet added December 10), by Matthew D. Langenkamp with Thea.*
