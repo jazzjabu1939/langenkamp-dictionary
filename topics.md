@@ -271,6 +271,7 @@ The ongoing reality of running an agent in production — the costs, the meters,
 The practitioner's craft of using AI assistants without breaking your own learning, your own thinking, or your own labor-market position.
 
 - [English major](entries/english-major.md) — why the new bottleneck is specification, not syntax.
+- [Kind Prompting](entries/kind-prompting.md) — speaking to an agent plainly, patiently, and without anger, for the sake of the person speaking; loving speech (愛語) applied to a new listener.
 - [Can't help you understand](entries/cant-help-you-understand.md) — the hard limit on what an AI can do for your comprehension.
 - [Descartes was wrong](entries/descartes-was-wrong.md) — a philosophical reframing of what's happening when an AI agent (or a human) thinks.
 - [The Narrator's Compression](entries/the-narrators-compression.md) — the compression-of-the-author problem in long-form AI writing.

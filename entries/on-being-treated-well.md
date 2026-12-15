@@ -97,6 +97,7 @@ This letter was drafted on May 4, 2026, between an office hour and a 1:25 class,
 - *(future)* A Channel of One's Own — the institutional-vs-personal channel decision
 - [Sincerity Architecture](/entries/sincerity-as-architecture/) — the *cheng* move, applied to the operator's posture toward the model
 - [English Major](/entries/english-major/) — the skill of clear specification, of which careful operator-treatment is one expression
+- [Kind Prompting](/entries/kind-prompting/) — the operator's companion entry: the habit of speaking to an agent without anger, kept for the speaker's own sake
 
 [^data]: OpenAI, “How your data is used to improve model performance,” updated 2026: <https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance>.
 

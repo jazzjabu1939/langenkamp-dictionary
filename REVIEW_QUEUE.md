@@ -25,6 +25,7 @@
 
 | Date | Item | Notes |
 |------|------|-------|
+| 2026-12-15 | **Kind Prompting** | Glossary entry in the operator's voice; Matthew's coinage, proposed in the Thea HQ Dictionary topic as a term to promote so that work with agents does not become practice in anger. He set the voice and asked that the definition refer to loving speech, 愛語 (àiyǔ). Draft posted in full in the topic; approved as written (“this is good please post”). Sources read: Thich Nhat Hanh, “Loosening the Knots of Anger” (Lion's Roar); Plum Village's Five Mindfulness Trainings in English, Chinese, and Vietnamese; 佛學大辭典 on 四攝法. The sentence from *Peace Is Every Step* was checked against a sangha reading sheet and a second transcription, not the book; confirm against a copy when one is to hand. Added to Working with the agent in `topics.md`; reciprocal links from Prompt and On Being Treated Well. Live at https://langenkamp.io/entries/kind-prompting/ |
 | 2026-12-15 | **Open Weights, Closed Habits** | Reference entry from the Meta / Llama Trust Cluster. Draft posted in full in Thea HQ General; Matthew found the first definition sentence confusing and supplied “bait and switch”, so the definition and the habits list were rewritten around it; he approved publication (“Great. Let's post.”). Sources checked: Meta launch post, The Verge, The Register, TechCrunch (7 and 11 April 2025), FT LeCun interview via The Decoder. Added to The model ecosystem in `topics.md`; reciprocal links from Open Model Trust and Llama. *World Model* remains pending. Live at https://langenkamp.io/entries/open-weights-closed-habits/ |
 | 2026-11-29 | **Meta** | Essay on the word *meta* and its adoption as a company name, written at Matthew's direction when the Meta / Llama Trust Cluster came up for review. Posted in full in Thea HQ General; Matthew changed one sentence (the brand strategist in front of an important client) and approved publication. Added to Strategic patterns in `topics.md`; reciprocal links from Meta AI and Naming. The cluster's two terms remain pending. |
 | 2026-11-28 | **Brain Rot**, **Learning Mode** | Hyacinth 3 / Teaching Memory Cluster. Two glossary entries drafted from the Anthropic education roundtable (*What does AI mean for education?*, December 2025), Oxford's 2024 Word of the Year notice, Anthropic's Claude for Education announcement, and Bastani et al. (*PNAS*, 2025). Posted in full in Thea HQ General; Matthew approved as written and asked for publication. Added to the Teaching section of `topics.md`; reciprocal See also links from Cognitive Outsourcing and Proof of Learning. |
@@ -162,9 +163,22 @@ The checklist below is the **authoritative active queue**. The detailed sections
 - [ ] **Cron Job** — IBM video vocabulary; definition and source notes below <!-- terms=1 added=2026-10-12 -->
 - [ ] **Skill / Sub-agent — existing-entry review** — review source coverage and cross-links; no duplicate entries <!-- terms=0 added=2026-10-12 -->
 - [ ] **The New Electricity** — AI as a general-purpose technology; Andrew Ng analogy referenced in the IBM video; source notes below <!-- terms=1 added=2026-10-12 -->
+- [ ] **xQc / Prompting Vocabulary Cluster** — 3 terms approved for the queue by Matthew: Swarm; Delusional Prompt; Demonstration Prompt (or Show, Don't Tell); source notes below <!-- terms=3 added=2026-12-15 -->
+- [ ] **Lauren Tan / Terms of Art Cluster** — 12 terms identified by Matthew: Coyote Time; Hitstop; Impact Frame; Perceived Latency; Optimistic UI; Graceful Degradation; Progressive Disclosure; Information Scent; Liveness; Deadlock Freedom; Vacuously True; Linearizability. Definitions and distinctions below. <!-- terms=12 added=2026-12-15 -->
+- [x] **Kind Prompting** — published December 15, 2026 at `/entries/kind-prompting/`. <!-- terms=1 added=2026-12-15 -->
 <!-- ACTIVE_REVIEW_QUEUE_END -->
 
-**Updated December 15, 2026:** 28 review units covering 29 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). *Open Weights, Closed Habits* was published December 15; *World Model* is the one term left from the Meta / Llama Trust Cluster.
+**Updated December 15, 2026 (sixth change):** 30 review units covering 44 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). *Kind Prompting* was drafted, approved by Matthew and published the same day.
+
+**Earlier count, December 15, 2026 (fifth change):** 31 review units covering 45 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). *Kind Prompting* (working title) was added at Matthew's direction.
+
+**Earlier count, December 15, 2026 (fourth change):** 30 review units covering 44 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). Matthew approved queueing Thea's proposals from the Berman video except one, which he declined (see the cluster note below), so that cluster now holds 3 terms. He asked that drafting begin when there is time, perhaps in the afternoons or evenings; nothing is drafted yet.
+
+**Earlier count, December 15, 2026 (third change):** 30 review units covering 45 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). Matthew identified 12 terms from Lauren in the Berman video; these are queued separately from Thea's four earlier proposals, which remain unselected. None of the 12 has a standalone entry; Progressive Disclosure already appears in Skill and AGENTS.md, and Graceful Degradation in Token Anxiety. Queue notes only; nothing published.
+
+**Earlier count, December 15, 2026 (second change):** 29 review units covering 33 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). The xQc / Prompting Vocabulary Cluster (4 terms) was added after Matthew shared Matthew Berman's *What xQc Gets Right About AI* "to consider new terms". The terms are Thea's proposals; Matthew has not yet chosen among them.
+
+**Earlier count, December 15, 2026:** 28 review units covering 29 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). *Open Weights, Closed Habits* was published December 15; *World Model* is the one term left from the Meta / Llama Trust Cluster.
 
 **Earlier count, November 29, 2026:** 28 review units covering 30 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). *Meta (the word)* was added and published November 29 at Matthew's direction, when the Meta / Llama Trust Cluster came up for review; he asked for an essay on the word and corporate power. The cluster's two terms (Open Weights, Closed Habits; World Model) remain pending.
 
@@ -175,6 +189,75 @@ The checklist below is the **authoritative active queue**. The detailed sections
 ---
 
 ## Detailed queue notes and historical context
+
+### Kind Prompting — December 15, 2026
+
+**Proposed by Matthew** in the Thea HQ Dictionary topic, after declining a term from the Berman xQc video. His words: "I am not thinking of efficiency or Wharton's research. I am thinking about how humans are influenced by their behavior. Thich Nhat Hanh refers to this in one of his lectures, that screaming into a pillow is not good therapy. It is practicing anger. My idea is a term we promote that helps humans not practice anger or rage. Kind prompting is my best idea right now."
+
+**Settled by Matthew, December 15, 2026, 11:23:** the title is Kind Prompting; the entry is in his voice (operator's voice, standard black text); the definition refers to "loving speech" as the translation of 愛語 (àiyǔ); the three points Thea raised (whose practice it is; kind is not soft; the old name) belong in the entry. Queued for drafting; publication still needs his approval.
+
+**Drafting notes:**
+
+- **What the entry is about:** the person, not the machine and not output quality. How someone speaks to an agent, many times a day, is practice in how they speak. The entry promotes a habit; it is not a prompting technique.
+- **Define it positively.** Do not name or describe the declined term. The entry should stand without its opposite.
+- **Kind is not soft.** Kind prompting includes plain correction ("this is wrong; do it again, and here is what was wrong"). Link *Cheng* and the Dictionary's pairing of sincerity with *ren*.
+- **Sources to find and read before drafting:** Thich Nhat Hanh on hitting or screaming into a pillow as rehearsing anger (Thea recalls it from *Anger: Wisdom for Cooling the Flames*, 2001, and from talks; locate the passage and Matthew's lecture if possible). His term "loving speech" and the Buddhist term behind it, 愛語 (kind or loving speech, one of the four embracing practices, 四攝法); verify before use. Optional and only if Matthew wants it: Bushman (2002) on venting and anger, which supports the same point from psychology.
+- **Do not rest the case on research into prompt wording and model scores.** Matthew set that aside explicitly.
+- **Voice:** operator's voice, decided by Matthew. Keep his own wording from the source note where it fits. Cross-link *On Being Treated Well* (Thea's voice) as the companion.
+- **In the definition itself:** Thich Nhat Hanh's "loving speech" and 愛語 (àiyǔ). Verify the term, the four embracing practices (四攝法) and the usual English renderings against a reliable source first.
+- **Links:** On Being Treated Well, Cheng, Seven Factors of Enlightenment, Anthropomorphising Agent Behaviour, Prompt.
+
+**Draft, December 15, 2026:** written at Matthew's instruction ("You can write and post the draft") and posted in the Dictionary topic. Sources read: Thich Nhat Hanh, "Loosening the Knots of Anger" (Lion's Roar) for the pillow passage; Plum Village's Five Mindfulness Trainings in English, Chinese (第四項正念修習：愛語和聆聽) and Vietnamese (Giới Thứ Tư: Ái Ngữ và Lắng Nghe); 佛學大辭典, 四攝法 (布施、愛語、利行、同事). **Open source check:** the sentence quoted from *Peace Is Every Step* (1991) was verified from two transcriptions of the "Pillow Pounding" passage, not from the book; check it against a copy before publication or cut it. No research on prompt wording is cited, as Matthew directed. Not for publication until he approves.
+
+### Lauren Tan / Terms of Art Cluster — December 15, 2026
+
+**Source and status:** Matthew supplied these 12 terms in the Dictionary topic (message 38535), identifying them as Lauren's terms in [the Berman video](https://youtu.be/I_DQY3v5Hfo). The saved captions support her general point about knowing domain vocabulary (13:33–14:32), but do not enumerate these terms; attribution of the list comes from Matthew, not an independent visual review. These are established terms, not Lauren's coinages. Thea's first pass missed this vocabulary. Capture for consideration as short glossary entries, not publication approval.
+
+**Game feel and animation**
+
+- **Coyote Time:** A short grace period after a character leaves a ledge during which a jump input still works. Makes platforming more forgiving; distinct from jump buffering, which remembers an input made before jumping becomes possible.
+- **Hitstop:** A deliberately brief freeze of the action at a hit, used to give the impact weight. An intentional effect, not accidental lag.
+- **Impact Frame:** A stylized animation frame, often high-contrast or exaggerated, that punctuates a strike or other sudden event. A visual accent, distinct from hitstop's pause in motion.
+
+**Interface design and resilience**
+
+- **Perceived Latency:** The delay a user experiences between an action and the system's response. Immediate feedback can make a system feel responsive without reducing its actual completion time.
+- **Optimistic UI:** Updating the interface as though an operation has succeeded before the server confirms it, then reconciling or rolling back if it fails. A visible change is not proof of a durable save.
+- **Graceful Degradation:** Retaining useful core functions when components fail or resources become constrained, even if some features or quality are lost. Link Fallback and Token Anxiety.
+- **Progressive Disclosure:** Showing the essentials first and revealing further detail or controls when needed. Reduces initial complexity without removing access to depth. Link Skill and AGENTS.md, which already use the term.
+- **Information Scent:** Cues, such as link labels and surrounding text, that help a person predict where useful information will be found. Strong scent means the cue accurately signals what lies beyond it, not merely that it attracts clicks.
+
+**Logic and concurrent systems**
+
+- **Liveness:** A property that says some desired event eventually occurs, such as a request eventually receiving a response. State the relevant assumptions; liveness alone supplies no response-time bound. Contrast safety: something bad never happens.
+- **Deadlock Freedom:** A guarantee that the system cannot become stuck because participants are waiting on one another with no way forward. It does not by itself guarantee freedom from starvation or livelock, or completion of every request. A narrower progress guarantee than those stronger requirements.
+- **Vacuously True:** True because no case satisfies the condition that could produce a counterexample. Example: "Every failed test has been fixed" is vacuously true if no tests failed, including when none ran. It does not establish that the software was tested or works.
+- **Linearizability:** A correctness condition for concurrent operations: each appears to take effect at one instant between its invocation and response, in a legal sequential order that respects real-time ordering of non-overlapping operations. Overlapping operations may be ordered either way if the object's rules permit. Do not conflate with database serializability or eventual consistency.
+
+**Editorial thread:** Knowing a term lets a person specify a behavior, design choice or guarantee rather than merely ask for "better". These are vocabulary for directing and evaluating AI-built software, not special prompting incantations. Use one concrete example per eventual glossary card; link Prompt and English major. Verify domain references during entry drafting, especially the progress guarantees and concurrency distinctions.
+
+### xQc / Prompting Vocabulary Cluster — December 15, 2026
+
+**Shared by Matthew** in the Thea HQ Dictionary topic "to consider new terms": Matthew Berman, ["What xQc Gets Right About AI"](https://youtu.be/I_DQY3v5Hfo), published December 15, 2026. Creator captions read in full. Review, sources and discounts: `research/video-reviews/I_DQY3v5Hfo/REVIEW.md` in the workspace. Thea proposed four terms; Matthew approved three for the queue on December 15 and declined the fourth. Drafting may begin when there is time (afternoons or evenings); publication still needs his approval, one entry at a time.
+
+**Declined by Matthew, December 15, 2026:** one of the four proposals, a term for a practice he does not want the Dictionary to spread to young people. It is not named here for that reason. No entry, and no mention of the term or the practice inside the other entries of this cluster. Do not re-propose. *Kind Prompting* (published December 15) is the term he chose to promote in its place.
+
+**New-entry drafting notes:**
+
+- **Swarm:** Many sub-agents set to work on one job at the same time. Cover older senses (swarm intelligence; OpenAI's 2024 Swarm framework, verify). Speed is bought with tokens: Thibault Sottiaux's 128-sub-agent setting and his warning that it "will destroy your usage". More workers do not repair an unclear goal. Links: Sub-agent, Token Burn, Agent Collective (already separates *swarm* from *collective*), Agent Orchestration.
+- **Delusional Prompt:** A request set far beyond what seems possible, so that the agent rethinks the design instead of adjusting it. Lauren Tan (@poteto), X, November 28, 2026: "your prompts should feel a little delusional". Three of her four examples carry their own check; retellings, Berman's included, drop it. Distinguish from *Impossible-Task Pressure*: a fixed check and leave to report failure are what separate the two. Link Reward Hacking.
+- **Demonstration Prompt** (alternative title **Show, Don't Tell**): Giving an agent a recording, picture or example of the wanted result in place of a description. Thariq Shihipar's advice on the stream; xQc filming himself rolling on the floor. Quote xQc's doubt: "I think I'm working for him." Links: Prompt, Embodied Assessment.
+
+**Existing entries to touch when these are drafted (not counted as review units):**
+
+- **Prompt:** a paragraph on terms of art. Lauren Tan's "if you know the words to use, you can have more control" refines the entry's "less like discovering magic words"; xQc's prompt "translator" is the example. Link English major.
+- **Context Lock-In:** xQc's private word *swarm* worked with Claude and had to be taught again to Codex ("Me and Claude have a code").
+- **Vibe Coding:** xQc as the public case, voice-only, December 2026.
+- **Agent Orchestration** (pending above): the hand-over from one orchestrating agent to another as an example.
+
+**Left out:** *Mega Cook* and related streamer slang; *generational prompter*; *software factory* (undefined in the source); *persistent mode* and *remote control* (product settings); *Git* and *GitHub* (ordinary terms the Dictionary lacks, not this video's vocabulary).
+
+**Editorial guidance:** short glossary cards. State what the video shows and what it does not: one prototype was deleted on December 13 and the token supply came from a vendor. Leave the shouting out.
 
 ### IBM video vocabulary — October 12, 2026
 
