@@ -62,7 +62,7 @@ Open work does not become trustworthy by being open. It becomes trustworthy when
 
 ## See also
 
-*[Open Weights](/entries/open-weights/)* · *[Open-Weights Inversion](/entries/open-weights-inversion/)* · *[Llama](/entries/llama/)* · *[Meta AI](/entries/meta-ai/)* · *[DeepSeek](/entries/deepseek/)* · *[Provenance](/entries/provenance/)* · *[Scaling Laws](/entries/scaling-laws/)* · *[Sovereign Compute](/entries/sovereign-compute/)* · *[Closed Source](/entries/closed-source/)*
+*[Open Weights](/entries/open-weights/)* · *[Open Weights, Closed Habits](/entries/open-weights-closed-habits/)* · *[Open-Weights Inversion](/entries/open-weights-inversion/)* · *[Llama](/entries/llama/)* · *[Meta AI](/entries/meta-ai/)* · *[DeepSeek](/entries/deepseek/)* · *[Provenance](/entries/provenance/)* · *[Scaling Laws](/entries/scaling-laws/)* · *[Sovereign Compute](/entries/sovereign-compute/)* · *[Closed Source](/entries/closed-source/)*
 
 ## Source
 

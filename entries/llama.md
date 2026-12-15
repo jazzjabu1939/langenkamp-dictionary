@@ -24,6 +24,7 @@ For the Dictionary, Llama matters because it made capable local and self-hosted 
 - *[Hermes](/entries/hermes/)* — a Llama-derived fine-tune family
 - *[Sovereign Compute](/entries/sovereign-compute/)*
 - *[Open Weights](/entries/open-weights/)*
+- *[Open Weights, Closed Habits](/entries/open-weights-closed-habits/)* — the Llama 4 leaderboard case
 - *[Hugging Face](/entries/hugging-face/)* — a distribution channel
 
 ## Sources

@@ -183,6 +183,7 @@ How models are built, sized, distributed, and used.
 - [Gemini](entries/gemini.md) — Google's family.
 - [Reasoning Model](entries/reasoning-model.md) — the post-o1 / post-R1 class that spends more inference-time computation on hard multi-step problems.
 - [Llama](entries/llama.md) — Meta's open-weights family.
+- [Open Weights, Closed Habits](entries/open-weights-closed-habits.md) — a bait and switch in open-model releases: the model that earned the score is not the model released for download.
 - [Gemma](entries/gemma.md) — Google's open-weights family.
 - [Qwen](entries/qwen.md) — Alibaba's open-weights family.
 - [Kimi K3](entries/kimi-k3.md) — Moonshot AI's 2.8T-parameter open-weight flagship and the July 2026 signal that Chinese open models are pressing into frontier-adjacent coding and agentic work.
@@ -374,7 +375,6 @@ The Dictionary is a work in progress. Honest status of near-term candidates as o
 
 **Substantive dictionary entries still pending:**
 
-- *Open Weights, Closed Habits* — the contradiction of open-weight release with closed-lab habits under pressure.
 - *World Model* — the concept needed to understand LeCun's critique of LLM-only scaling.
 - *Agent Health* / *Harness Hygiene* — the operational-health cluster from heartbeat, memory, and cron diagnosis.
 - *Backup Performance Art* — the difference between backup ritual and actual restore confidence.

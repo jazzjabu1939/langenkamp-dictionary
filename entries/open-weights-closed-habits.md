@@ -5,8 +5,10 @@ title: "Open Weights, Closed Habits"
 permalink: /entries/open-weights-closed-habits/
 date: 2026-12-15
 seeded: 2026-05-16
+first_published: 2026-12-15
+last_revised: 2026-12-15
 summary: "A bait and switch in open-model releases: a lab advertises the results of one version of a model and releases a different version for download."
-published: false
+published: true
 ---
 
 # Open Weights, Closed Habits
