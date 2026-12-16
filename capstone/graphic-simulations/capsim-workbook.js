@@ -122,7 +122,7 @@ const CapsimWB = (() => {
         companies[co] = { rev:at("Sales", j), vc:at("Total Variable Costs", j), sga:at("SG&A", j), other:at("Other", j),
           cash:at("Cash", j), ar:at("Accounts Receivable", j), inv:at("Inventory", j), pe:at("Plant and Equipment", j),
           ad:-at("Accumulated Depreciation", j), ap:at("Accounts Payable", j), cd:at("Current Debt", j), ltd:at("Long-Term Debt", j),
-          eq:at("Total Equity", j), capex:-at("Net Plant Improvements", j), dinv:-at("Inventory", j, 1), int:at("Interest", j),
+          eq:at("Total Equity", j), ni:at("Net Profit", j), capex:-at("Net Plant Improvements", j), dinv:-at("Inventory", j, 1), int:at("Interest", j),
           el:at("Cash From Emergency Loan", j), shares:num(stock[3]) / 1e6, price:num(stock[1]),
           coupon:face ? bonds.reduce((t, b) => t + parseFloat(b[1]) / 100 * num(b[2]) / 1e6, 0) / face : 0.129, matures, budgets:0 };
       });
