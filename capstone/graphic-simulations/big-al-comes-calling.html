@@ -84,6 +84,9 @@
     <div class="row"><label>New bonds requested</label><input type="range" id="bondR" min="0" max="80" step="0.5"><input type="number" id="bond" step="0.5"></div>
     <div class="row"><label>Renew bank loan on Jan 1?</label><select id="roll"><option value="1">Yes, up to the bank limit</option><option value="0">No, repay from cash</option></select><span></span></div>
     <div class="row"><label>Issue stock?</label><select id="stock"><option value="0">No</option><option value="1">Yes, the 20% maximum</option></select><span></span></div>
+    <div class="row"><label>Dividend ($ a share)</label><input type="range" id="dpsR" min="0" max="30" step="0.25"><input type="number" id="dps" step="0.25"></div>
+    <div class="row"><label>Stock buyback requested</label><input type="range" id="buyR" min="0" max="30" step="0.5"><input type="number" id="buy" step="0.5"></div>
+    <div class="note" id="payNote" style="margin:-2px 0 6px"></div>
     <div class="row"><label>Bond limit based on</label><select id="basis"><option value="net">Net plant (as in Capsim)</option><option value="gross">Gross plant</option></select><span></span></div>
     <div class="note" id="startNote"></div>
   </div>
@@ -100,14 +103,18 @@
         <li>The bank will re-lend up to 75% of receivables plus 15% of last year's labor and material, plus 20%.</li>
         <li>Bonds: up to 80% of plant (net of depreciation) minus the bonds you already have, at the bank rate + 1.4%.</li>
         <li>Stock: up to 20% more shares at today's price, less a 5% fee.</li>
+        <li>Dividend: a dollar amount per share, paid on the shares outstanding at the end of the year. Capstone's Finance screen stops at last year's earnings per share, or at $1.00 if that is higher.</li>
+        <li>Stock buyback: up to 5% of your shares at last year's closing price, or your total equity if that is less, plus a 1.5% fee. The shares bought are retired.</li>
+        <li>Neither payout is checked against your cash. Pay out more than you have and the cash runs out like any other shortfall.</li>
         <li>If cash still falls short, Big Al covers the gap with an emergency loan at the bank rate <b>+ 7.5%</b>. It joins next year's current debt.</li>
         <li>Max Invest (what you may spend on plant) = 80% of net plant − long-term debt + 20% of shares × share price + cash.</li>
         <li id="maturesRule"></li>
       </ul>
-      <b>Leverage</b> is total assets divided by equity, as the Courier reports it. It is not debt divided by equity. Borrowing adds assets without adding equity, so leverage rises; a stock issue adds equity, so it falls; a loss shrinks equity, so it rises; repaying debt from cash shrinks assets, so it falls. In the class industries Capstone's scorecard gave full leverage points from 1.8 to 2.8 and fewer on either side: too little debt is marked down as well as too much. Click the line on your own scorecard to check. A profitable company that keeps its earnings drifts below the range, because equity grows faster than assets. In Capstone the ways back are a dividend or a stock buyback: each pays out cash and takes the same amount off equity, so leverage rises. This page does not model either yet. When equity reaches zero or less, the ratio turns negative and no longer means anything; the company owes more than it owns.
+      <b>Leverage</b> is total assets divided by equity, as the Courier reports it. It is not debt divided by equity. Borrowing adds assets without adding equity, so leverage rises; a stock issue adds equity, so it falls; a loss shrinks equity, so it rises; repaying debt from cash shrinks assets, so it falls. In the class industries Capstone's scorecard gave full leverage points from 1.8 to 2.8 and fewer on either side: too little debt is marked down as well as too much. Click the line on your own scorecard to check. A profitable company that keeps its earnings drifts below the range, because equity grows faster than assets. In Capstone the ways back are a dividend or a stock buyback: each pays out cash and takes the same amount off equity, so leverage rises. The dividend and buyback controls in your plan do this every year: cash, total assets and equity each fall by the amount paid, and a buyback also retires shares. When equity reaches zero or less, the ratio turns negative and no longer means anything; the company owes more than it owns.
       <details class="note"><summary>Simplifications and how the model was checked</summary>
         Bank rate = next year's prime (8% in Round 2) + up to 6% as debt/assets rises; existing bonds pay each company's actual coupons (about 12.6–13.0% in Round 2); taxes 35% (credited on losses, as in the Courier); receivable and payable days and share price held at the starting round's levels. Emergency-loan cost is shown before tax; "after tax" applies the 35% rate. The model does not count the knock-on effect of a larger debt load on next year's interest rate, so the true cost is somewhat higher.<br>
-        Checked against Andrews' Round 3 Capsim screens: Max Investments $12,408K (= 0.8 × $114,623K − $79,750K + 0.2 × 2,297K shares × $1.00); Borrow limit $48.6M (model $48.6M); bond limit $11.9M (model $11.9M); current-debt rate 12.9% (model 13.0%); bonds 14.3%.
+        Dividend and buyback: because share price is held at the starting level, the page does not show what a dividend, a buyback or an emergency loan does to the share price, and it prices and limits every buyback at that starting price (Capstone uses each year's closing price). Capstone shows the buyback limit in whole $100K, and so does the page. The dividend limit is where the slider on Capstone's Finance screen stopped in our practice runs; the guides do not state it. The page lets you issue and retire stock in the same year; we could not confirm that Capstone does. The 1.5% buyback fee is counted as an expense of the year. Capstone pays the dividend in four quarterly instalments; the page counts the year as a whole. Retiring bonds early is not modelled.<br>
+        Checked against Andrews' Round 3 Capsim screens: Max Investments $12,408K (= 0.8 × $114,623K − $79,750K + 0.2 × 2,297K shares × $1.00); Borrow limit $48.6M (model $48.6M); bond limit $11.9M (model $11.9M); current-debt rate 12.9% (model 13.0%); bonds 14.3%. Checked against a practice run's Courier: an $11.8M buyback at an $83.53 share price retired 141,266 shares (model 141,267), and an $11.00 dividend cost $29,776K, which is $11.00 on the 2,706,864 shares left at the end of the year.
       </details>
     </div>
   </div>
@@ -120,21 +127,21 @@
 // New rounds: use Load .xlsx (capsim-workbook.js reads the same fields).
 const BUILTIN = {
   CP137618: { label:"Round 2 (2028)", section:"1:25 MWF section", round:2, year:2028, prime:0.08, companies:{
-    Andrews:{ rev:151.193, vc:121.598, sga:30.256, other:23.037, cash:0, ar:31.067, inv:55.386, pe:170.16, ad:55.537, ap:26.823, cd:88.458, ltd:79.75, eq:6.044, shares:2.297, price:1, capex:26.49, dinv:15.587, int:23.393, el:44.908, coupon:0.1294, matures:{2030:13.9, 2032:20.85, 2037:18.9, 2038:26.1} },
-    Baldwin:{ rev:117.686, vc:75.41, sga:32.208, other:15.27, cash:0, ar:9.673, inv:17.996, pe:116.68, ad:42.565, ap:6.218, cd:2.955, ltd:48.45, eq:44.161, shares:2.306, price:2.92, capex:12.325, dinv:2.403, int:6.655, el:1.03, coupon:0.1298, matures:{2030:13.9, 2032:20.85, 2038:13.7} },
-    Chester:{ rev:127.339, vc:85.906, sga:29.107, other:18.92, cash:0, ar:10.466, inv:30.233, pe:152.3, ad:51.553, ap:7.837, cd:18.543, ltd:57.95, eq:57.115, shares:2.874, price:1, capex:38.1, dinv:13.071, int:9.943, el:11.593, coupon:0.1262, matures:{2030:13.9, 2032:20.85, 2037:18.9, 2038:4.3} },
-    Digby:{ rev:122.434, vc:93.328, sga:51.767, other:27.275, cash:0, ar:10.063, inv:140.636, pe:177.86, ad:58.337, ap:15.565, cd:188.271, ltd:79.15, eq:-12.765, shares:2.397, price:1, capex:31.66, dinv:111.768, int:41.369, el:181.321, coupon:0.1271, matures:{2030:13.9, 2032:20.85, 2037:18.9, 2038:25.5} },
-    Erie:{ rev:124.744, vc:85.097, sga:27.409, other:23.785, cash:0, ar:10.253, inv:83.77, pe:173.8, ad:53.44, ap:11.353, cd:104.486, ltd:79.35, eq:19.194, shares:2.193, price:1, capex:32.2, dinv:63.085, int:26.504, el:83.036, coupon:0.1271, matures:{2030:13.9, 2032:20.85, 2037:18.9, 2038:25.7} },
-    Ferris:{ rev:147.022, vc:101.92, sga:28.368, other:27.609, cash:4.868, ar:12.084, inv:14.959, pe:171.16, ad:52.085, ap:8.409, cd:29.05, ltd:77.85, eq:35.677, shares:2.641, price:1, capex:32.35, dinv:2.181, int:13.095, el:0, coupon:0.1264, matures:{2030:13.9, 2032:20.85, 2037:18.9, 2038:24.2} } } },
+    Andrews:{ rev:151.193, vc:121.598, sga:30.256, other:23.037, cash:0, ar:31.067, inv:55.386, pe:170.16, ad:55.537, ap:26.823, cd:88.458, ltd:79.75, eq:6.044, ni:-37.982, shares:2.297, price:1, capex:26.49, dinv:15.587, int:23.393, el:44.908, coupon:0.1294, matures:{2030:13.9, 2032:20.85, 2037:18.9, 2038:26.1} },
+    Baldwin:{ rev:117.686, vc:75.41, sga:32.208, other:15.27, cash:0, ar:9.673, inv:17.996, pe:116.68, ad:42.565, ap:6.218, cd:2.955, ltd:48.45, eq:44.161, ni:-12.764, shares:2.306, price:2.92, capex:12.325, dinv:2.403, int:6.655, el:1.03, coupon:0.1298, matures:{2030:13.9, 2032:20.85, 2038:13.7} },
+    Chester:{ rev:127.339, vc:85.906, sga:29.107, other:18.92, cash:0, ar:10.466, inv:30.233, pe:152.3, ad:51.553, ap:7.837, cd:18.543, ltd:57.95, eq:57.115, ni:-17.167, shares:2.874, price:1, capex:38.1, dinv:13.071, int:9.943, el:11.593, coupon:0.1262, matures:{2030:13.9, 2032:20.85, 2037:18.9, 2038:4.3} },
+    Digby:{ rev:122.434, vc:93.328, sga:51.767, other:27.275, cash:0, ar:10.063, inv:140.636, pe:177.86, ad:58.337, ap:15.565, cd:188.271, ltd:79.15, eq:-12.765, ni:-66.587, shares:2.397, price:1, capex:31.66, dinv:111.768, int:41.369, el:181.321, coupon:0.1271, matures:{2030:13.9, 2032:20.85, 2037:18.9, 2038:25.5} },
+    Erie:{ rev:124.744, vc:85.097, sga:27.409, other:23.785, cash:0, ar:10.253, inv:83.77, pe:173.8, ad:53.44, ap:11.353, cd:104.486, ltd:79.35, eq:19.194, ni:-31.914, shares:2.193, price:1, capex:32.2, dinv:63.085, int:26.504, el:83.036, coupon:0.1271, matures:{2030:13.9, 2032:20.85, 2037:18.9, 2038:25.7} },
+    Ferris:{ rev:147.022, vc:101.92, sga:28.368, other:27.609, cash:4.868, ar:12.084, inv:14.959, pe:171.16, ad:52.085, ap:8.409, cd:29.05, ltd:77.85, eq:35.677, ni:-22.529, shares:2.641, price:1, capex:32.35, dinv:2.181, int:13.095, el:0, coupon:0.1264, matures:{2030:13.9, 2032:20.85, 2037:18.9, 2038:24.2} } } },
   CP137617: { label:"Round 2 (2028)", section:"2:30 MW section", round:2, year:2028, prime:0.08, companies:{
-    Andrews:{ rev:144.942, vc:95.119, sga:31.196, other:14.33, cash:4.621, ar:11.913, inv:24.311, pe:148.9, ad:52.02, ap:8.928, cd:6.95, ltd:75.15, eq:46.697, shares:2.397, price:2.81, capex:12.715, dinv:16.417, int:10.166, el:0, coupon:0.1253, matures:{2030:13.9, 2032:20.85, 2037:18.9, 2038:21.5} },
-    Baldwin:{ rev:146.656, vc:97.546, sga:35.981, other:13.297, cash:3.353, ar:12.054, inv:15.687, pe:126.5, ad:49.3, ap:7.978, cd:6.95, ltd:56.75, eq:36.615, shares:2.146, price:1, capex:2.49, dinv:1.403, int:8.02, el:0, coupon:0.128, matures:{2030:13.9, 2032:20.85, 2037:10, 2038:12} },
-    Chester:{ rev:135.026, vc:85.267, sga:27.589, other:22.24, cash:18.175, ar:11.098, inv:9.936, pe:145.14, ad:46.069, ap:6.153, cd:24.75, ltd:57.05, eq:50.328, shares:2.484, price:4.41, capex:36.14, dinv:-9.219, int:9.58, el:0, coupon:0.1254, matures:{2030:13.9, 2032:20.85, 2038:22.3} },
-    Digby:{ rev:140.995, vc:99.122, sga:24.803, other:21.38, cash:0, ar:11.589, inv:67.828, pe:144.6, ad:48.227, ap:10.796, cd:80.357, ltd:59.35, eq:25.287, shares:2.234, price:1, capex:21.6, dinv:40.365, int:20.568, el:71.007, coupon:0.1272, matures:{2030:13.9, 2032:20.85, 2037:17, 2038:7.6} },
-    Erie:{ rev:86.205, vc:61.677, sga:19.082, other:7.4, cash:0, ar:6.613, inv:34.469, pe:130.4, ad:54.987, ap:6.19, cd:32.91, ltd:36.75, eq:40.646, shares:2.292, price:1, capex:-0, dinv:7.008, int:9.906, el:25.96, coupon:0.1329, matures:{2030:13.9, 2032:20.85, 2037:2} },
-    Ferris:{ rev:121.777, vc:78.481, sga:24.071, other:21.295, cash:21.292, ar:10.009, inv:8.803, pe:109.4, ad:41.987, ap:5.04, cd:6.95, ltd:46.75, eq:48.778, shares:2.397, price:5.5, capex:-0.165, dinv:-16.105, int:6.742, el:0, coupon:0.1286, matures:{2030:13.9, 2032:20.85, 2037:12} },
-    Garrett:{ rev:124.828, vc:82.683, sga:25.186, other:21.81, cash:7.847, ar:10.26, inv:17.616, pe:139.9, ad:53.58, ap:5.794, cd:6.95, ltd:65.55, eq:43.749, shares:2.518, price:1, capex:13.6, dinv:-10.08, int:9.24, el:0, coupon:0.1293, matures:{2030:13.9, 2032:20.85, 2038:30.8} },
-    Harper:{ rev:153.053, vc:105.616, sga:26.968, other:23.765, cash:0, ar:12.58, inv:63.898, pe:156.8, ad:52.847, ap:10.999, cd:69.086, ltd:73.55, eq:26.797, shares:2.631, price:1, capex:22.4, dinv:35.873, int:20.856, el:62.136, coupon:0.1283, matures:{2030:13.9, 2032:20.85, 2037:16.8, 2038:22} } } }
+    Andrews:{ rev:144.942, vc:95.119, sga:31.196, other:14.33, cash:4.621, ar:11.913, inv:24.311, pe:148.9, ad:52.02, ap:8.928, cd:6.95, ltd:75.15, eq:46.697, ni:-10.267, shares:2.397, price:2.81, capex:12.715, dinv:16.417, int:10.166, el:0, coupon:0.1253, matures:{2030:13.9, 2032:20.85, 2037:18.9, 2038:21.5} },
+    Baldwin:{ rev:146.656, vc:97.546, sga:35.981, other:13.297, cash:3.353, ar:12.054, inv:15.687, pe:126.5, ad:49.3, ap:7.978, cd:6.95, ltd:56.75, eq:36.615, ni:-10.804, shares:2.146, price:1, capex:2.49, dinv:1.403, int:8.02, el:0, coupon:0.128, matures:{2030:13.9, 2032:20.85, 2037:10, 2038:12} },
+    Chester:{ rev:135.026, vc:85.267, sga:27.589, other:22.24, cash:18.175, ar:11.098, inv:9.936, pe:145.14, ad:46.069, ap:6.153, cd:24.75, ltd:57.05, eq:50.328, ni:-11.8, shares:2.484, price:4.41, capex:36.14, dinv:-9.219, int:9.58, el:0, coupon:0.1254, matures:{2030:13.9, 2032:20.85, 2038:22.3} },
+    Digby:{ rev:140.995, vc:99.122, sga:24.803, other:21.38, cash:0, ar:11.589, inv:67.828, pe:144.6, ad:48.227, ap:10.796, cd:80.357, ltd:59.35, eq:25.287, ni:-22.436, shares:2.234, price:1, capex:21.6, dinv:40.365, int:20.568, el:71.007, coupon:0.1272, matures:{2030:13.9, 2032:20.85, 2037:17, 2038:7.6} },
+    Erie:{ rev:86.205, vc:61.677, sga:19.082, other:7.4, cash:0, ar:6.613, inv:34.469, pe:130.4, ad:54.987, ap:6.19, cd:32.91, ltd:36.75, eq:40.646, ni:-13.36, shares:2.292, price:1, capex:-0, dinv:7.008, int:9.906, el:25.96, coupon:0.1329, matures:{2030:13.9, 2032:20.85, 2037:2} },
+    Ferris:{ rev:121.777, vc:78.481, sga:24.071, other:21.295, cash:21.292, ar:10.009, inv:8.803, pe:109.4, ad:41.987, ap:5.04, cd:6.95, ltd:46.75, eq:48.778, ni:-10.079, shares:2.397, price:5.5, capex:-0.165, dinv:-16.105, int:6.742, el:0, coupon:0.1286, matures:{2030:13.9, 2032:20.85, 2037:12} },
+    Garrett:{ rev:124.828, vc:82.683, sga:25.186, other:21.81, cash:7.847, ar:10.26, inv:17.616, pe:139.9, ad:53.58, ap:5.794, cd:6.95, ltd:65.55, eq:43.749, ni:-15.222, shares:2.518, price:1, capex:13.6, dinv:-10.08, int:9.24, el:0, coupon:0.1293, matures:{2030:13.9, 2032:20.85, 2038:30.8} },
+    Harper:{ rev:153.053, vc:105.616, sga:26.968, other:23.765, cash:0, ar:12.58, inv:63.898, pe:156.8, ad:52.847, ap:10.999, cd:69.086, ltd:73.55, eq:26.797, ni:-22.494, shares:2.631, price:1, capex:22.4, dinv:35.873, int:20.856, el:62.136, coupon:0.1283, matures:{2030:13.9, 2032:20.85, 2037:16.8, 2038:22} } } }
 };
 const DATASETS = Object.entries(BUILTIN).map(([id, d]) => ({ id, ...d }));
 let DS = DATASETS[0], START = DS.companies, YEARS = [], PRIME = DS.prime;
@@ -170,18 +177,19 @@ function setDataset(di) {
   $("subData").textContent = `Rounds ${DS.round + 1}–${DS.round + 4} (${YEARS[0]}–${YEARS[3]}), starting from ${DS.label} results, Industry ${DS.id} (${DS.section})`;
   $("repeat").textContent = `Repeat Round ${DS.round}`;
   if (!START[team]) team = Object.keys(START)[0];
-  $("team").value = team; sel = 0; scenario("still");
+  $("team").value = team; sel = 0; noPayout(); scenario("still");
 }
 [0, 1, 2, 3].forEach(i => { const b = document.createElement("button"); b.onclick = () => { stop(); sel = i; render(); }; $("yearBtns").appendChild(b); });
 const play = document.createElement("button"); play.textContent = "▶ Play"; play.onclick = () => { stop(); sel = 0; render(); playing = setInterval(() => { if (sel < 3) { sel++; render(); } else stop(); }, 1800); }; $("yearBtns").appendChild(play);
 function stop() { if (playing) clearInterval(playing); playing = null; }
-const names = ["grow","cm","fix","dinv","capex","bond"];
+const names = ["grow","cm","fix","dinv","capex","bond","dps","buy"];
 names.forEach(n => { $(n).addEventListener("input", () => { $(n+"R").value = $(n).value; run(); }); $(n+"R").addEventListener("input", () => { $(n).value = $(n+"R").value; run(); }); });
 ["roll","stock","basis"].forEach(n => $(n).addEventListener("change", run));
-$("team").addEventListener("change", () => { team = $("team").value; scenario("still"); });
+$("team").addEventListener("change", () => { team = $("team").value; noPayout(); scenario("still"); });
 $("still").onclick = () => scenario("still"); $("repeat").onclick = () => scenario("repeat"); $("cleanup").onclick = () => scenario("cleanup");
 $("fsBtn").onclick = () => document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
 const setPair = (n, v) => { $(n).value = +(+v).toFixed(1); $(n+"R").value = v; };
+const noPayout = () => { setPair("dps", 0); setPair("buy", 0); };
 
 function scenario(kind) {
   const s = START[team], cm = (1 - s.vc / s.rev) * 100;
@@ -200,10 +208,19 @@ function scenario(kind) {
 function run() {
   const s = START[team];
   const A = { g: +$("grow").value / 100, cm: +$("cm").value / 100, fix: +$("fix").value, dinv: +$("dinv").value, capex: +$("capex").value,
-              bond: +$("bond").value, roll: $("roll").value === "1", stock: $("stock").value === "1", gross: $("basis").value === "gross" };
+              bond: +$("bond").value, roll: $("roll").value === "1", stock: $("stock").value === "1", gross: $("basis").value === "gross",
+              dps: Math.max(0, +$("dps").value), buy: Math.max(0, +$("buy").value) };
+  P = project(s, A);
+  // The same plan with no dividend and no buyback, to tell whether the payout is what brings Big Al in.
+  const base = A.dps || A.buy ? project(s, { ...A, dps: 0, buy: 0 }) : P;
+  P.forEach((p, i) => p.elNoPay = base[i].el);
+  render();
+}
+
+function project(s, A) {
   const arDays = s.ar / s.rev * 365, apDays = s.ap / s.vc * 365;
-  let st = { rev: s.rev, vc: s.vc, cash: s.cash, ar: s.ar, ap: s.ap, inv: s.inv, pe: s.pe, ad: s.ad, cd: s.cd, ltd: s.ltd, oldLtd: s.ltd, newLtdRate: 0, eq: s.eq, shares: s.shares, lm: s.vc - 0.12 * s.inv };
-  P = [];
+  let st = { rev: s.rev, vc: s.vc, cash: s.cash, ar: s.ar, ap: s.ap, inv: s.inv, pe: s.pe, ad: s.ad, cd: s.cd, ltd: s.ltd, oldLtd: s.ltd, newLtdRate: 0, eq: s.eq, shares: s.shares, eps: (s.ni || 0) / s.shares, lm: s.vc - 0.12 * s.inv };
+  const P = [];
   YEARS.forEach(yr => {
     const assets = st.cash + st.ar + st.inv + st.pe - st.ad;
     const da = assets > 0 ? (st.cd + st.ltd) / assets : 1.2;
@@ -217,19 +234,25 @@ function run() {
     const newBond = Math.min(A.bond, bondRoom) / 1.0;                 // face value; 5% fee expensed below
     const stockRoom = 0.2 * st.shares * s.price * 0.95;
     const newStock = A.stock ? stockRoom : 0;
+    // Buyback: up to 5% of shares at the share price (in whole $100K, as the Finance screen shows it) or total equity if less; 1.5% fee expensed below.
+    const buyRoom = Math.max(0, Math.min(Math.floor(0.5 * st.shares * s.price) / 10, st.eq));
+    const buy = Math.min(A.buy, buyRoom);
+    const shares = st.shares * (A.stock ? 1.2 : 1) - buy / s.price;
+    // Dividend: per share on year-end shares; the Finance screen stops at last year's EPS (to the cent below), or $1.00 if higher.
+    const dpsMax = Math.max(1, Math.floor(st.eps * 100) / 100), dps = Math.min(A.dps, dpsMax), div = dps * shares;
     const maxInvest = bondRoom + 0.2 * st.shares * s.price + Math.max(0, st.cash);
     const capex = Math.min(A.capex, maxInvest);
     const rev = st.rev * (1 + A.g), vc = rev * (1 - A.cm), dep = st.pe / 15;
     const dInv = Math.max(-st.inv, A.dinv);
     const ar = rev * arDays / 365, ap = vc * apDays / 365;
-    const ebit = rev - vc - dep - A.fix - 0.05 * newBond;
+    const ebit = rev - vc - dep - A.fix - 0.05 * newBond - 0.015 * buy;
     const baseInt = rate * newCD + s.coupon * st.oldLtd + st.newLtdRate + bondRate * newBond;
     let el = 0, ni = 0, intr = 0, cfo = 0, pre = 0;
     for (let k = 0; k < 40; k++) {
       intr = baseInt + el * (rate + PENALTY);
       const ebt = ebit - intr; ni = ebt * (1 - TAX);
       cfo = ni + dep - dInv - (ar - st.ar) + (ap - st.ap);
-      pre = st.cash + cfo - capex - cdDue + newCD + newBond + newStock;
+      pre = st.cash + cfo - capex - cdDue + newCD + newBond + newStock - div - buy;
       const elNew = Math.max(0, -pre);
       if (Math.abs(elNew - el) < 1e-6) break; el = elNew;
     }
@@ -238,17 +261,16 @@ function run() {
     const ltd = st.ltd + newBond - matured;
     const oldLtd = st.oldLtd - matured;
     const cdNext = newCD + el + matured;
-    const pe = st.pe + capex, ad = st.ad + dep, inv = st.inv + dInv, eq = st.eq + ni + newStock;
-    const shares = st.shares * (A.stock ? 1.2 : 1);
+    const pe = st.pe + capex, ad = st.ad + dep, inv = st.inv + dInv, eq = st.eq + ni + newStock - div - buy;
     const nextBondRoom = Math.max(0, 0.8 * (A.gross ? pe : pe - ad) - ltd);
     const investRoom = nextBondRoom + 0.2 * shares * s.price + Math.max(0, cash);
-    P.push({ yr, rev, contrib: rev - vc, dep, fix: A.fix, ebit, intr, rate, ni, cfo, capex, capexCapped: A.capex > capex + 0.05, cdDue, newCD, cdLimit, newBond, bondRoom, newStock, el,
+    P.push({ yr, rev, contrib: rev - vc, dep, fix: A.fix, ebit, intr, rate, ni, cfo, capex, capexCapped: A.capex > capex + 0.05, cdDue, newCD, cdLimit, newBond, bondRoom, newStock, div, buy, dps, dpsMax, buyRoom, shares, el,
              cash, cdNext, ltd, debt: cdNext + ltd, eq, inv, dInv, investRoom, matured, maxInvest,
              assets: totalAssets({ cash, ar, inv, pe, ad }), lev: lev({ cash, ar, inv, pe, ad, eq }),
              elInt: el * (rate + PENALTY), elNormal: el * rate, elExtra: el * PENALTY });
-    st = { rev, vc, cash, ar, ap, inv, pe, ad, cd: cdNext, ltd, oldLtd, newLtdRate: st.newLtdRate + bondRate * newBond, eq, shares, lm: vc - 0.12 * inv };
+    st = { rev, vc, cash, ar, ap, inv, pe, ad, cd: cdNext, ltd, oldLtd, newLtdRate: st.newLtdRate + bondRate * newBond, eq, shares, eps: ni / shares, lm: vc - 0.12 * inv };
   });
-  render();
+  return P;
 }
 
 function render() {
@@ -263,7 +285,7 @@ function render() {
     <tr class="h"><td colspan="5">CASH</td></tr>
     ${row("Max Invest this year (Capsim rule)", q => q.maxInvest, null, "k")}
     ${row("Cash from operations", q => q.cfo, cls)}${row("Repay current debt Jan 1", q => -q.cdDue)}${row("Renew bank loan (up to limit)", q => q.newCD)}
-    ${row("New bonds", q => q.newBond)}${row("New stock", q => q.newStock)}${row("Plant investment (capped at Max Invest)", q => -q.capex)}
+    ${row("New bonds", q => q.newBond)}${row("New stock", q => q.newStock)}${row("Dividend paid (up to limit)", q => -q.div)}${row("Stock buyback (up to limit)", q => -q.buy)}${row("Plant investment (capped at Max Invest)", q => -q.capex)}
     <tr class="h"><td colspan="5">WHAT BIG AL COSTS</td></tr>
     ${row("Emergency loan", q => q.el, v => v > 0.05 ? "bad" : "", "k")}
     <tr><td>Interest on it</td>${P.map((q,i) => `<td class="${i===sel?"sel":""}">${q.el > 0.05 ? fmt$(q.elInt) : "—"}</td>`).join("")}</tr>
@@ -271,6 +293,7 @@ function render() {
     <tr class="k"><td>Extra cost of Big Al (7.5%)</td>${P.map((q,i) => `<td class="${i===sel?"sel ":""}${q.el > 0.05 ? "bad" : ""}">${q.el > 0.05 ? fmt$(q.elExtra) : "—"}</td>`).join("")}</tr>
     <tr class="h"><td colspan="5">POSITION, DEC 31</td></tr>
     ${row("Total debt", q => q.debt, null, "k")}${row("Due next Jan 1", q => q.cdNext)}${row("Equity", q => q.eq, cls)}${row("Room to invest next year", q => q.investRoom, null, "k")}
+    <tr><td>Shares outstanding</td>${P.map((q,i) => `<td class="${i===sel?"sel":""}">${q.shares.toFixed(3)}M</td>`).join("")}</tr>
     <tr><td>Bank rate (current debt)</td>${P.map((q,i) => `<td class="${i===sel?"sel":""}">${(q.rate*100).toFixed(1)}%</td>`).join("")}</tr>
     <tr class="h"><td colspan="5">LEVERAGE, DEC 31 <span style="color:var(--muted);font-weight:400">— total assets ÷ equity; ${fmtLev(lev(START[team]))} in ${DS.year}; full scorecard points from ${LEV[0]} to ${LEV[1]}</span></td></tr>
     ${row("Total assets", q => q.assets)}
@@ -284,11 +307,17 @@ function render() {
   $("investV").textContent = fmtM(p.maxInvest) + (p.capexCapped ? " (CAPPED)" : "");
   $("alName").style.display = p.el > 0.05 ? "block" : "none";
   $("al").textContent = p.el > 0.05 ? `BIG AL LENDS ${fmtM(p.el)} · EXTRA COST ${fmt$(p.elExtra)}` : "";
+  $("payNote").innerHTML = `<b>${p.yr} limits:</b> dividend $${p.dpsMax.toFixed(2)} a share; buyback ${fmtM(p.buyRoom)}.` + (p.div + p.buy > 0.0005 ? ` This plan pays ${p.div > 0.0005 ? `$${p.dps.toFixed(2)} a share on ${p.shares.toFixed(3)}M shares (${fmtM(p.div)})` : "no dividend"} and ${p.buy > 0.0005 ? `buys back ${fmtM(p.buy)} of stock` : "buys back no stock"}.` : "");
+  const paid = P.slice(0, sel + 1), hasDiv = paid.some(q => q.div > 0.0005), hasBuy = paid.some(q => q.buy > 0.0005);
+  const what = hasDiv && hasBuy ? "the dividend and the buyback" : hasDiv ? "the dividend" : "the buyback", them = hasDiv && hasBuy ? "them" : "it";
+  const payCause = !(p.el > 0.05 && (hasDiv || hasBuy)) ? "" : p.elNoPay <= 0.05
+    ? `<br><b class="bad">This loan is caused by ${what}.</b> Without ${them} the company would need no emergency loan in ${p.yr}. Capstone pays out whether or not the cash is there, and Big Al lends the difference.`
+    : p.el > p.elNoPay + 0.05 ? `<br><b class="bad">${what[0].toUpperCase() + what.slice(1)} made this loan larger.</b> Without ${them} Big Al would lend ${fmtM(p.elNoPay)} in ${p.yr}.` : "";
   const totX = P.reduce((a, q) => a + q.elExtra, 0), yrs = P.filter(q => q.el > 0.05).length;
   const total = totX > 0.0005 ? `<br>Rounds ${DS.round + 1}–${DS.round + 4} under this plan: Big Al calls in ${yrs} of 4 years. <b class="bad">Penalty interest over the four years: ${fmt$(totX)}</b> (about ${fmt$(totX * (1 - TAX))} after tax), money that buys nothing.` : `<br>Rounds ${DS.round + 1}–${DS.round + 4} under this plan: no emergency loans, no penalty.`;
   $("alCost").innerHTML = (p.el > 0.05
     ? `<b>${p.yr}: Big Al lends ${fmtM(p.el)}</b> at ${((p.rate + PENALTY) * 100).toFixed(1)}% instead of the bank's ${(p.rate * 100).toFixed(1)}%. Interest: ${fmt$(p.elInt)} instead of ${fmt$(p.elNormal)}. <b class="bad">Extra cost: ${fmt$(p.elExtra)}</b>, about ${fmt$(p.elExtra * (1 - TAX))} after tax.`
-    : `<b>${p.yr}: no emergency loan.</b> Cash covered January 1.`) + total;
+    : `<b>${p.yr}: no emergency loan.</b> Cash covered January 1.`) + payCause + total;
   drawChart();
 }
 
