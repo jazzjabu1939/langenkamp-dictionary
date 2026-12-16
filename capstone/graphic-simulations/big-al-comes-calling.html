@@ -104,6 +104,7 @@
         <li>Max Invest (what you may spend on plant) = 80% of net plant − long-term debt + 20% of shares × share price + cash.</li>
         <li id="maturesRule"></li>
       </ul>
+      <b>Leverage</b> is total assets divided by equity, as the Courier reports it. It is not debt divided by equity. Borrowing adds assets without adding equity, so leverage rises; a stock issue adds equity, so it falls; a loss shrinks equity, so it rises; repaying debt from cash shrinks assets, so it falls. In the class industries Capstone's scorecard gave full leverage points from 1.8 to 2.8 and fewer on either side: too little debt is marked down as well as too much. Click the line on your own scorecard to check. When equity reaches zero or less, the ratio turns negative and no longer means anything; the company owes more than it owns.
       <details class="note"><summary>Simplifications and how the model was checked</summary>
         Bank rate = next year's prime (8% in Round 2) + up to 6% as debt/assets rises; existing bonds pay each company's actual coupons (about 12.6–13.0% in Round 2); taxes 35% (credited on losses, as in the Courier); receivable and payable days and share price held at the starting round's levels. Emergency-loan cost is shown before tax; "after tax" applies the 35% rate. The model does not count the knock-on effect of a larger debt load on next year's interest rate, so the true cost is somewhat higher.<br>
         Checked against Andrews' Round 3 Capsim screens: Max Investments $12,408K (= 0.8 × $114,623K − $79,750K + 0.2 × 2,297K shares × $1.00); Borrow limit $48.6M (model $48.6M); bond limit $11.9M (model $11.9M); current-debt rate 12.9% (model 13.0%); bonds 14.3%.
@@ -152,6 +153,11 @@ const $ = id => document.getElementById(id);
 const fmtM = v => (v < -0.05 ? "−$" : "$") + Math.abs(v).toFixed(1) + "M";
 const fmt$ = v => Math.abs(v) < 1 ? "$" + Math.round(Math.abs(v) * 1000) + "K" : fmtM(v);
 const PENALTY = 0.075;
+// Leverage as the Courier reports it: total assets ÷ total equity. LEV: the band that earns full scorecard points.
+const LEV = [1.8, 2.8];
+const totalAssets = b => b.cash + b.ar + b.inv + b.pe - b.ad, lev = b => totalAssets(b) / b.eq;
+const fmtLev = v => (v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
+const levCls = v => +v.toFixed(2) >= LEV[0] && +v.toFixed(2) <= LEV[1] ? "good" : "bad";
 let P = [], sel = 0, team = "Andrews", playing = null;
 
 function addIndustryOption(d, i) { const o = document.createElement("option"); o.value = i; const rd = d.label.replace("Round ", "Rd "); o.textContent = d.section === "loaded from workbook" ? `Loaded ${d.id}, ${rd}` : `${d.section}, ${rd}`; $("industry").appendChild(o); }
@@ -186,7 +192,7 @@ function scenario(kind) {
   ["still","repeat","cleanup"].forEach(k => $(k).classList.toggle("on", k === kind));
   const due = YEARS.filter(y => s.matures[y]).map(y => `$${s.matures[y].toFixed(1)}M on December 31, ${y}`);
   $("maturesRule").textContent = due.length ? `${team}'s bonds coming due in these years (${due.join("; ")}) become current debt, due the next January 1.` : `None of ${team}'s bonds mature in these four years.`;
-  $("startNote").innerHTML = `<b>${team}, Dec 31, ${DS.year}:</b> revenue ${fmtM(s.rev)}; contribution margin ${cm.toFixed(1)}%; SG&amp;A + other ${fmtM(s.sga + s.other)}; inventory ${fmtM(s.inv)}; current debt due Jan 1 ${fmtM(s.cd)}; long-term debt ${fmtM(s.ltd)}; equity ${fmtM(s.eq)}; share price $${s.price.toFixed(2)}. Round ${DS.round} built ${fmtM(s.dinv)} of inventory and spent ${fmtM(s.capex)} on plant.${s.el > 0.05 ? ` Round ${DS.round} also ended with a ${fmtM(s.el)} emergency loan; the 7.5% penalty alone cost about ${fmt$(s.el * PENALTY)}.` : ""}<br>
+  $("startNote").innerHTML = `<b>${team}, Dec 31, ${DS.year}:</b> revenue ${fmtM(s.rev)}; contribution margin ${cm.toFixed(1)}%; SG&amp;A + other ${fmtM(s.sga + s.other)}; inventory ${fmtM(s.inv)}; current debt due Jan 1 ${fmtM(s.cd)}; long-term debt ${fmtM(s.ltd)}; equity ${fmtM(s.eq)}; total assets ${fmtM(totalAssets(s))}; leverage <b class="${levCls(lev(s))}">${fmtLev(lev(s))}</b>; share price $${s.price.toFixed(2)}. Round ${DS.round} built ${fmtM(s.dinv)} of inventory and spent ${fmtM(s.capex)} on plant.${s.el > 0.05 ? ` Round ${DS.round} also ended with a ${fmtM(s.el)} emergency loan; the 7.5% penalty alone cost about ${fmt$(s.el * PENALTY)}.` : ""}<br>
     <i>Hold steady</i>: no growth, no new inventory, $10M of plant. <i>Repeat Round ${DS.round}</i>: the same inventory build and plant spending again. <i>Clean-up plan</i>: sell 40% of inventory, no new plant, fixed costs cut 15%.`;
   run();
 }
@@ -238,6 +244,7 @@ function run() {
     const investRoom = nextBondRoom + 0.2 * shares * s.price + Math.max(0, cash);
     P.push({ yr, rev, contrib: rev - vc, dep, fix: A.fix, ebit, intr, rate, ni, cfo, capex, capexCapped: A.capex > capex + 0.05, cdDue, newCD, cdLimit, newBond, bondRoom, newStock, el,
              cash, cdNext, ltd, debt: cdNext + ltd, eq, inv, dInv, investRoom, matured, maxInvest,
+             assets: totalAssets({ cash, ar, inv, pe, ad }), lev: lev({ cash, ar, inv, pe, ad, eq }),
              elInt: el * (rate + PENALTY), elNormal: el * rate, elExtra: el * PENALTY });
     st = { rev, vc, cash, ar, ap, inv, pe, ad, cd: cdNext, ltd, oldLtd, newLtdRate: st.newLtdRate + bondRate * newBond, eq, shares, lm: vc - 0.12 * inv };
   });
@@ -264,7 +271,10 @@ function render() {
     <tr class="k"><td>Extra cost of Big Al (7.5%)</td>${P.map((q,i) => `<td class="${i===sel?"sel ":""}${q.el > 0.05 ? "bad" : ""}">${q.el > 0.05 ? fmt$(q.elExtra) : "—"}</td>`).join("")}</tr>
     <tr class="h"><td colspan="5">POSITION, DEC 31</td></tr>
     ${row("Total debt", q => q.debt, null, "k")}${row("Due next Jan 1", q => q.cdNext)}${row("Equity", q => q.eq, cls)}${row("Room to invest next year", q => q.investRoom, null, "k")}
-    <tr><td>Bank rate (current debt)</td>${P.map((q,i) => `<td class="${i===sel?"sel":""}">${(q.rate*100).toFixed(1)}%</td>`).join("")}</tr>`;
+    <tr><td>Bank rate (current debt)</td>${P.map((q,i) => `<td class="${i===sel?"sel":""}">${(q.rate*100).toFixed(1)}%</td>`).join("")}</tr>
+    <tr class="h"><td colspan="5">LEVERAGE, DEC 31 <span style="color:var(--muted);font-weight:400">— total assets ÷ equity; ${fmtLev(lev(START[team]))} in ${DS.year}; full scorecard points from ${LEV[0]} to ${LEV[1]}</span></td></tr>
+    ${row("Total assets", q => q.assets)}
+    <tr class="k"><td>Leverage</td>${P.map((q,i) => `<td class="${i===sel?"sel ":""}${levCls(q.lev)}">${fmtLev(q.lev)}</td>`).join("")}</tr>`;
   $("sign").textContent = `${team.toUpperCase()} CO.`;
   $("year").textContent = `${p.yr} · ROUND ${DS.round + 1 + sel}`;
   $("cashV").textContent = fmtM(p.cash);

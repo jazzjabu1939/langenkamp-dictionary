@@ -40,7 +40,7 @@ The presets load Round 2 (2028) results from both class industries (the 1:25 and
 
 ## 3. Big Al Comes Calling
 
-**Inventory, debt and the ability to invest.** A four-year projection for one company: inventory build or release, plant spending, bond and stock issues, and the current debt that falls due every January 1. When the cash runs out, Big Al, Capstone's emergency lender, arrives at the door with his checkbook and a 7.5% penalty, and his loan becomes next year's debt. Watch the debt tower rise, interest climb, and the room to invest shrink.
+**Inventory, debt and the ability to invest.** A four-year projection for one company: inventory build or release, plant spending, bond and stock issues, and the current debt that falls due every January 1. When the cash runs out, Big Al, Capstone's emergency lender, arrives at the door with his checkbook and a 7.5% penalty, and his loan becomes next year's debt. Watch the debt tower rise, interest climb, and the room to invest shrink. The projection also shows leverage (total assets ÷ equity) for the starting year and each of the four years, against the band that earns full scorecard points.
 
 *The lesson:* losses and unsold inventory compound through the balance sheet, and the firm that survives early losses may be the one that kept the ability to finance itself.
 
