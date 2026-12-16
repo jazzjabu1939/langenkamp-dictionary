@@ -35,6 +35,8 @@
   table { width:100%; border-collapse:collapse; font-size:15px; }
   td { padding:4px 4px; border-bottom:1px dashed #343a50; }
   td.n { text-align:right; }
+  th { text-align:right; color:var(--muted); font-weight:400; font-size:13px; padding:2px 4px; vertical-align:bottom; }
+  th:first-child { text-align:left; }
   tr.total td { font-weight:700; border-top:2px solid #5a6080; border-bottom:none; font-size:17px; }
   .good { color:var(--good); } .bad { color:var(--bad); }
   .note { color:var(--muted); font-size:12px; line-height:1.45; margin-top:8px; }
@@ -93,6 +95,20 @@
       Depreciation is estimated as capacity &times; ($6 + $4 &times; automation) &divide; 15 years. Inventory carrying cost is 12% of the value of ending inventory.
       In Capstone, automation and capacity changes take a full year to take effect; here they apply instantly so you can see the result.<br>
       "Next round" applies Capstone's annual labour-contract raise. The 5.6% default is calibrated to the Capsim Round 3 decision screen: Andrews' Acre shows $7.18 labour per unit at automation 6 with 25% second shift, against $6.80 at Round 2 rates.
+    </div>
+  </div>
+
+  <div class="card" style="grid-column:1 / -1">
+    <h2>PLANNING NEXT ROUND'S CAPACITY</h2>
+    <div class="row" style="grid-template-columns:210px 90px auto 90px 1fr"><label>Target utilization (%)</label><input type="number" id="utilLo" value="100" min="1" max="200" step="5"><span>to</span><input type="number" id="utilHi" value="180" min="1" max="200" step="5"><span></span></div>
+    <div id="planLine" style="font-size:15px;line-height:1.5;margin:8px 0"></div>
+    <table id="planTbl"></table>
+    <div class="note">
+      Units to build = Expected sales &minus; Inventory on hand, the two sliders above, with no safety stock. Utilization = units to build &divide; first-shift capacity; with a second shift a plant builds at most twice its first-shift capacity.<br>
+      Capacity you buy arrives a year after you pay for it, so set Expected sales for the year the new plant will be working. Capacity you sell goes at once.
+      New capacity costs $6 + $4 &times; automation per unit, priced here at next round's automation rating; capacity sold returns 65% of that. Both are measured from next round's plant, the one already paid for.<br>
+      The range starts at Capstone's scorecard marks: in the class industries, full plant-utilization points between 100% and 180%, counted for the whole company, not one product. Click the line on your own scorecard to check, and change the two numbers to plan for a tighter range.
+      The smallest plant in the range is the cheapest to own and the dearest to run: everything above first-shift capacity is built at +50% labor.
     </div>
   </div>
 </div>
@@ -344,7 +360,33 @@ function render() {
   $("shift").textContent = s.second > 0 ? `2ND SHIFT: ${fmtK(s.second)} UNITS AT +50% LABOR` : `ONE SHIFT · ${Math.round(s.util*100)}% OF CAPACITY`;
   $("invLabel").textContent = `INVENTORY ${fmtK(s.inv1)}`;
   $("truckLabel").textContent = `SOLD ${fmtK(s.sold)}`;
+  plan();
 }
+
+// ---------- planning next round's capacity ----------
+// A plant is inside the target range when units to build ÷ first-shift capacity falls between the two percentages.
+// Buying and selling are measured from next round's plant (already paid for), at the page's capacity prices.
+function plan() {
+  const s = S, p = base, lo = Math.max(1, +$("utilLo").value || 100), hi = Math.max(lo, +$("utilHi").value || 180);
+  const need = Math.max(0, s.dem - s.inv0), unit = 6 + 4 * p.autoNext;
+  const small = Math.ceil(need * 100 / hi), large = Math.floor(need * 100 / lo);
+  const util = c => need / c * 100, where = u => u > hi + 0.05 ? "above" : u < lo - 0.05 ? "below" : "inside";
+  const deal = c => { const d = c - p.capNext; return d > 0 ? `buy ${fmtK(d)}: costs ${fmtM(d * unit / 1000)}` : d < 0 ? `sell ${fmtK(-d)}: raises ${fmtM(-d * unit * 0.65 / 1000)}` : "no change"; };
+  const row = (lbl, c, last) => `<tr><td>${lbl}</td><td class="n">${fmtK(c)}</td><td class="n">${fmtK(2 * c)}</td>` +
+    `<td class="n ${where(util(c)) === "inside" ? "good" : "bad"}">${need > 2 * c ? `200%, and ${fmtK(need - 2 * c)} short` : Math.round(util(c)) + "%"}</td><td class="n">${last}</td></tr>`;
+  const u = util(p.capNext), w = where(u), range = `${lo}%–${hi}%`;
+  $("planLine").innerHTML = need <= 0
+    ? `<b>${p.product}:</b> the ${fmtK(s.inv0)} on hand already covers expected sales of ${fmtK(s.dem)}, so nothing needs building.`
+    : `<b>${p.product}:</b> to sell ${fmtK(s.dem)} with ${fmtK(s.inv0)} on hand, the plant must build <b>${fmtK(need)}</b>. Next round's plant of ${fmtK(p.capNext)} would run at ` +
+      `<b class="${w === "inside" ? "good" : "bad"}">${need > 2 * p.capNext ? "over 200%" : Math.round(u) + "%"}: ${w} ${range}</b>.` +
+      (w === "above" ? ` It is ${fmtK(small - p.capNext)} short of the smallest plant in the range; buying that much costs ${fmtM((small - p.capNext) * unit / 1000)}.` +
+        (need > 2 * p.capNext ? ` Two shifts build only ${fmtK(2 * p.capNext)}, so ${fmtK(need - 2 * p.capNext)} of those sales would be lost.` : "")
+      : w === "below" ? ` Selling ${fmtK(p.capNext - large)} would bring it to ${lo}% and raise ${fmtM((p.capNext - large) * unit * 0.65 / 1000)}.` : "");
+  $("planTbl").innerHTML = need <= 0 ? "" : `<tr><th></th><th>First-shift capacity<br>(one shift builds)</th><th>Two shifts<br>build</th><th>Utilization to<br>build ${fmtK(need)}</th><th>Buy or sell, from<br>next round's plant</th></tr>` +
+    row("This round's plant", p.cap, "—") + row("Next round's plant (already bought)", p.capNext, "—") +
+    row(`Smallest plant in the range (runs at ${hi}%)`, small, deal(small)) + row(`Largest plant in the range (runs at ${lo}%)`, large, deal(large));
+}
+["utilLo", "utilHi"].forEach(n => $(n).addEventListener("input", plan));
 
 // ---------- overlay placement (logical canvas coords 440 x 200) ----------
 function place(id, x, y, w, h) { const e = $(id); e.style.left = (x/440*100)+"%"; e.style.top = (y/200*100)+"%"; e.style.width = (w/440*100)+"%"; e.style.height = (h/200*100)+"%"; }

@@ -15,7 +15,7 @@ The presets load Round 2 (2028) results from both class industries (the 1:25 and
 
 ## 1. The Second Shift
 
-**Plant and production economics.** A factory makes one sensor; pick any team's product, Low End first. Set price, production, automation and capacity, and watch what happens: past first-shift capacity, night falls, a second shift arrives, and every extra unit costs 50% more in labor. Raise automation and the line workers turn into robot arms as labor cost per unit falls. Unsold units pile up in the warehouse. The controller at the desk smiles when the plant makes money and sweats when it doesn't, and the board behind them shows the cash tied up in new inventory.
+**Plant and production economics.** A factory makes one sensor; pick any team's product, Low End first. Set price, production, automation and capacity, and watch what happens: past first-shift capacity, night falls, a second shift arrives, and every extra unit costs 50% more in labor. Raise automation and the line workers turn into robot arms as labor cost per unit falls. Unsold units pile up in the warehouse. The controller at the desk smiles when the plant makes money and sweats when it doesn't, and the board behind them shows the cash tied up in new inventory. Below the plant, a planning table takes the sales you expect and the inventory on hand and shows the size of plant that keeps utilization inside a target range, beside this round's capacity and the capacity already bought for next round, with the cost of buying the difference or the proceeds of selling the excess.
 
 *The lesson:* low price is not low cost, and profit is not cash.
 
