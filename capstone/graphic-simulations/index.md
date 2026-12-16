@@ -66,6 +66,8 @@ The estimate starts from each product's December customer score and carries it t
 
 **New rounds.** Each page has a **Load .xlsx** button that reads Capsim Courier workbooks in your browser; nothing is uploaded. Load this round's workbook and every company's and product's actual numbers fill the presets (*The Demand Whiteboard* needs only this round's). For *The Second Shift* and *Spreading the Overhead*, also load last round's workbook: it supplies the automation and capacity in effect this round, which the labour and depreciation figures need.
 
+**One upload for all four.** A workbook loaded on one page is kept in your browser, on your own device, and the other three pages open with it; each page links to the others. A line under the Load button names the file being kept, and its **Forget** button removes it and returns every page to the sample data.
+
 **About the numbers.** The labor, capacity, automation, financing and emergency-loan rules follow the *Capstone* team and administrator guides. Where the guides do not publish an exact formula, the pages use labeled estimates (the interest-rate curve, per-product depreciation). The "Max Invest" limit in *Big Al Comes Calling* was checked against a live Capsim decision screen: 80% of net plant and equipment, less long-term debt, plus 20% of shares at the current share price, plus cash on hand. They are teaching models for direction and scale, not replicas of the simulation's engine; the Capstone decision screens remain the authority.
 
 *Built October 31, 2026 (The Demand Whiteboard, November 2; segment sheet added December 10), by Matthew D. Langenkamp with Thea.*

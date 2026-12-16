@@ -1,6 +1,6 @@
 // Capsim Courier workbook reader for the Capstone Graphic Simulations.
 // Reads the .xlsx in the browser (no upload, no libraries). Used by The Second Shift,
-// Spreading the Overhead and Big Al Comes Calling. Money in $M, units in thousands.
+// Spreading the Overhead, Big Al Comes Calling and The Demand Whiteboard. Money in $M, units in thousands.
 const CapsimWB = (() => {
   const SEGMENTS = ["Traditional", "Low End", "High End", "Performance", "Size"];
   const num = x => { x = String(x ?? "").replace(/[$,]/g, "").trim(); return x.endsWith("%") ? parseFloat(x) / 100 : parseFloat(x); };
@@ -149,21 +149,53 @@ const CapsimWB = (() => {
     return later ? { cur:a, prev:b } : { cur:b, prev:a };
   }
 
+  // The workbooks last loaded are kept in this browser (IndexedDB), so each simulation opens with them. Nothing leaves the device.
+  // Where the browser refuses storage, the pages work as before: load the workbook on each one.
+  const idb = (mode, fn) => new Promise((res, rej) => {
+    const o = indexedDB.open("capsim-workbooks", 1);
+    o.onupgradeneeded = () => o.result.createObjectStore("kept");
+    o.onerror = () => rej(o.error);
+    o.onsuccess = () => {
+      const db = o.result, tx = db.transaction("kept", mode), rq = fn(tx.objectStore("kept"));
+      tx.oncomplete = () => { db.close(); res(rq.result); };
+      tx.onerror = tx.onabort = () => { db.close(); rej(tx.error); };
+    };
+  });
+  const kept = () => idb("readonly", s => s.get("last")).catch(() => null);
+  const keep = async files => { const v = await Promise.all(files.map(async f => ({ name:f.name, buf:await f.arrayBuffer() }))); return idb("readwrite", s => s.put(v, "last")); };
+  const forget = () => idb("readwrite", s => s.delete("last"));
+  // Forget in one tab returns the other open simulations to the sample data as well.
+  const chan = typeof BroadcastChannel === "function" ? new BroadcastChannel("capsim-workbooks") : null;
+  if (chan) chan.onmessage = () => location.reload();
+
   // Wire a Load .xlsx button, a hidden file input and page-wide drag and drop. Returns the loader (also handy for tests).
   function wire({ button, input, note, onFiles }) {
+    const keptNote = document.createElement("div"); keptNote.className = "note"; keptNote.style.margin = "-2px 0 6px"; keptNote.hidden = true; note.after(keptNote);
+    button.title += ". It is kept in this browser for the other simulations until you press Forget.";
     button.addEventListener("click", () => input.click());
     input.addEventListener("change", e => { go([...e.target.files]); e.target.value = ""; });
     document.addEventListener("dragover", e => e.preventDefault());
     document.addEventListener("drop", e => { e.preventDefault(); go([...e.dataTransfer.files].filter(f => /\.xlsx$/i.test(f.name))); });
-    async function go(files) {
+    async function go(files, fromKept) {
       if (!files.length) return;
       try {
         if (files.length > 2) throw new Error("load one or two workbooks: this round's, plus last round's.");
         note.textContent = "Reading…";
         const [a, b] = await Promise.all(files.map(read));
         note.textContent = await onFiles(pair(a, b));
+        if (!fromKept) await keep(files).catch(() => {});
       } catch (err) { note.textContent = `Could not load: ${err.message}`; }
+      showKept();
     }
+    async function showKept() {
+      const v = await kept();
+      keptNote.hidden = !v; if (!v) return;
+      keptNote.textContent = `${v.map(f => f.name).join(" and ")} ${v.length > 1 ? "are" : "is"} kept in this browser, on this device only, so the other simulations open with ${v.length > 1 ? "them" : "it"}. Nothing is uploaded. `;
+      const b = document.createElement("button"); b.textContent = v.length > 1 ? "Forget them" : "Forget it"; b.style.cssText = "font-size:12px;padding:1px 6px";
+      b.addEventListener("click", async () => { await forget().catch(() => {}); if (chan) chan.postMessage("forget"); location.reload(); });
+      keptNote.appendChild(b);
+    }
+    kept().then(v => v && go(v.map(f => new File([f.buf], f.name)), true));
     return go;
   }
 
