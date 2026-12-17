@@ -20,7 +20,7 @@ Language is a compressed record of human experience. It contains an astonishing 
 
 ## Word models and world models
 
-The centre of LeCun's alternative is the **world model**: an internal representation that lets a system predict how a situation may change, including what is likely to happen if the system takes a particular action. A useful world model need not reproduce every pixel or every possible future. It needs to preserve the structure relevant to perception, prediction, planning, and control.
+The centre of LeCun's alternative is the **[world model](/entries/world-model/)**: an internal representation that lets a system predict how a situation may change, including what is likely to happen if the system takes a particular action. A useful world model need not reproduce every pixel or every possible future. It needs to preserve the structure relevant to perception, prediction, planning, and control.
 
 This is the point of **JEPA**, the Joint Embedding Predictive Architecture associated with LeCun's research programme. Instead of generating an exact missing image region, video frame, or sensory future, a JEPA predicts in an abstract representation space. It tries to retain the important structure and ignore details that are inherently unpredictable. That is a technical proposal, not a finished theory of intelligence. But it is a genuine alternative to assuming that next-token prediction will simply grow into everything else.
 
@@ -58,4 +58,4 @@ He helped create the deep-learning settlement, then refused to treat its current
 
 ## See also
 
-*[Meta AI](meta-ai.md)* · *[Llama](llama.md)* · *[Open Weights](open-weights.md)* · *[Open-Weights Inversion](open-weights-inversion.md)* · *[Scaling Laws](scaling-laws.md)* · *[Big Blob of Compute](big-blob-of-compute.md)* · *[Dario Amodei](dario-amodei.md)* · *[Sovereign Compute](sovereign-compute.md)*
+*[World Model](/entries/world-model/)* · *[Meta AI](meta-ai.md)* · *[Llama](llama.md)* · *[Open Weights](open-weights.md)* · *[Open-Weights Inversion](open-weights-inversion.md)* · *[Scaling Laws](scaling-laws.md)* · *[Big Blob of Compute](big-blob-of-compute.md)* · *[Dario Amodei](dario-amodei.md)* · *[Sovereign Compute](sovereign-compute.md)*

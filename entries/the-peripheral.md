@@ -27,6 +27,7 @@ The novel also gives the *jackpot* its full shape: not one apocalypse but a long
 ## See also
 
 - *[Jackpot](/entries/jackpot/)* — the civilisational collapse the sequence is set after
+- *[World Model](/entries/world-model/)* — stubs set beside the AI term, as a caution about worlds made for trying things out
 - *[Aunties](/entries/aunties/)* — the Dictionary's AI-oversight design
 - *[Lowbeer Question](/entries/lowbeer-question/)* — the moral-authority question Lowbeer embodies
 - *[Mediation (a la Gibson)](/entries/mediation-a-la-gibson/)*

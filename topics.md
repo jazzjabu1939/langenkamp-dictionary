@@ -182,6 +182,7 @@ How models are built, sized, distributed, and used.
 - [GPT](entries/gpt.md) — OpenAI's family.
 - [Gemini](entries/gemini.md) — Google's family.
 - [Reasoning Model](entries/reasoning-model.md) — the post-o1 / post-R1 class that spends more inference-time computation on hard multi-step problems.
+- [World Model](entries/world-model.md) — a system's internal picture of how part of the world behaves, used to predict what its actions will cause; now also the name of a training simulator, an architecture, and a product.
 - [Llama](entries/llama.md) — Meta's open-weights family.
 - [Open Weights, Closed Habits](entries/open-weights-closed-habits.md) — a bait and switch in open-model releases: the model that earned the score is not the model released for download.
 - [Gemma](entries/gemma.md) — Google's open-weights family.
