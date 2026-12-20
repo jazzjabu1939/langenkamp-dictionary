@@ -16,6 +16,7 @@ def page(name,title,body):
  nav='<nav class="ts-nav" aria-label="TractorScope sections"><a href="/projects/tractorscope/">Project</a><a class="ts-glossary-button" href="/projects/tractorscope/glossary/">Glossary</a><a href="/projects/tractorscope/faq/">FAQ</a><a href="/projects/tractorscope/workflow/">Workflow</a><a href="/projects/tractorscope/hardware/">Hardware</a><a href="/projects/tractorscope/software/">Software</a><a href="/projects/tractorscope/mission/">Our mission</a></nav>'
  text=f'''---
 layout: default
+theme: tractorscope
 title: "{title}"
 description: "A source-linked guide to TractorScope terminology, evidence, and intended service workflow."
 permalink: {url}

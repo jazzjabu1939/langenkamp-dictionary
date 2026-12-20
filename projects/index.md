@@ -10,7 +10,7 @@ permalink: /projects/
 The Dictionary defines things. This page collects things we have built: working tools, prototypes still under development, and teaching cases. Each one is labelled with its current status.
 
 <div class="writing-grid">
-  <a class="writing-card" href="/projects/tractorscope/">
+  <a class="writing-card tractorscope-card" href="/projects/tractorscope/">
     <span class="writing-kicker">Project · In development</span>
     <strong>TractorScope Project</strong>
     <span>An offline-first equipment investigation project. Explore the glossary, practical questions, and evidence-led service workflow.</span>
