@@ -13,7 +13,7 @@ def related(ids):
 def page(name,title,body):
  url='/projects/tractorscope/'+(name+'/' if name else '')
  crumb='<a href="/projects/">Projects</a> → '+ ('<a href="/projects/tractorscope/">TractorScope Project</a> → '+h(title) if name else 'TractorScope Project')
- nav='<nav class="ts-nav" aria-label="TractorScope sections"><a href="/projects/tractorscope/">Project</a><a class="ts-glossary-button" href="/projects/tractorscope/glossary/">Glossary</a><a href="/projects/tractorscope/faq/">FAQ</a><a href="/projects/tractorscope/workflow/">Workflow</a></nav>'
+ nav='<nav class="ts-nav" aria-label="TractorScope sections"><a href="/projects/tractorscope/">Project</a><a class="ts-glossary-button" href="/projects/tractorscope/glossary/">Glossary</a><a href="/projects/tractorscope/faq/">FAQ</a><a href="/projects/tractorscope/workflow/">Workflow</a><a href="/projects/tractorscope/hardware/">Hardware</a><a href="/projects/tractorscope/software/">Software</a><a href="/projects/tractorscope/mission/">Our mission</a></nav>'
  text=f'''---
 layout: default
 title: "{title}"
@@ -36,7 +36,7 @@ permalink: {url}
   text=text.replace('</'+tag+'>', '</'+tag+'>\n')
  (ROOT/'projects/tractorscope'/((name or 'index')+'.html')).write_text(text)
 page('','TractorScope Project','''
-<p>A recording can tell you what a controller reported. It cannot, by itself, tell you what to repair. TractorScope is an offline-first equipment investigation project built around that distinction: keep the evidence, explain what can be read, and make the unknowns visible.</p>
+<h2>Our mission</h2><p><strong>Help farmers, homesteaders and independent equipment owners explore agentic AI as a practical means of understanding, maintaining and repairing their machines—building the knowledge, evidence and capability to remain sovereign, capable and, hopefully, free.</strong></p><p>Read <a href="/projects/tractorscope/mission/">The right to repair, and the capability to repair</a>, our founding essay. Explore <a href="/projects/tractorscope/hardware/">Hardware and connectors</a> and <a href="/projects/tractorscope/software/">Software and definitions</a> for tools we can reuse.</p><p>A recording can tell you what a controller reported. It cannot, by itself, tell you what to repair. TractorScope is an offline-first equipment investigation project built around that distinction: keep the evidence, explain what can be read, and make the unknowns visible.</p>
 <h2>Start with the language</h2>
 <p>The <a href="/projects/tractorscope/glossary/">glossary</a> explains frames, faults, definitions, and data quality. The <a href="/projects/tractorscope/faq/">FAQ</a> answers everyday questions; the <a href="/projects/tractorscope/workflow/">workflow</a> shows how the pieces fit together.</p>
 <h2>What works today</h2>
@@ -46,8 +46,8 @@ page('','TractorScope Project','''
 <p>Hardware capture, actual Kubota coverage, broader controller identification, vehicle-specific diagnosis, supported service routines, and programming require separate validation. A familiar connector or a decoded engine-speed example does not establish compatibility. This guide supplies no proprietary signal dictionary, repair thresholds, or machine commands.</p>
 <h2>A public companion, not a private job archive</h2>
 <p>This section shares terminology and a development guide. It contains no private equipment records and provides no upload or diagnostic service. Glossary search filters this page’s text in your browser; it submits nothing.</p>
-<h2>Ask TractorScope — planned companion</h2>
-<p>A separate local assistant is planned to explain reviewed sources with visible context and citations. It will sit downstream of deterministic decoding, not control equipment. Unsupported questions must remain unsupported. Updating its reviewed knowledge snapshot is not retraining the model.</p>
+<h2>Ask TractorScope — local prototype</h2>
+<p>A separate local prototype selects reviewed, source-linked explanations. It sits downstream of deterministic decoding and does not control equipment. This first version does not browse the web or remember follow-up questions. Unsupported questions must remain unsupported. Updating its reviewed knowledge snapshot is not retraining the model.</p>
 <p>The intended improvement loop is: question → source-supported explanation → optional private feedback → draft correction or software task → review → publication. Chats will not become public content automatically. There is no live chatbot on this page.</p>
 ''')
 letters=sorted(set(e['term'][0].upper() for e in d['entries']));cats=sorted(set(e['category'] for e in d['entries']))
@@ -68,4 +68,6 @@ body+='<script src="/assets/tractorscope/glossary.js" defer></script>'
 page('glossary','TractorScope Glossary',body)
 page('faq','TractorScope FAQ','<p>Practical questions about the present offline work and the planned companion.</p>'+''.join(f'<section id="{f["id"]}"><h2>{h(f["title"])}</h2><p>{h(f["answer"])}</p><p>See: {related(f["related"])}</p><p class="ts-meta">Sources: {refs(f["source_ids"])}. Reviewed {f["reviewed"]}.</p></section>' for f in d['faqs']))
 page('workflow','TractorScope Workflow','<p>The intended product follows a service job from intake to verified outcome. The full sequence is a development goal, not a claim that every stage works today.</p><ol class="ts-workflow">'+''.join(f'<li id="{s["id"]}"><h2>{h(s["title"])}</h2><p>{h(s["description"])}</p><p><strong>Current status:</strong> {h(s["status"])}</p></li>' for s in d['workflow'])+'</ol><h2>Evidence rules throughout</h2><p>Retain originals and version the interpretation. Keep observed, reported, simulated, and inferred information distinct. Missing or unsupported data is not zero. A physical repair, an ECU service operation, and an explanatory AI answer are different things.</p><p>Before any future consequential operation, compatibility, prerequisites, specific confirmation, and a supported recovery procedure must be established. This guide implements no such operation and provides no access-protection bypass.</p><h2>Basis and review</h2><p>This page is the public summary of the project’s reviewed scope as of 20 December 2026. It defines project policy, not an external technical standard. Hardware and machine-specific claims remain unverified. See the glossary entries for external sources supporting the general protocol explanations.</p>')
-print('Generated four TractorScope pages from',d['knowledge_version'])
+for slug, title in [('mission','TractorScope: Our Mission'),('hardware','TractorScope Hardware'),('software','TractorScope Software')]:
+ page(slug,title,(ROOT/'scripts/tractorscope/content'/f'{slug}.html').read_text())
+print('Generated seven TractorScope pages from',d['knowledge_version'])
