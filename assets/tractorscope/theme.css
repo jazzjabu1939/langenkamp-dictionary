@@ -1,0 +1,39 @@
+/* Only loaded for theme: tractorscope. Palette mirrors the local TractorScope app.
+   Retain the shared layout's variable names so header, links, tables and return
+   controls inherit one coherent theme without altering academic pages. */
+:root {
+  --lk-maroon: #28553e;
+  --lk-maroon-dark: #183e31;
+  --lk-ink: #203b2e;
+  --lk-paper: #f4f3ee;
+  --lk-rule: #d8dfd6;
+  --lk-muted: #526057;
+}
+.page-header {
+  background-color: #183e31 !important;
+  background-image: linear-gradient(120deg, #183e31, #28553e) !important;
+}
+.page-header .project-tagline { color: #edf4e9; opacity: 1; }
+.header-nav a.btn { color: #fff; }
+.main-content a { color: #21513a; }
+.main-content a:hover { color: #183e31; }
+.main-content code, .main-content pre { background-color: #e6efdf; }
+.main-content .ts-nav a { border-radius: 7px; }
+.main-content .ts-glossary-button {
+  background: #dcebdd;
+  border-color: #a9b9ad;
+  color: #21513a !important;
+}
+.main-content .ts-glossary-button:hover { background: #ccdfce; }
+.main-content #ts-filter { background: #edf4e9; border-color: #a9b9ad; }
+.main-content #ts-filter button { background: #dcebdd; color: #21513a; }
+.main-content #ts-filter button:hover { background: #ccdfce; }
+.main-content .ts-project :focus-visible,
+.header-nav a:focus-visible, .return-bar a:focus-visible {
+  outline: 3px solid #28553e;
+  outline-offset: 3px;
+}
+.header-nav a:focus-visible { outline-color: #dcebdd; }
+@media print {
+  :root { --lk-paper: #fff; --lk-ink: #000; }
+}

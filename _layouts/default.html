@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#881c1c">
+    <meta name="theme-color" content="{% if page.theme == 'tractorscope' %}#183e31{% else %}#881c1c{% endif %}">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
     {% include head-custom.html %}
@@ -515,6 +515,24 @@
         background: linear-gradient(180deg, #fffaf0 0%, #fffdf8 100%);
       }
 
+      /* The TractorScope entry card marks the transition; other cards stay academic. */
+      .main-content .writing-card.tractorscope-card {
+        border-color: #a9b9ad;
+        border-top-color: #28553e;
+        background: #edf4e9;
+      }
+      .main-content .writing-card.tractorscope-card strong { color: #21513a; }
+      .main-content .writing-card.tractorscope-card .writing-kicker,
+      .main-content .writing-card.tractorscope-card span:last-child { color: #526057; }
+      .main-content .writing-card.tractorscope-card:hover {
+        border-color: #28553e;
+        background: #dcebdd;
+      }
+      .main-content .writing-card.tractorscope-card:focus-visible {
+        outline: 3px solid #28553e;
+        outline-offset: 3px;
+      }
+
       /* Oracle Bone pages: warm bone-paper field with seal-like accents */
       .main-content .oracle-bone-page {
         background: #fffaf0;
@@ -617,6 +635,9 @@
         margin: 1.5rem 0;
       }
     </style>
+    {% if page.theme == 'tractorscope' %}
+    <link rel="stylesheet" href="{{ '/assets/tractorscope/theme.css?v=' | append: site.github.build_revision | relative_url }}">
+    {% endif %}
   </head>
   <body>
     <a id="skip-to-content" href="#content">Skip to the content.</a>
