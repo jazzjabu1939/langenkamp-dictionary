@@ -1,0 +1,1610 @@
+{
+  "schema_version": 1,
+  "knowledge_version": "2026.12.20-1",
+  "reviewed": "2026-12-20",
+  "sources": [
+    {
+      "id": "can",
+      "title": "CSS Electronics — CAN bus explained",
+      "url": "https://www.csselectronics.com/pages/can-bus-simple-intro-tutorial",
+      "note": "Vendor technical introduction; general CAN, not equipment compatibility.",
+      "reviewed": "2026-12-20"
+    },
+    {
+      "id": "j1939",
+      "title": "CSS Electronics — J1939 explained",
+      "url": "https://www.csselectronics.com/pages/j1939-explained-simple-intro-tutorial",
+      "note": "Vendor technical introduction; classical J1939 reference concepts, not a licensed signal database.",
+      "reviewed": "2026-12-20"
+    },
+    {
+      "id": "dbc",
+      "title": "CSS Electronics — DBC files explained",
+      "url": "https://www.csselectronics.com/pages/can-dbc-file-database-intro",
+      "note": "Vendor explanation of decoding and its published engine-speed example.",
+      "reviewed": "2026-12-20"
+    },
+    {
+      "id": "dm1",
+      "title": "CSS Electronics — J1939 DM1 diagnostics",
+      "url": "https://www.csselectronics.com/pages/j1939-73-dm1-diagnostic-message-dtc",
+      "note": "Vendor technical explanation; not an OEM fault or repair manual.",
+      "reviewed": "2026-12-20"
+    },
+    {
+      "id": "cantools",
+      "title": "cantools — upstream README",
+      "url": "https://github.com/cantools/cantools/blob/master/README.rst",
+      "note": "Upstream library documentation read via raw GitHub; demonstrates definition-based decoding, not TractorScope hardware validation.",
+      "reviewed": "2026-12-20"
+    },
+    {
+      "id": "cansub",
+      "title": "CSS Electronics — python-can-cansub README",
+      "url": "https://github.com/CSS-Electronics/python-can-cansub/blob/master/README.md",
+      "note": "Upstream adapter documentation; advertised functionality is not a tested TractorScope capability.",
+      "reviewed": "2026-12-20"
+    },
+    {
+      "id": "dpf",
+      "title": "DieselNet — Diesel Particulate Filters",
+      "url": "https://www.dieselnet.com/tech/dpf.php",
+      "note": "Public preview only, revision 2020.06; general filtration and pressure-drop explanation. Subscription content not accessed.",
+      "reviewed": "2026-12-20"
+    },
+    {
+      "id": "project",
+      "title": "TractorScope — project scope and workflow",
+      "url": "/projects/tractorscope/workflow/",
+      "note": "Project-defined terminology and intended workflow, reviewed against current development records; not an external protocol authority.",
+      "reviewed": "2026-12-20"
+    }
+  ],
+  "entries": [
+    {
+      "id": "airflow",
+      "term": "Airflow",
+      "aliases": [
+        "flow rate",
+        "exhaust flow"
+      ],
+      "category": "Investigation",
+      "definition": "The amount of gas moving through a system per unit time, expressed as volume or mass flow.",
+      "relevance": "Flow and operating conditions affect how a pressure difference should be interpreted.",
+      "example": "",
+      "limitation": "Pressure difference and flow rate are different quantities; relating them requires an applicable model or measurement.",
+      "related": [
+        "differential-pressure",
+        "ecu-estimate",
+        "units"
+      ],
+      "source_ids": [
+        "dpf",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "bam",
+      "term": "BAM",
+      "aliases": [
+        "Broadcast Announce Message"
+      ],
+      "category": "Transport",
+      "definition": "The announcement used to begin a broadcast J1939 transport-protocol transfer.",
+      "relevance": "A long payload is sent as an announcement followed by numbered data packets.",
+      "example": "",
+      "limitation": "Receiving the announcement does not mean all data packets arrived.",
+      "related": [
+        "reassembly",
+        "incomplete",
+        "transport-modes"
+      ],
+      "source_ids": [
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "byte-order",
+      "term": "Byte order",
+      "aliases": [
+        "endianness",
+        "little-endian",
+        "Intel byte order",
+        "bit"
+      ],
+      "category": "Decoding",
+      "definition": "The rule for ordering bytes when interpreting a value spread across more than one byte.",
+      "relevance": "Bit position and byte order determine the raw number extracted.",
+      "example": "",
+      "limitation": "Do not guess the rule from a plausible-looking result.",
+      "related": [
+        "dbc",
+        "scaling",
+        "hexadecimal"
+      ],
+      "source_ids": [
+        "dbc"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "can",
+      "term": "CAN",
+      "aliases": [
+        "Controller Area Network",
+        "CAN bus"
+      ],
+      "category": "Network",
+      "definition": "A network technology that lets electronic controllers exchange short messages.",
+      "relevance": "It is the transport beneath many vehicle protocols.",
+      "example": "",
+      "limitation": "Seeing CAN traffic does not establish J1939 coverage, diagnostic access, or programming support.",
+      "related": [
+        "frame",
+        "j1939",
+        "ecu"
+      ],
+      "source_ids": [
+        "can"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "channel",
+      "term": "Channel",
+      "aliases": [
+        "bus channel"
+      ],
+      "category": "Network",
+      "definition": "The recording’s label for the network interface or bus on which a frame was observed.",
+      "relevance": "Identical identifiers on different buses need not mean the same thing.",
+      "example": "",
+      "limitation": "Do not merge channels without preserving where each observation came from.",
+      "related": [
+        "source-address",
+        "recording"
+      ],
+      "source_ids": [
+        "cantools",
+        "cansub"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "conversion-method",
+      "term": "Conversion method",
+      "aliases": [
+        "CM",
+        "SPN conversion method"
+      ],
+      "category": "Protocol",
+      "definition": "A DTC field indicating the SPN encoding method.",
+      "relevance": "The decoder must recognise the supported packing before interpreting the SPN.",
+      "example": "",
+      "limitation": "It is not severity. A decoder limited to modern packing must not silently reinterpret older packing.",
+      "related": [
+        "dtc",
+        "spn",
+        "unsupported"
+      ],
+      "source_ids": [
+        "dm1",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "coverage",
+      "term": "Coverage",
+      "aliases": [
+        "decoded",
+        "partial"
+      ],
+      "category": "Data quality",
+      "definition": "The part of the captured data a particular decoder and definition set can interpret.",
+      "relevance": "It makes known and unknown portions visible.",
+      "example": "",
+      "limitation": "Partial coverage means some fields are understood, not that the machine is partly healthy.",
+      "related": [
+        "unsupported",
+        "incomplete",
+        "decoding"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "dbc",
+      "term": "DBC",
+      "aliases": [
+        "CAN database",
+        "signal dictionary"
+      ],
+      "category": "Decoding",
+      "definition": "A file describing how message bits map to named signals and values.",
+      "relevance": "It supplies details such as position, byte order, scale, and units.",
+      "example": "",
+      "limitation": "A DBC must match the message and application; having a file is not evidence of equipment compatibility.",
+      "related": [
+        "decoding",
+        "scaling",
+        "provenance"
+      ],
+      "source_ids": [
+        "dbc",
+        "cantools"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "decoding",
+      "term": "Decoding",
+      "aliases": [
+        "signal definition"
+      ],
+      "category": "Decoding",
+      "definition": "Applying known rules to turn message bytes into fields or readings.",
+      "relevance": "It makes recorded data readable and repeatable.",
+      "example": "",
+      "limitation": "Plausible output can still be wrong if the rules do not apply. Decoding is not diagnosis.",
+      "related": [
+        "dbc",
+        "scaling",
+        "coverage"
+      ],
+      "source_ids": [
+        "dbc",
+        "cantools"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "destination-address",
+      "term": "Destination address",
+      "aliases": [
+        "DA",
+        "recipient"
+      ],
+      "category": "Network",
+      "definition": "The addressed recipient of a destination-specific J1939 message.",
+      "relevance": "It helps distinguish separate conversations.",
+      "example": "",
+      "limitation": "Not every J1939 message has a specific recipient; broadcast and destination-specific formats differ.",
+      "related": [
+        "source-address",
+        "pgn",
+        "reassembly"
+      ],
+      "source_ids": [
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "diagnostic-scan",
+      "term": "Diagnostic scan",
+      "aliases": [
+        "ECU scan",
+        "active diagnostic read"
+      ],
+      "category": "Evidence",
+      "definition": "A supported diagnostic exchange that requests information from controllers.",
+      "relevance": "It differs from reading an existing recording or listening to broadcast traffic.",
+      "example": "",
+      "limitation": "TractorScope’s present public reference work does not establish live diagnostic access.",
+      "related": [
+        "raw-capture",
+        "ecu",
+        "dm1"
+      ],
+      "source_ids": [
+        "j1939",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "differential-pressure",
+      "term": "Differential pressure",
+      "aliases": [
+        "pressure drop",
+        "delta pressure"
+      ],
+      "category": "Investigation",
+      "definition": "The difference in pressure between two measurement points.",
+      "relevance": "Across a filter, pressure drop can be relevant to restriction under the observed conditions.",
+      "example": "",
+      "limitation": "It is not a direct airflow measurement. A low value alone cannot distinguish changed flow, sensor issues, or changed hardware.",
+      "related": [
+        "dpf",
+        "airflow",
+        "sensor-measurement"
+      ],
+      "source_ids": [
+        "dpf",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "direction",
+      "term": "Direction",
+      "aliases": [
+        "Rx",
+        "Tx",
+        "received",
+        "transmitted"
+      ],
+      "category": "Network",
+      "definition": "Whether a logger describes a frame as received or transmitted relative to its interface.",
+      "relevance": "It helps distinguish observed traffic from traffic sent by the recording interface.",
+      "example": "",
+      "limitation": "Rx does not mean the whole system was passive; inspect the capture configuration and provenance.",
+      "related": [
+        "raw-capture",
+        "recording"
+      ],
+      "source_ids": [
+        "cansub",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "dlc",
+      "term": "DLC",
+      "aliases": [
+        "Data Length Code",
+        "CAN FD",
+        "RTR"
+      ],
+      "category": "Network",
+      "definition": "A frame field encoding data length. Classical CAN carries up to eight data bytes; CAN FD supports larger payloads.",
+      "relevance": "Length and format flags tell a parser what kind of frame it has.",
+      "example": "",
+      "limitation": "A DLC is not always a direct byte count in CAN FD. RTR marks a classical remote request, not ordinary data. The bounded reference decoder does not establish FD or RTR support.",
+      "related": [
+        "frame",
+        "payload",
+        "unsupported"
+      ],
+      "source_ids": [
+        "can",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "dm1",
+      "term": "DM1",
+      "aliases": [
+        "Diagnostic Message 1",
+        "active faults"
+      ],
+      "category": "Protocol",
+      "definition": "The J1939 message reporting active diagnostic trouble codes and diagnostic lamp states.",
+      "relevance": "It can carry fault observations in a single frame or a longer transport message.",
+      "example": "",
+      "limitation": "No DM1 in a recording does not prove there are no faults or stored codes.",
+      "related": [
+        "dtc",
+        "lamp-status",
+        "bam"
+      ],
+      "source_ids": [
+        "dm1"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "dpf",
+      "term": "DPF",
+      "aliases": [
+        "Diesel Particulate Filter"
+      ],
+      "category": "Investigation",
+      "definition": "An exhaust filter that captures diesel particulate matter.",
+      "relevance": "Its condition belongs in an evidence-based investigation of the whole system.",
+      "example": "",
+      "limitation": "A single pressure trace does not establish filter condition or an appropriate repair.",
+      "related": [
+        "differential-pressure",
+        "sensor-measurement",
+        "verification"
+      ],
+      "source_ids": [
+        "dpf",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "dtc",
+      "term": "DTC",
+      "aliases": [
+        "Diagnostic Trouble Code"
+      ],
+      "category": "Protocol",
+      "definition": "A controller-reported diagnostic code. A J1939 DTC includes SPN, FMI, occurrence count, and conversion-method information.",
+      "relevance": "It is evidence to investigate alongside conditions and other observations.",
+      "example": "",
+      "limitation": "A repeated code in many frames is not necessarily many distinct faults.",
+      "related": [
+        "dm1",
+        "occurrence-count",
+        "conversion-method"
+      ],
+      "source_ids": [
+        "dm1"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "ecu",
+      "term": "ECU",
+      "aliases": [
+        "Electronic Control Unit",
+        "controller"
+      ],
+      "category": "Network",
+      "definition": "An electronic controller that monitors or controls part of a machine.",
+      "relevance": "Several controllers may share a bus and report different observations.",
+      "example": "",
+      "limitation": "A sender address alone is not a verified physical controller identity.",
+      "related": [
+        "source-address",
+        "channel"
+      ],
+      "source_ids": [
+        "can",
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "ecu-estimate",
+      "term": "ECU estimate",
+      "aliases": [
+        "calculated value",
+        "modelled value"
+      ],
+      "category": "Investigation",
+      "definition": "A value calculated by a controller from inputs and an internal model, rather than a direct reading of that quantity.",
+      "relevance": "Knowing the origin prevents a calculated value being treated as independent physical evidence.",
+      "example": "",
+      "limitation": "The estimate’s assumptions and applicability may be unknown.",
+      "related": [
+        "sensor-measurement",
+        "provenance"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "fmi",
+      "term": "FMI",
+      "aliases": [
+        "Failure Mode Identifier"
+      ],
+      "category": "Protocol",
+      "definition": "The failure-mode category reported as part of a J1939 diagnostic trouble code.",
+      "relevance": "It qualifies the reported problem associated with an SPN.",
+      "example": "",
+      "limitation": "It does not prove that a named part has failed or prescribe a repair.",
+      "related": [
+        "spn",
+        "dtc",
+        "dm1"
+      ],
+      "source_ids": [
+        "dm1"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "frame",
+      "term": "Frame",
+      "aliases": [
+        "CAN frame"
+      ],
+      "category": "Network",
+      "definition": "One network transmission, including an identifier, control information, and any data bytes.",
+      "relevance": "Frames are the small units saved in a raw recording.",
+      "example": "",
+      "limitation": "A logical message may need several frames; one frame need not contain a complete reading.",
+      "related": [
+        "payload",
+        "bam",
+        "identifier"
+      ],
+      "source_ids": [
+        "can",
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "hexadecimal",
+      "term": "Hexadecimal",
+      "aliases": [
+        "hex",
+        "byte",
+        "raw bytes"
+      ],
+      "category": "Network",
+      "definition": "Base-16 notation using 0–9 and A–F; a byte is eight bits and is commonly written as two hex digits.",
+      "relevance": "It is a compact way to inspect recorded values.",
+      "example": "The byte 0A represents decimal 10.",
+      "limitation": "Hexadecimal is notation, not a diagnosis or a signal definition.",
+      "related": [
+        "payload",
+        "decoding"
+      ],
+      "source_ids": [
+        "can",
+        "dbc"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "identifier",
+      "term": "Identifier",
+      "aliases": [
+        "CAN ID",
+        "arbitration ID",
+        "extended ID"
+      ],
+      "category": "Network",
+      "definition": "The identifier associated with a CAN frame; classical CAN uses 11-bit or extended 29-bit identifiers.",
+      "relevance": "Its meaning depends on the protocol. J1939 uses extended identifiers with structured fields.",
+      "example": "",
+      "limitation": "An identifier is not a vehicle serial number. Preserve the extended-format flag.",
+      "related": [
+        "pgn",
+        "source-address",
+        "frame"
+      ],
+      "source_ids": [
+        "can",
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "incomplete",
+      "term": "Incomplete",
+      "aliases": [
+        "missing packet",
+        "truncated"
+      ],
+      "category": "Data quality",
+      "definition": "Data with required pieces missing, so a full interpretation cannot be made.",
+      "relevance": "Report the gap instead of silently manufacturing values.",
+      "example": "",
+      "limitation": "A better dictionary cannot recover bytes that were not recorded.",
+      "related": [
+        "reassembly",
+        "unsupported",
+        "invalid"
+      ],
+      "source_ids": [
+        "project",
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "invalid",
+      "term": "Invalid",
+      "aliases": [
+        "malformed",
+        "rejected data"
+      ],
+      "category": "Data quality",
+      "definition": "Data that fails the parser’s or definition’s stated validity rules.",
+      "relevance": "Show the rejection and its reason while retaining the original evidence.",
+      "example": "",
+      "limitation": "Do not replace rejected values with zero or silently omit them from coverage reporting.",
+      "related": [
+        "incomplete",
+        "unavailable",
+        "provenance"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "j1939",
+      "term": "J1939",
+      "aliases": [
+        "SAE J1939"
+      ],
+      "category": "Protocol",
+      "definition": "A family of SAE standards for vehicle communication, widely used in heavy-duty equipment.",
+      "relevance": "It supplies conventions for messages, parameters, addressing, and diagnostics over CAN.",
+      "example": "",
+      "limitation": "A machine using CAN is not automatically covered by a particular J1939 decoder.",
+      "related": [
+        "pgn",
+        "spn",
+        "dm1"
+      ],
+      "source_ids": [
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "job",
+      "term": "Job",
+      "aliases": [
+        "service case"
+      ],
+      "category": "Evidence",
+      "definition": "A container for one equipment investigation: its question, recordings, observations, and outcome.",
+      "relevance": "It keeps evidence tied to the case that produced it.",
+      "example": "",
+      "limitation": "A saved job is not a confirmed diagnosis.",
+      "related": [
+        "recording",
+        "provenance",
+        "verification"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "lamp-status",
+      "term": "Lamp status",
+      "aliases": [
+        "amber warning lamp",
+        "flash"
+      ],
+      "category": "Protocol",
+      "definition": "The diagnostic lamp and flash states reported in a message.",
+      "relevance": "They preserve what the reporting controller indicated at that time.",
+      "example": "",
+      "limitation": "A constructed example says nothing about a real machine’s lamp or operating safety; lamp-off alone does not verify a repair.",
+      "related": [
+        "dm1",
+        "verification",
+        "simulation"
+      ],
+      "source_ids": [
+        "dm1",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "local-ai",
+      "term": "Local AI",
+      "aliases": [
+        "offline AI",
+        "Ask TractorScope"
+      ],
+      "category": "Companion",
+      "definition": "A model running on a local computer, with answers grounded in a selected knowledge snapshot.",
+      "relevance": "The planned companion can explain terminology and point to sources without replacing deterministic decoding.",
+      "example": "",
+      "limitation": "Local does not mean correct. Public chat and vehicle-specific diagnosis are not provided by this glossary; knowledge updates are not model retraining.",
+      "related": [
+        "provenance",
+        "unsupported",
+        "reference"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "occurrence-count",
+      "term": "Occurrence count",
+      "aliases": [
+        "OC"
+      ],
+      "category": "Protocol",
+      "definition": "The count field reported by the controller for a diagnostic fault.",
+      "relevance": "Keep it separate from the number of times a logger sees the same code.",
+      "example": "",
+      "limitation": "It is not a count of repairs, recorded frames, or independently confirmed failures.",
+      "related": [
+        "dtc",
+        "dm1"
+      ],
+      "source_ids": [
+        "dm1"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "orphan-packet",
+      "term": "Orphan packet",
+      "aliases": [
+        "timeout",
+        "pacing"
+      ],
+      "category": "Transport",
+      "definition": "A data packet for which the decoder has no matching active transport announcement.",
+      "relevance": "It may reflect a capture that began late, a missing announcement, or a rejected session.",
+      "example": "",
+      "limitation": "Timing gaps and unexpected packet spacing also need reporting; do not assume a complete message.",
+      "related": [
+        "reassembly",
+        "incomplete",
+        "timestamp"
+      ],
+      "source_ids": [
+        "j1939",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "payload",
+      "term": "Payload",
+      "aliases": [
+        "data field",
+        "logical message"
+      ],
+      "category": "Network",
+      "definition": "The data carried by a frame or by a reconstructed multi-frame message.",
+      "relevance": "Decoders interpret these bytes using applicable definitions.",
+      "example": "",
+      "limitation": "A frame payload and a complete long-message payload are not interchangeable.",
+      "related": [
+        "frame",
+        "reassembly",
+        "decoding"
+      ],
+      "source_ids": [
+        "can",
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "pgn",
+      "term": "PGN",
+      "aliases": [
+        "Parameter Group Number"
+      ],
+      "category": "Protocol",
+      "definition": "A J1939 number identifying a parameter group or message type.",
+      "relevance": "It tells a decoder which family of data to expect.",
+      "example": "",
+      "limitation": "A PGN is not a fault diagnosis. Deriving it from the CAN ID depends on the J1939 message format.",
+      "related": [
+        "identifier",
+        "spn",
+        "j1939"
+      ],
+      "source_ids": [
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "provenance",
+      "term": "Provenance",
+      "aliases": [
+        "source",
+        "file fingerprint",
+        "SHA-256"
+      ],
+      "category": "Evidence",
+      "definition": "The record of where evidence and definitions came from and which versions were used.",
+      "relevance": "It makes reinterpretation and review traceable. A file fingerprint can help check whether a file changed.",
+      "example": "",
+      "limitation": "A fingerprint is not proof of authenticity, machine identity, or a correct diagnosis.",
+      "related": [
+        "recording",
+        "dbc",
+        "verification"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "raw-capture",
+      "term": "Raw capture",
+      "aliases": [
+        "passive capture"
+      ],
+      "category": "Evidence",
+      "definition": "Recorded frames before signal interpretation.",
+      "relevance": "Keep these bytes when definitions or conclusions change.",
+      "example": "",
+      "limitation": "Passive reception is not an ECU scan and may miss information available only on request.",
+      "related": [
+        "diagnostic-scan",
+        "decoding",
+        "recording"
+      ],
+      "source_ids": [
+        "can",
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "reassembly",
+      "term": "Reassembly",
+      "aliases": [
+        "multi-packet message",
+        "transport protocol"
+      ],
+      "category": "Transport",
+      "definition": "Putting transport packets back into a complete logical message.",
+      "relevance": "The decoder must preserve the conversation context and packet sequence.",
+      "example": "",
+      "limitation": "Missing or conflicting pieces cannot be filled in by a DBC or by AI.",
+      "related": [
+        "bam",
+        "incomplete",
+        "orphan-packet"
+      ],
+      "source_ids": [
+        "j1939",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "recording",
+      "term": "Recording",
+      "aliases": [
+        "capture file",
+        "log"
+      ],
+      "category": "Evidence",
+      "definition": "A saved sequence of network observations with timing and frame metadata.",
+      "relevance": "It can be examined again without reconnecting to the machine.",
+      "example": "",
+      "limitation": "A recording covers only what the logger captured, on the selected channels and during that interval.",
+      "related": [
+        "raw-capture",
+        "timestamp",
+        "channel"
+      ],
+      "source_ids": [
+        "cansub",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "reference",
+      "term": "Reference example",
+      "aliases": [
+        "test vector",
+        "621 RPM"
+      ],
+      "category": "Evidence",
+      "definition": "A documented example used to compare an implementation with an expected interpretation.",
+      "relevance": "It tests a bounded decoding claim with a known basis.",
+      "example": "",
+      "limitation": "A published 621 rpm example is not a measurement from the reader’s machine or proof it is healthy.",
+      "related": [
+        "simulation",
+        "scaling",
+        "coverage"
+      ],
+      "source_ids": [
+        "dbc",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "transport-modes",
+      "term": "RTS/CTS and ETP",
+      "aliases": [
+        "Request to Send",
+        "Clear to Send",
+        "Extended Transport Protocol"
+      ],
+      "category": "Transport",
+      "definition": "Other multi-packet exchange mechanisms: RTS/CTS uses a managed exchange; ETP is an extended transport mechanism.",
+      "relevance": "Transport support must be named, rather than implied by a generic “J1939 supported” label.",
+      "example": "",
+      "limitation": "The current TractorScope reference slice reconstructs bounded BAM, not RTS/CTS or ETP.",
+      "related": [
+        "bam",
+        "reassembly",
+        "unsupported"
+      ],
+      "source_ids": [
+        "j1939",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "scaling",
+      "term": "Scaling and offset",
+      "aliases": [
+        "scale factor",
+        "physical value"
+      ],
+      "category": "Decoding",
+      "definition": "The conversion from an extracted raw number to a physical value: raw × scale + offset.",
+      "relevance": "It turns encoded counts into a reading with units.",
+      "example": "The published reference uses 4968 × 0.125 + 0 = 621 rpm. This is a decoding example, not a tractor test.",
+      "limitation": "Check validity and unavailable markers before treating a numeric result as a measurement.",
+      "related": [
+        "units",
+        "dbc",
+        "unavailable"
+      ],
+      "source_ids": [
+        "dbc"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "sensor-measurement",
+      "term": "Sensor measurement",
+      "aliases": [
+        "measured value"
+      ],
+      "category": "Investigation",
+      "definition": "A value originating from a physical sensing device, possibly conditioned or processed before reporting.",
+      "relevance": "It should be distinguished from a model estimate or an app calculation.",
+      "example": "",
+      "limitation": "A reported reading is not proof of sensor accuracy; applicable checks and independent evidence may be needed.",
+      "related": [
+        "ecu-estimate",
+        "differential-pressure",
+        "provenance"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "simulation",
+      "term": "Simulation",
+      "aliases": [
+        "fictional scenario",
+        "synthetic data"
+      ],
+      "category": "Evidence",
+      "definition": "Constructed data used to exercise software or an investigation workflow.",
+      "relevance": "It lets a workflow be explored without representing a real repair or vehicle test.",
+      "example": "",
+      "limitation": "A simulated success must never be recorded as measured machine evidence.",
+      "related": [
+        "reference",
+        "verification"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "source-address",
+      "term": "Source address",
+      "aliases": [
+        "SA",
+        "sender"
+      ],
+      "category": "Network",
+      "definition": "The J1939 address of the sender, carried in the CAN identifier.",
+      "relevance": "It keeps observations from different senders separate.",
+      "example": "",
+      "limitation": "Addresses can be assigned through address claiming; an address alone is not verified machine identity.",
+      "related": [
+        "destination-address",
+        "ecu",
+        "channel"
+      ],
+      "source_ids": [
+        "j1939",
+        "dm1"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "spn",
+      "term": "SPN",
+      "aliases": [
+        "Suspect Parameter Number"
+      ],
+      "category": "Protocol",
+      "definition": "A J1939 number identifying a parameter, also used to identify the subject of a diagnostic trouble code.",
+      "relevance": "It connects a numeric field or fault observation to its defined subject.",
+      "example": "SPN 190 identifies engine speed in the published reference example.",
+      "limitation": "A number alone does not establish an OEM-specific meaning, cause, or repair.",
+      "related": [
+        "pgn",
+        "fmi",
+        "dtc"
+      ],
+      "source_ids": [
+        "j1939",
+        "dm1"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "stale",
+      "term": "Stale",
+      "aliases": [
+        "old reading"
+      ],
+      "category": "Data quality",
+      "definition": "A reading too old for the purpose for which it is being used.",
+      "relevance": "The relevant timestamp and expected update behaviour must remain visible.",
+      "example": "",
+      "limitation": "There is no universal age limit for every signal or investigation.",
+      "related": [
+        "timestamp",
+        "unavailable"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "timestamp",
+      "term": "Timestamp",
+      "aliases": [
+        "microsecond",
+        "µs",
+        "epoch",
+        "elapsed time"
+      ],
+      "category": "Evidence",
+      "definition": "The time assigned to a recorded observation. An epoch time uses a defined origin; elapsed time uses a local starting point.",
+      "relevance": "Timing helps order frames and judge whether a reading is current.",
+      "example": "",
+      "limitation": "Units and clock origin must be known before comparing recordings; µs means one millionth of a second.",
+      "related": [
+        "stale",
+        "recording",
+        "reassembly"
+      ],
+      "source_ids": [
+        "cansub",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "unavailable",
+      "term": "Unavailable",
+      "aliases": [
+        "not available",
+        "N/A"
+      ],
+      "category": "Data quality",
+      "definition": "A value that the applicable definition marks as not supplied, or a capability that is not currently offered.",
+      "relevance": "It tells the reader that there is no usable reading or action here.",
+      "example": "",
+      "limitation": "Unavailable is not numeric zero. Special-value rules depend on the specific field.",
+      "related": [
+        "zero",
+        "invalid",
+        "unsupported"
+      ],
+      "source_ids": [
+        "j1939",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "units",
+      "term": "Units",
+      "aliases": [
+        "rpm",
+        "kPa",
+        "physical units"
+      ],
+      "category": "Decoding",
+      "definition": "The stated measurement scale, such as revolutions per minute for rotational speed or kilopascals for pressure.",
+      "relevance": "A number without units is often not meaningfully comparable.",
+      "example": "",
+      "limitation": "Pressure units cannot be relabelled as airflow units; conversions do not establish sensor accuracy.",
+      "related": [
+        "scaling",
+        "differential-pressure",
+        "sensor-measurement"
+      ],
+      "source_ids": [
+        "dbc",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "unsupported",
+      "term": "Unsupported",
+      "aliases": [
+        "unknown definition",
+        "complete but unknown"
+      ],
+      "category": "Data quality",
+      "definition": "Data for which the current tool has no supported interpretation.",
+      "relevance": "Keep the bytes so a validated definition may be applied later.",
+      "example": "",
+      "limitation": "Complete data can still be unsupported. Unsupported does not mean zero, normal, or absent.",
+      "related": [
+        "incomplete",
+        "unavailable",
+        "dbc"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "verification",
+      "term": "Verification",
+      "aliases": [
+        "before-and-after evidence",
+        "service outcome"
+      ],
+      "category": "Investigation",
+      "definition": "Checking the proposed outcome against relevant evidence after work is performed.",
+      "relevance": "Record resolved, unresolved, or inconclusive outcomes and preserve the basis for each.",
+      "example": "",
+      "limitation": "Cleared codes or a dark warning lamp alone do not establish that the original cause was corrected.",
+      "related": [
+        "job",
+        "provenance",
+        "lamp-status"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "zero",
+      "term": "Zero",
+      "aliases": [
+        "0"
+      ],
+      "category": "Data quality",
+      "definition": "A numeric value of zero after the data has passed the relevant interpretation and validity checks.",
+      "relevance": "Zero may be a real reading and must remain distinct from missing data.",
+      "example": "",
+      "limitation": "Zero alone is not a health assessment; verify units, conditions, and signal meaning.",
+      "related": [
+        "unavailable",
+        "scaling",
+        "invalid"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    }
+  ],
+  "faqs": [
+    {
+      "id": "where-recordings-come-from",
+      "title": "Where do recordings come from?",
+      "answer": "A logger or compatible interface records network traffic and exports a file. TractorScope currently works with saved imports and labelled reference examples. This does not mean that its own live capture has been validated.",
+      "related": [
+        "recording",
+        "raw-capture"
+      ],
+      "source_ids": [
+        "cansub",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Current offline reference work and intended product workflow."
+    },
+    {
+      "id": "file-not-live",
+      "title": "Is opening a file the same as connecting to my tractor?",
+      "answer": "No. A saved file can be examined offline. A live connection needs separate hardware, configuration, and compatibility checks. Even traffic on a bus does not establish diagnostic access.",
+      "related": [
+        "diagnostic-scan",
+        "can"
+      ],
+      "source_ids": [
+        "can",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Current offline reference work and intended product workflow."
+    },
+    {
+      "id": "complete-unknown",
+      "title": "How can a message be complete but unknown?",
+      "answer": "All required bytes may be present while the applicable signal definitions are missing or unsupported. Preserve the bytes; do not invent names or values.",
+      "related": [
+        "unsupported",
+        "dbc"
+      ],
+      "source_ids": [
+        "dbc",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Current offline reference work and intended product workflow."
+    },
+    {
+      "id": "missing-pieces",
+      "title": "Can a better dictionary fix missing packets?",
+      "answer": "No. A definition explains bytes; it cannot supply evidence that was never captured. An incomplete transport message remains incomplete.",
+      "related": [
+        "incomplete",
+        "reassembly"
+      ],
+      "source_ids": [
+        "j1939",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Current offline reference work and intended product workflow."
+    },
+    {
+      "id": "rpm-health",
+      "title": "Does 621 rpm prove my tractor is healthy?",
+      "answer": "No. The number is a published decoding reference, useful for checking conversion. It is not a reading from your machine, a model-compatibility test, or a health assessment.",
+      "related": [
+        "reference",
+        "scaling"
+      ],
+      "source_ids": [
+        "dbc"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Current offline reference work and intended product workflow."
+    },
+    {
+      "id": "fault-counts",
+      "title": "Do repeated fault observations mean repeated failures?",
+      "answer": "Not necessarily. The same active DTC may appear in repeated messages. Keep distinct codes, repeated observations, and the sender’s occurrence count separate.",
+      "related": [
+        "dtc",
+        "occurrence-count",
+        "dm1"
+      ],
+      "source_ids": [
+        "dm1"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Current offline reference work and intended product workflow."
+    },
+    {
+      "id": "pressure-flow",
+      "title": "Is differential pressure the same as airflow?",
+      "answer": "No. It measures a pressure difference, not how much gas passes per unit time. Interpretation needs operating conditions, applicable signal definitions, and evidence about the measurement system. One trace cannot establish DPF condition.",
+      "related": [
+        "differential-pressure",
+        "airflow",
+        "dpf"
+      ],
+      "source_ids": [
+        "dpf",
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Current offline reference work and intended product workflow."
+    },
+    {
+      "id": "question-command",
+      "title": "Does typing a question execute a command?",
+      "answer": "No. A question describes what the user wants to understand. The planned assistant is read-only; its text cannot authorise a machine operation. Any future supported service action needs its own specific confirmation and validated execution path.",
+      "related": [
+        "local-ai",
+        "job",
+        "verification"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Current offline reference work and intended product workflow."
+    },
+    {
+      "id": "retain-originals",
+      "title": "What happens to the original evidence?",
+      "answer": "The project’s archive design retains the original import and its provenance separately from interpretations. A changed definition should produce a traceable new interpretation, not a rewritten original. Public glossary data contains no private job recordings.",
+      "related": [
+        "recording",
+        "provenance",
+        "decoding"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Current offline reference work and intended product workflow."
+    },
+    {
+      "id": "ai-limits",
+      "title": "What can local AI establish?",
+      "answer": "It can help explain reviewed material and point to relevant sources. It cannot manufacture missing bytes, establish equipment compatibility, or turn an unvalidated code into a repair instruction. Unsupported questions need an honest limit, not an invented answer.",
+      "related": [
+        "local-ai",
+        "unsupported",
+        "incomplete"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Current offline reference work and intended product workflow."
+    },
+    {
+      "id": "no-dm1",
+      "title": "No DM1 appeared. Does that mean there are no faults?",
+      "answer": "No. Recording coverage, the selected bus, timing, and diagnostic access all matter. Passive traffic is not a complete scan, and stored faults may require supported requests.",
+      "related": [
+        "dm1",
+        "diagnostic-scan",
+        "coverage"
+      ],
+      "source_ids": [
+        "dm1",
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Current offline reference work and intended product workflow."
+    },
+    {
+      "id": "public-private",
+      "title": "Is this a public chat or a place to upload my job?",
+      "answer": "Neither. This is a static public guide. Search filters text in your browser; it does not submit a question. The planned local companion will use selected context and optional private feedback. Publication will require review, never automatic copying of chats.",
+      "related": [
+        "local-ai",
+        "job",
+        "provenance"
+      ],
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Current offline reference work and intended product workflow."
+    }
+  ],
+  "workflow": [
+    {
+      "id": "intake",
+      "title": "Intake",
+      "description": "Record the question, symptoms, conditions, and evidence origin. Distinguish an owner report from a physical observation.",
+      "status": "Offline jobs and notes are implemented; this is not diagnosis.",
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Intended product; status describes current implementation."
+    },
+    {
+      "id": "connection",
+      "title": "Connection and access",
+      "description": "Verify the exact interface, machine, and supported access. Adapter detected, traffic received, signals decoded, and diagnostic access are separate claims.",
+      "status": "Hardware and machine-specific coverage remain unverified.",
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Intended product; status describes current implementation."
+    },
+    {
+      "id": "acquisition",
+      "title": "Acquisition",
+      "description": "Retain the original recording, timestamps, channels, and rejected or missing data. Separate passive capture from active diagnostic requests.",
+      "status": "Saved-file import and archive work today; validated live acquisition is future work.",
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Intended product; status describes current implementation."
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "description": "Apply matching definitions; expose units, sources, unknowns, and data quality. Separate sensor measurements, ECU estimates, and app calculations.",
+      "status": "Bounded reference decoding works; broader vehicle coverage is not established.",
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Intended product; status describes current implementation."
+    },
+    {
+      "id": "diagnosis",
+      "title": "Diagnosis",
+      "description": "Compare hypotheses with supporting and contradictory evidence. Record missing checks and distinguish a proposal from a confirmed conclusion.",
+      "status": "Fictional DPF scenarios exercise this workflow; automated vehicle diagnosis is not validated.",
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Intended product; status describes current implementation."
+    },
+    {
+      "id": "proposal",
+      "title": "Proposed correction",
+      "description": "Describe an applicable procedure, prerequisites, expected result, limits, and a verification plan. Some work requires physical repair or external tools.",
+      "status": "Simulation and planning only; no real repair or programming capability is claimed.",
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Intended product; status describes current implementation."
+    },
+    {
+      "id": "confirmation",
+      "title": "Specific confirmation",
+      "description": "Confirm the particular target and change immediately before a consequential action. A diagnosis is not blanket permission for writes.",
+      "status": "Required future gate, not an available machine-operation button.",
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Intended product; status describes current implementation."
+    },
+    {
+      "id": "execution",
+      "title": "Supported execution",
+      "description": "Perform only individually validated operations using an authorised procedure, compatible tools, and documented failure handling.",
+      "status": "Future product goal, including supported ECU service/programming where feasible. Not implemented here.",
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Intended product; status describes current implementation."
+    },
+    {
+      "id": "verification",
+      "title": "Verification and history",
+      "description": "Compare relevant before/after evidence under stated conditions. Record resolved, unresolved, or inconclusive outcomes; retain failures and uncertainty.",
+      "status": "Offline records and simulated outcomes exist. Real repair verification remains to be validated.",
+      "source_ids": [
+        "project"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "Intended product; status describes current implementation."
+    }
+  ]
+}

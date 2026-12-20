@@ -1,0 +1,18 @@
+.ts-project { overflow-wrap: anywhere; }
+.ts-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.2rem; margin: 1.25rem 0 1.8rem; }
+.ts-glossary-button { background: #e5f2dc; border: 1px solid #a6c394; border-radius: .3rem; color: #254d28 !important; padding: .45rem .85rem; font-weight: 600; }
+.ts-meta { font-size: .88rem; color: #526057; }
+.ts-entry { border-top: 1px solid #d7dfd9; padding: .5rem 0 1.5rem; scroll-margin-top: 1rem; }
+.ts-alpha { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0; }
+.ts-alpha a { min-width: 1.3rem; }
+.ts-project details { margin: .8rem 0; }
+.ts-project summary { cursor: pointer; }
+#ts-filter { background: #f4f7f2; padding: 1rem; border: 1px solid #d7dfd9; border-radius: .3rem; }
+#ts-filter label { display: block; margin: .5rem 0 .25rem; font-weight: 600; }
+#ts-filter input, #ts-filter select { width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; padding: .55rem; background: white; color: #233329; border: 1px solid #7d8e80; border-radius: .2rem; }
+#ts-filter button { font: inherit; margin-top: .8rem; padding: .45rem .8rem; background: white; color: #233329; border: 1px solid #7d8e80; border-radius: .2rem; cursor: pointer; }
+.ts-project :focus-visible { outline: 3px solid #3d6650; outline-offset: 3px; }
+.ts-project [hidden] { display: none !important; }
+.ts-workflow { padding-left: 1.5rem; }
+@media (max-width: 450px) { .ts-nav { gap: .75rem; } .ts-entry { padding-bottom: 1rem; } }
+@media print { #ts-filter { display: none; } .ts-project [hidden] { display: block !important; } #ts-empty { display: none !important; } }
