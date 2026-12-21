@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "knowledge_version": "2026.12.20-2",
+  "knowledge_version": "2026.12.20-3",
   "reviewed": "2026-12-20",
   "sources": [
     {
@@ -47,9 +47,9 @@
     },
     {
       "id": "dpf",
-      "title": "DieselNet — Diesel Particulate Filters",
+      "title": "DieselNet — Diesel Particulate Filters (preview; full article requires subscription)",
       "url": "https://www.dieselnet.com/tech/dpf.php",
-      "note": "Public preview only, revision 2020.06; general filtration and pressure-drop explanation. Subscription content not accessed.",
+      "note": "Public preview only; full article requires subscription and was not accessed. Background on filtration, not sole evidence for the pressure/flow relationship.",
       "reviewed": "2026-12-20"
     },
     {
@@ -85,6 +85,20 @@
       "title": "CSS Electronics — CAN software and API tools",
       "url": "https://www.csselectronics.com/pages/can-bus-software-api-tools",
       "note": "Vendor documentation; terminology and advertised functions, not TractorScope or exact-machine validation.",
+      "reviewed": "2026-12-20"
+    },
+    {
+      "id": "bosch-pressure",
+      "title": "Bosch Mobility — Differential pressure sensor (Operating principle)",
+      "url": "https://www.bosch-mobility.com/en/solutions/sensors/differential-pressure-sensor/",
+      "note": "Accessible manufacturer explanation: measures pressure difference; software evaluates the reading. General sensor function, not Kubota compatibility or service limits.",
+      "reviewed": "2026-12-20"
+    },
+    {
+      "id": "pressure-flow",
+      "title": "Auto-Cleanse — Understanding DPF Differential Pressure (Why exhaust flow changes the picture)",
+      "url": "https://www.auto-cleanse.co.uk/blog/understanding-dpf-differential-pressure",
+      "note": "Accessible repair-provider explanation: pressure drop changes with exhaust flow and test conditions. General context only; no generic thresholds or provider recommendations adopted.",
       "reviewed": "2026-12-20"
     }
   ],
@@ -218,7 +232,8 @@
         "units"
       ],
       "source_ids": [
-        "dpf",
+        "bosch-pressure",
+        "pressure-flow",
         "project"
       ],
       "reviewed": "2026-12-20",
@@ -740,10 +755,10 @@
         "SPN conversion method"
       ],
       "category": "Protocol",
-      "definition": "A DTC field indicating the SPN encoding method.",
-      "relevance": "The decoder must recognise the supported packing before interpreting the SPN.",
-      "example": "",
-      "limitation": "It is not severity. A decoder limited to modern packing must not silently reinterpret older packing.",
+      "definition": "A field in a diagnostic trouble code (DTC) that tells a decoder how the suspect parameter number (SPN)—the identifier of the reported parameter—is stored in the message’s bits.",
+      "relevance": "The conversion method (CM) identifies the encoding layout, not the meaning or severity of the fault. The decoder needs the matching layout to read the parameter number correctly.",
+      "example": "CM = 0 identifies version 4 encoding; CM = 1 indicates an earlier encoding variant. If a decoder supports only version 4, it must mark a CM = 1 code as unsupported rather than guess its parameter number.",
+      "limitation": "CM = 1 alone does not identify which earlier variant is used. Neither the conversion method nor the fault code itself identifies a required repair.",
       "related": [
         "dtc",
         "spn",
@@ -1048,7 +1063,8 @@
         "sensor-measurement"
       ],
       "source_ids": [
-        "dpf",
+        "bosch-pressure",
+        "pressure-flow",
         "project"
       ],
       "reviewed": "2026-12-20",
