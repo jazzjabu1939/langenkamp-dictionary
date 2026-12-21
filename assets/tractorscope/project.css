@@ -16,3 +16,17 @@
 .ts-workflow { padding-left: 1.5rem; }
 @media (max-width: 450px) { .ts-nav { gap: .75rem; } .ts-entry { padding-bottom: 1rem; } }
 @media print { #ts-filter { display: none; } .ts-project [hidden] { display: block !important; } #ts-empty { display: none !important; } }
+/* Review: readable text, discoverable controls and accurate location. */
+.ts-project { font-size: 1.12rem; line-height: 1.75; }
+.ts-project .ts-meta { font-size: 1rem; line-height: 1.65; }
+.ts-project a { text-decoration: underline; text-underline-offset: .17em; }
+.ts-nav a { padding: .5rem .7rem; border: 1px solid transparent; }
+.ts-nav a[aria-current="page"] { background: #dcebdd; border-color: #789581; font-weight: 700; text-decoration-thickness: .15em; }
+.ts-alpha a { display: inline-block; padding: .35rem .5rem; text-align: center; }
+.ts-project summary { display: list-item; padding: .55rem .3rem; font-weight: 600; }
+.ts-project summary::marker { content: '▸ '; }
+.ts-project details[open] > summary::marker { content: '▾ '; }
+.ts-project .ts-entry .ts-meta a { display: inline-block; padding-block: .2rem; }
+#ts-jump-notice { position: sticky; top: 0; z-index: 5; background: #edf4e9; border: 1px solid #789581; padding: .6rem; }
+#ts-return { font: inherit; background: #dcebdd; color: #21513a; border: 1px solid #789581; border-radius: .3rem; padding: .4rem .7rem; cursor: pointer; }
+@media print { #ts-jump-notice { display: none !important; } }
