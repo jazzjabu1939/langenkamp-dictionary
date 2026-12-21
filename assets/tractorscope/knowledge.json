@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "knowledge_version": "2026.12.20-1",
+  "knowledge_version": "2026.12.20-2",
   "reviewed": "2026-12-20",
   "sources": [
     {
@@ -58,9 +58,148 @@
       "url": "/projects/tractorscope/workflow/",
       "note": "Project-defined terminology and intended workflow, reviewed against current development records; not an external protocol authority.",
       "reviewed": "2026-12-20"
+    },
+    {
+      "id": "errors",
+      "title": "CSS Electronics — CAN errors explained",
+      "url": "https://www.csselectronics.com/pages/can-bus-errors-intro-tutorial",
+      "note": "Vendor documentation; terminology and advertised functions, not TractorScope or exact-machine validation.",
+      "reviewed": "2026-12-20"
+    },
+    {
+      "id": "webcan",
+      "title": "CSS Electronics — webCAN browser software",
+      "url": "https://www.csselectronics.com/pages/webcan-can-bus-streaming-software-browser",
+      "note": "Vendor documentation; terminology and advertised functions, not TractorScope or exact-machine validation.",
+      "reviewed": "2026-12-20"
+    },
+    {
+      "id": "isobus",
+      "title": "CSS Electronics — ISOBUS explained",
+      "url": "https://www.csselectronics.com/pages/isobus-introduction-tutorial-iso-11783",
+      "note": "Vendor documentation; terminology and advertised functions, not TractorScope or exact-machine validation.",
+      "reviewed": "2026-12-20"
+    },
+    {
+      "id": "tools",
+      "title": "CSS Electronics — CAN software and API tools",
+      "url": "https://www.csselectronics.com/pages/can-bus-software-api-tools",
+      "note": "Vendor documentation; terminology and advertised functions, not TractorScope or exact-machine validation.",
+      "reviewed": "2026-12-20"
     }
   ],
   "entries": [
+    {
+      "id": "ack-acknowledgement",
+      "term": "ACK / acknowledgement",
+      "aliases": [
+        "ACK",
+        "acknowledgement"
+      ],
+      "category": "Connection and capture",
+      "definition": "A CAN-level indication of frame reception; it does not mean the message has been understood or a requested repair completed.",
+      "relevance": "A frame acknowledgement says nothing about whether its payload supports a diagnosis.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "can",
+        "errors"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "ack-error",
+      "term": "ACK error",
+      "aliases": [],
+      "category": "Communication faults",
+      "definition": "A transmitter did not observe the expected acknowledgement. This alone does not identify the failed component.",
+      "relevance": "Consider the setup and participating nodes before blaming a particular sensor.",
+      "example": "",
+      "limitation": "CAN communication status is not a diagnosis of a mechanical fault.",
+      "related": [
+        "frame",
+        "dtc"
+      ],
+      "source_ids": [
+        "errors"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "active-versus-previously-active-faults",
+      "term": "Active versus previously active faults",
+      "aliases": [
+        "Active",
+        "previously active faults"
+      ],
+      "category": "Diagnostics",
+      "definition": "A distinction between currently reported faults and faults retained from earlier conditions. Absence from one report does not establish a complete clean scan.",
+      "relevance": "Keep the time and type of diagnostic report alongside the fault information.",
+      "example": "",
+      "limitation": "General protocol explanation; not proof of diagnostic coverage on a particular machine.",
+      "related": [
+        "dm1",
+        "diagnostic-scan"
+      ],
+      "source_ids": [
+        "dm1"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "address-claim",
+      "term": "Address claim",
+      "aliases": [],
+      "category": "Diagnostics",
+      "definition": "A process by which a controller establishes its network source address; useful when distinguishing addresses from stable machine/component identity.",
+      "relevance": "An address is not always a permanent identifier for a physical controller.",
+      "example": "",
+      "limitation": "General protocol explanation; not proof of diagnostic coverage on a particular machine.",
+      "related": [
+        "dm1",
+        "diagnostic-scan"
+      ],
+      "source_ids": [
+        "j1939",
+        "isobus"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "aef-certification-compatibility-database",
+      "term": "AEF certification / compatibility database",
+      "aliases": [
+        "AEF certification",
+        "compatibility database"
+      ],
+      "category": "Agricultural implements",
+      "definition": "Industry conformance and compatibility resources for ISOBUS functionality. Generic ISOBUS claims alone do not establish a compatible combination.",
+      "relevance": "Check the specific supported functionality and equipment combination rather than the logo alone.",
+      "example": "",
+      "limitation": "ISOBUS reference terminology; no implement compatibility or control capability is claimed for TractorScope.",
+      "related": [
+        "j1939",
+        "ecu"
+      ],
+      "source_ids": [
+        "isobus"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
     {
       "id": "airflow",
       "term": "Airflow",
@@ -87,6 +226,92 @@
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
     },
     {
+      "id": "api",
+      "term": "API",
+      "aliases": [],
+      "category": "Software and decoding",
+      "definition": "A defined software interface through which programs exchange data or invoke functions.",
+      "relevance": "An API lets TractorScope reuse established tools rather than copying every function.",
+      "example": "",
+      "limitation": "Check the exact file format, definition version and software licence; listed functions are not necessarily implemented in TractorScope.",
+      "related": [
+        "dbc",
+        "decoding"
+      ],
+      "source_ids": [
+        "tools"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "arbitration-message-priority",
+      "term": "Arbitration / message priority",
+      "aliases": [
+        "Arbitration",
+        "message priority"
+      ],
+      "category": "Communication faults",
+      "definition": "The process deciding which competing CAN transmission proceeds first; losing arbitration is not a fault.",
+      "relevance": "Normal arbitration delays are different from collisions or lost-data faults.",
+      "example": "",
+      "limitation": "CAN communication status is not a diagnosis of a mechanical fault.",
+      "related": [
+        "frame",
+        "dtc"
+      ],
+      "source_ids": [
+        "can"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "asammdf",
+      "term": "asammdf",
+      "aliases": [],
+      "category": "Software and decoding",
+      "definition": "A software library and GUI for working with measurement files, including plotting and decoding.",
+      "relevance": "Evaluate existing file-analysis tools before building an equivalent from scratch.",
+      "example": "",
+      "limitation": "Check the exact file format, definition version and software licence; listed functions are not necessarily implemented in TractorScope.",
+      "related": [
+        "dbc",
+        "decoding"
+      ],
+      "source_ids": [
+        "tools"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "aux-n-aux-o",
+      "term": "AUX-N / AUX-O",
+      "aliases": [
+        "AUX-N",
+        "AUX-O"
+      ],
+      "category": "Agricultural implements",
+      "definition": "Newer and older auxiliary-control standards; compatibility should not be assumed between them.",
+      "relevance": "Check the required generation of auxiliary-control support.",
+      "example": "",
+      "limitation": "ISOBUS reference terminology; no implement compatibility or control capability is claimed for TractorScope.",
+      "related": [
+        "j1939",
+        "ecu"
+      ],
+      "source_ids": [
+        "isobus"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
       "id": "bam",
       "term": "BAM",
       "aliases": [
@@ -110,23 +335,172 @@
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
     },
     {
+      "id": "bit",
+      "term": "Bit",
+      "aliases": [
+        "binary digit"
+      ],
+      "category": "Protocol",
+      "definition": "A binary digit, with a value of zero or one. Eight bits form a byte.",
+      "relevance": "Signal start positions and lengths are specified in bits.",
+      "example": "",
+      "limitation": "A bit position is not a byte position; follow the definition’s numbering convention.",
+      "related": [
+        "byte-order",
+        "hexadecimal"
+      ],
+      "source_ids": [
+        "can",
+        "dbc"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General protocol reference; implementation support must be established separately."
+    },
+    {
+      "id": "bit-error",
+      "term": "Bit error",
+      "aliases": [],
+      "category": "Communication faults",
+      "definition": "A transmitted bit is read back differently outside the protocol's allowed exceptions.",
+      "relevance": "Bit-level errors can prevent an otherwise useful message from reaching the decoder.",
+      "example": "",
+      "limitation": "CAN communication status is not a diagnosis of a mechanical fault.",
+      "related": [
+        "frame",
+        "dtc"
+      ],
+      "source_ids": [
+        "errors"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "bit-rate-baud-rate",
+      "term": "Bit rate / baud rate",
+      "aliases": [
+        "Bit rate",
+        "baud rate"
+      ],
+      "category": "Connection and capture",
+      "definition": "The communication speed configured for a CAN network. CAN FD distinguishes the nominal bit rate from the data-phase bit rate.",
+      "relevance": "The interface must use timing compatible with the network it is observing.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "can",
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "bit-rate-auto-detection",
+      "term": "Bit-rate auto-detection",
+      "aliases": [],
+      "category": "Connection and capture",
+      "definition": "Searching supported communication rates for valid traffic; success does not establish diagnostic coverage.",
+      "relevance": "This can help establish a connection, but does not identify every available ECU service.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "broadcast-data",
+      "term": "Broadcast data",
+      "aliases": [],
+      "category": "Diagnostics",
+      "definition": "Messages sent for network participants to receive without a diagnostic tool requesting each sample.",
+      "relevance": "Passive observation can collect broadcast information without requesting each value.",
+      "example": "",
+      "limitation": "General protocol explanation; not proof of diagnostic coverage on a particular machine.",
+      "related": [
+        "dm1",
+        "diagnostic-scan"
+      ],
+      "source_ids": [
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "bus-load",
+      "term": "Bus load",
+      "aliases": [],
+      "category": "Connection and capture",
+      "definition": "The proportion of available bus capacity occupied by traffic; not engine load.",
+      "relevance": "Use this metric to understand traffic volume, not engine effort.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "bus-off",
+      "term": "Bus-off",
+      "aliases": [],
+      "category": "Communication faults",
+      "definition": "A controller state in which it stops participating after excessive transmit errors. It is not proof that every ECU or the whole bus is offline.",
+      "relevance": "Identify the affected controller and investigate the communication conditions.",
+      "example": "",
+      "limitation": "CAN communication status is not a diagnosis of a mechanical fault.",
+      "related": [
+        "frame",
+        "dtc"
+      ],
+      "source_ids": [
+        "errors"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
       "id": "byte-order",
       "term": "Byte order",
       "aliases": [
         "endianness",
         "little-endian",
         "Intel byte order",
-        "bit"
+        "big-endian",
+        "Motorola byte order"
       ],
       "category": "Decoding",
-      "definition": "The rule for ordering bytes when interpreting a value spread across more than one byte.",
+      "definition": "The ordering of bytes used to represent a multi-byte value. Little-endian (Intel) puts the least-significant byte first; big-endian (Motorola) puts the most-significant byte first.",
       "relevance": "Bit position and byte order determine the raw number extracted.",
       "example": "",
       "limitation": "Do not guess the rule from a plausible-looking result.",
       "related": [
         "dbc",
         "scaling",
-        "hexadecimal"
+        "hexadecimal",
+        "bit"
       ],
       "source_ids": [
         "dbc"
@@ -160,6 +534,159 @@
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
     },
     {
+      "id": "can-controller",
+      "term": "CAN controller",
+      "aliases": [],
+      "category": "Connection and capture",
+      "definition": "Hardware implementing CAN communication rules; not synonymous with the entire ECU.",
+      "relevance": "Controller error counters describe communication behaviour, not the condition of the engine.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "can"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "can-fd",
+      "term": "CAN FD",
+      "aliases": [
+        "Flexible Data-rate CAN"
+      ],
+      "category": "Protocol",
+      "definition": "A CAN variant supporting larger payloads and a faster data phase than Classical CAN.",
+      "relevance": "Hardware, network and recording formats must support the relevant variant.",
+      "example": "",
+      "limitation": "Support for Classical CAN does not establish CAN FD compatibility.",
+      "related": [
+        "dlc",
+        "identifier"
+      ],
+      "source_ids": [
+        "can",
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General protocol reference; implementation support must be established separately."
+    },
+    {
+      "id": "can-id-filter-acceptance-filter",
+      "term": "CAN ID filter / acceptance filter",
+      "aliases": [
+        "CAN ID filter",
+        "acceptance filter"
+      ],
+      "category": "Connection and capture",
+      "definition": "Selection of which frames a device receives or forwards. Excluded traffic cannot be assumed absent from the machine.",
+      "relevance": "Record capture-filter settings so later readers know what may have been excluded.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "can-node",
+      "term": "CAN node",
+      "aliases": [],
+      "category": "Connection and capture",
+      "definition": "A participant on a CAN network. Not every node is an engine controller.",
+      "relevance": "Identify which participants and networks are actually visible in a recording.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "can"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "can-transceiver",
+      "term": "CAN transceiver",
+      "aliases": [],
+      "category": "Connection and capture",
+      "definition": "The component connecting a CAN controller to the electrical bus.",
+      "relevance": "Distinguish an electrical-interface problem from a decoding problem.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "can"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "can-h-can-l",
+      "term": "CAN-H / CAN-L",
+      "aliases": [
+        "CAN-H",
+        "CAN-L"
+      ],
+      "category": "Connection and capture",
+      "definition": "The two signal wires carrying CAN's differential electrical signal. Their pin assignments must be checked, not inferred from wire colour.",
+      "relevance": "Check both signal connections when investigating why no valid traffic is visible.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "can"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "canedge-versus-cansub",
+      "term": "CANedge versus CANsub",
+      "aliases": [
+        "CANedge",
+        "CANsub"
+      ],
+      "category": "Software and decoding",
+      "definition": "Standalone recording products versus computer/network-connected CAN interfaces; retain the distinction when selecting compatible tools.",
+      "relevance": "Choose a tool for the intended capture workflow, not because the product names look similar.",
+      "example": "",
+      "limitation": "Check the exact file format, definition version and software licence; listed functions are not necessarily implemented in TractorScope.",
+      "related": [
+        "dbc",
+        "decoding"
+      ],
+      "source_ids": [
+        "tools",
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
       "id": "channel",
       "term": "Channel",
       "aliases": [
@@ -181,6 +708,29 @@
       "reviewed": "2026-12-20",
       "review_state": "editorially-reviewed",
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "circular-buffer-ring-buffer",
+      "term": "Circular buffer / ring buffer",
+      "aliases": [
+        "Circular buffer",
+        "ring buffer"
+      ],
+      "category": "Connection and capture",
+      "definition": "Finite temporary storage that reuses space, potentially replacing older frames. It is not a permanent recording archive.",
+      "relevance": "Export evidence before temporary history is overwritten or the session ends.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
     },
     {
       "id": "conversion-method",
@@ -216,7 +766,7 @@
       ],
       "category": "Data quality",
       "definition": "The part of the captured data a particular decoder and definition set can interpret.",
-      "relevance": "It makes known and unknown portions visible.",
+      "relevance": "It makes known and unknown portions visible. State the channel, controller, time window and definition version to which a coverage summary applies.",
       "example": "",
       "limitation": "Partial coverage means some fields are understood, not that the machine is partly healthy.",
       "related": [
@@ -230,6 +780,135 @@
       "reviewed": "2026-12-20",
       "review_state": "editorially-reviewed",
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "crc-error",
+      "term": "CRC error",
+      "aliases": [],
+      "category": "Communication faults",
+      "definition": "A frame-integrity check mismatch indicating a communication error.",
+      "relevance": "Do not interpret corrupt frame content as a trustworthy measurement.",
+      "example": "",
+      "limitation": "CAN communication status is not a diagnosis of a mechanical fault.",
+      "related": [
+        "frame",
+        "dtc"
+      ],
+      "source_ids": [
+        "errors"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "csv",
+      "term": "CSV",
+      "aliases": [],
+      "category": "Software and decoding",
+      "definition": "A delimited tabular text format. A '.csv' suffix does not establish compatible columns, units or timestamp precision.",
+      "relevance": "Check columns, direction, channel, frame type and timestamp units during import.",
+      "example": "",
+      "limitation": "Check the exact file format, definition version and software licence; listed functions are not necessarily implemented in TractorScope.",
+      "related": [
+        "dbc",
+        "decoding"
+      ],
+      "source_ids": [
+        "tools",
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "cycle-time-message-interval",
+      "term": "Cycle time / message interval",
+      "aliases": [
+        "Cycle time",
+        "message interval"
+      ],
+      "category": "Connection and capture",
+      "definition": "Time between repeated messages; useful for spotting missing or irregular updates.",
+      "relevance": "Unexpected intervals can help identify recording gaps or changed communication behaviour.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "dashboard-threshold",
+      "term": "Dashboard threshold",
+      "aliases": [],
+      "category": "Software and decoding",
+      "definition": "A configured display boundary for highlighting values; it is not automatically an OEM fault limit.",
+      "relevance": "Separate a user-chosen visual warning from a validated diagnostic criterion.",
+      "example": "",
+      "limitation": "Check the exact file format, definition version and software licence; listed functions are not necessarily implemented in TractorScope.",
+      "related": [
+        "dbc",
+        "decoding"
+      ],
+      "source_ids": [
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "data-dictionary-identifier-ddi",
+      "term": "Data Dictionary Identifier (DDI)",
+      "aliases": [
+        "DDI"
+      ],
+      "category": "Agricultural implements",
+      "definition": "An identifier for standardized ISOBUS process-data elements.",
+      "relevance": "Use the applicable ISOBUS data dictionary when interpreting process-data identifiers.",
+      "example": "",
+      "limitation": "ISOBUS reference terminology; no implement compatibility or control capability is claimed for TractorScope.",
+      "related": [
+        "j1939",
+        "ecu"
+      ],
+      "source_ids": [
+        "isobus"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "db9-d-sub9",
+      "term": "DB9 / D-sub9",
+      "aliases": [
+        "DB9",
+        "D-sub9"
+      ],
+      "category": "Connection and capture",
+      "definition": "A nine-pin connector form used by many CAN tools. Shape alone does not establish compatible wiring.",
+      "relevance": "An adapter needs the correct electrical assignment as well as a matching physical connector.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "can"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
     },
     {
       "id": "dbc",
@@ -255,6 +934,26 @@
       "reviewed": "2026-12-20",
       "review_state": "editorially-reviewed",
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "dbc-conflict",
+      "term": "DBC conflict",
+      "aliases": [],
+      "category": "Software and decoding",
+      "definition": "Competing message definitions assigned to the same CAN ID or PGN. A plausible output is not sufficient to choose the right definition.",
+      "relevance": "Resolve definition conflicts explicitly instead of silently accepting the first match.",
+      "example": "",
+      "limitation": "Check the exact file format, definition version and software licence; listed functions are not necessarily implemented in TractorScope.",
+      "related": [
+        "dbc",
+        "decoding"
+      ],
+      "source_ids": [
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
     },
     {
       "id": "decoding",
@@ -319,7 +1018,9 @@
       "related": [
         "raw-capture",
         "ecu",
-        "dm1"
+        "dm1",
+        "on-request-data",
+        "ack-acknowledgement"
       ],
       "source_ids": [
         "j1939",
@@ -381,12 +1082,30 @@
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
     },
     {
+      "id": "display-filter",
+      "term": "Display filter",
+      "aliases": [],
+      "category": "Connection and capture",
+      "definition": "A selection of already captured information to show; distinguish it from device-side filtering that can omit evidence.",
+      "relevance": "A clear display filter may reveal data that was captured but hidden from view.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
       "id": "dlc",
       "term": "DLC",
       "aliases": [
-        "Data Length Code",
-        "CAN FD",
-        "RTR"
+        "Data Length Code"
       ],
       "category": "Network",
       "definition": "A frame field encoding data length. Classical CAN carries up to eight data bytes; CAN FD supports larger payloads.",
@@ -396,7 +1115,9 @@
       "related": [
         "frame",
         "payload",
-        "unsupported"
+        "unsupported",
+        "can-fd",
+        "remote-frame"
       ],
       "source_ids": [
         "can",
@@ -525,6 +1246,89 @@
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
     },
     {
+      "id": "error-frame",
+      "term": "Error frame",
+      "aliases": [],
+      "category": "Communication faults",
+      "definition": "CAN-level signalling that a communication error was detected; not an engine diagnostic trouble code.",
+      "relevance": "Separate network-quality evidence from the fault reports carried in valid messages.",
+      "example": "",
+      "limitation": "CAN communication status is not a diagnosis of a mechanical fault.",
+      "related": [
+        "frame",
+        "dtc"
+      ],
+      "source_ids": [
+        "errors"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "error-indicator-versus-unavailable-indicator",
+      "term": "Error indicator versus unavailable indicator",
+      "aliases": [
+        "Error indicator",
+        "unavailable indicator"
+      ],
+      "category": "Diagnostics",
+      "definition": "Special encoded states that must not be interpreted as ordinary measurements or zero. Exact interpretation depends on the signal definition.",
+      "relevance": "Retain the distinction between an error state, unavailable data and an actual zero reading.",
+      "example": "",
+      "limitation": "General protocol explanation; not proof of diagnostic coverage on a particular machine.",
+      "related": [
+        "dm1",
+        "diagnostic-scan"
+      ],
+      "source_ids": [
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "error-active-state",
+      "term": "Error-active state",
+      "aliases": [],
+      "category": "Communication faults",
+      "definition": "The controller's normal error-handling state, with active error signalling. It does not mean an engine fault is active.",
+      "relevance": "Do not confuse the controller state with an active diagnostic trouble code.",
+      "example": "",
+      "limitation": "CAN communication status is not a diagnosis of a mechanical fault.",
+      "related": [
+        "frame",
+        "dtc"
+      ],
+      "source_ids": [
+        "errors"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "error-passive-state",
+      "term": "Error-passive state",
+      "aliases": [],
+      "category": "Communication faults",
+      "definition": "A controller state reached after accumulated communication errors, with restricted error signalling. It is not listen-only mode.",
+      "relevance": "The word passive has a different meaning here than in passive logging.",
+      "example": "",
+      "limitation": "CAN communication status is not a diagnosis of a mechanical fault.",
+      "related": [
+        "frame",
+        "dtc"
+      ],
+      "source_ids": [
+        "errors"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
       "id": "fmi",
       "term": "FMI",
       "aliases": [
@@ -546,6 +1350,26 @@
       "reviewed": "2026-12-20",
       "review_state": "editorially-reviewed",
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "form-error",
+      "term": "Form error",
+      "aliases": [],
+      "category": "Communication faults",
+      "definition": "An invalid value in a frame field whose format is fixed by the protocol.",
+      "relevance": "Treat frame-format failures as communication evidence rather than usable sensor values.",
+      "example": "",
+      "limitation": "CAN communication status is not a diagnosis of a mechanical fault.",
+      "related": [
+        "frame",
+        "dtc"
+      ],
+      "source_ids": [
+        "errors"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
     },
     {
       "id": "frame",
@@ -570,6 +1394,69 @@
       "reviewed": "2026-12-20",
       "review_state": "editorially-reviewed",
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "free-of-charge-versus-open-source",
+      "term": "Free of charge versus open source",
+      "aliases": [
+        "Free of charge",
+        "open source"
+      ],
+      "category": "Software and decoding",
+      "definition": "No-charge availability and permission to inspect, modify or redistribute source code are different questions. The phrase “free software” can also refer to software freedoms, not price.",
+      "relevance": "Check both cost and licence rights before modifying, distributing or packaging a tool.",
+      "example": "",
+      "limitation": "Check the exact file format, definition version and software licence; listed functions are not necessarily implemented in TractorScope.",
+      "related": [
+        "dbc",
+        "decoding"
+      ],
+      "source_ids": [
+        "tools"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "gateway",
+      "term": "Gateway",
+      "aliases": [],
+      "category": "Agricultural implements",
+      "definition": "A device connecting networks and mediating traffic. Access to one network does not guarantee visibility into all others.",
+      "relevance": "A recording from one side of a gateway can omit traffic visible on the other side.",
+      "example": "",
+      "limitation": "ISOBUS reference terminology; no implement compatibility or control capability is claimed for TractorScope.",
+      "related": [
+        "j1939",
+        "ecu"
+      ],
+      "source_ids": [
+        "isobus"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "hardware-timestamp",
+      "term": "Hardware timestamp",
+      "aliases": [],
+      "category": "Connection and capture",
+      "definition": "A time recorded by the interface hardware, distinct from when a browser displays the frame.",
+      "relevance": "Retain the original capture timing when comparing events across a recording.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
     },
     {
       "id": "hexadecimal",
@@ -606,7 +1493,7 @@
       ],
       "category": "Network",
       "definition": "The identifier associated with a CAN frame; classical CAN uses 11-bit or extended 29-bit identifiers.",
-      "relevance": "Its meaning depends on the protocol. J1939 uses extended identifiers with structured fields.",
+      "relevance": "Its meaning depends on the protocol. J1939 uses extended identifiers with structured fields. Standard CAN identifiers are 11 bits; extended identifiers are 29 bits. Identifier width alone does not prove a particular higher-layer protocol.",
       "example": "",
       "limitation": "An identifier is not a vehicle serial number. Preserve the extended-format flag.",
       "related": [
@@ -621,6 +1508,48 @@
       "reviewed": "2026-12-20",
       "review_state": "editorially-reviewed",
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "implement",
+      "term": "Implement",
+      "aliases": [],
+      "category": "Agricultural implements",
+      "definition": "Equipment such as a sprayer, seeder or baler attached to or working with a tractor.",
+      "relevance": "Identify the implement as well as the tractor when researching compatibility.",
+      "example": "",
+      "limitation": "ISOBUS reference terminology; no implement compatibility or control capability is claimed for TractorScope.",
+      "related": [
+        "j1939",
+        "ecu"
+      ],
+      "source_ids": [
+        "isobus"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "implement-bus-breakaway-connector-ibbc",
+      "term": "Implement Bus Breakaway Connector (IBBC)",
+      "aliases": [
+        "IBBC"
+      ],
+      "category": "Agricultural implements",
+      "definition": "The connector linking a tractor and implement ISOBUS network. Not interchangeable with every diagnostic connector.",
+      "relevance": "The implement connection and the service diagnostic connector serve different roles.",
+      "example": "",
+      "limitation": "ISOBUS reference terminology; no implement compatibility or control capability is claimed for TractorScope.",
+      "related": [
+        "j1939",
+        "ecu"
+      ],
+      "source_ids": [
+        "isobus"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
     },
     {
       "id": "incomplete",
@@ -672,6 +1601,29 @@
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
     },
     {
+      "id": "isobus-iso-11783",
+      "term": "ISOBUS / ISO 11783",
+      "aliases": [
+        "ISOBUS",
+        "ISO 11783"
+      ],
+      "category": "Agricultural implements",
+      "definition": "Standards supporting communication between agricultural/forestry vehicles and implements; related to, but not synonymous with, J1939.",
+      "relevance": "Engine-network information and implement-network information need not be available at the same connection.",
+      "example": "",
+      "limitation": "ISOBUS reference terminology; no implement compatibility or control capability is claimed for TractorScope.",
+      "related": [
+        "j1939",
+        "ecu"
+      ],
+      "source_ids": [
+        "isobus"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
       "id": "j1939",
       "term": "J1939",
       "aliases": [
@@ -693,6 +1645,50 @@
       "reviewed": "2026-12-20",
       "review_state": "editorially-reviewed",
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "j1939-71-digital-annex",
+      "term": "J1939-71 / Digital Annex",
+      "aliases": [
+        "J1939-71",
+        "Digital Annex"
+      ],
+      "category": "Diagnostics",
+      "definition": "Standardized application-parameter definitions and the associated digital reference. These do not include every manufacturer's proprietary parameter.",
+      "relevance": "A standard-parameter reference and a diagnostic-message reference serve different purposes.",
+      "example": "",
+      "limitation": "General protocol explanation; not proof of diagnostic coverage on a particular machine.",
+      "related": [
+        "dm1",
+        "diagnostic-scan"
+      ],
+      "source_ids": [
+        "j1939",
+        "dm1"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "j1939-73",
+      "term": "J1939-73",
+      "aliases": [],
+      "category": "Diagnostics",
+      "definition": "The diagnostic-message part of J1939, distinct from ordinary operating-parameter definitions.",
+      "relevance": "Use diagnostic definitions when interpreting reported faults and lamp states.",
+      "example": "",
+      "limitation": "General protocol explanation; not proof of diagnostic coverage on a particular machine.",
+      "related": [
+        "dm1",
+        "diagnostic-scan"
+      ],
+      "source_ids": [
+        "dm1"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
     },
     {
       "id": "job",
@@ -726,7 +1722,7 @@
       ],
       "category": "Protocol",
       "definition": "The diagnostic lamp and flash states reported in a message.",
-      "relevance": "They preserve what the reporting controller indicated at that time.",
+      "relevance": "They preserve what the reporting controller indicated at that time. Preserve amber warning, red stop, protect and malfunction-indicator states separately, including supported flash indications.",
       "example": "",
       "limitation": "A constructed example says nothing about a real machine’s lamp or operating safety; lamp-off alone does not verify a repair.",
       "related": [
@@ -741,6 +1737,30 @@
       "reviewed": "2026-12-20",
       "review_state": "editorially-reviewed",
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "listen-only-silent-mode",
+      "term": "Listen-only / silent mode",
+      "aliases": [
+        "Listen-only",
+        "silent mode"
+      ],
+      "category": "Connection and capture",
+      "definition": "Monitoring without sending acknowledgements or other bus transmissions. Distinguish from simply not sending application requests.",
+      "relevance": "This distinction matters when verifying genuinely passive acquisition.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "can",
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
     },
     {
       "id": "local-ai",
@@ -767,6 +1787,71 @@
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
     },
     {
+      "id": "malfunction-indicator-lamp-mil",
+      "term": "Malfunction Indicator Lamp (MIL)",
+      "aliases": [
+        "MIL"
+      ],
+      "category": "Diagnostics",
+      "definition": "A diagnostic lamp indication associated with emissions-related faults; not a complete diagnosis.",
+      "relevance": "Record this lamp state with the associated controller and diagnostic evidence.",
+      "example": "",
+      "limitation": "General protocol explanation; not proof of diagnostic coverage on a particular machine.",
+      "related": [
+        "dm1",
+        "diagnostic-scan"
+      ],
+      "source_ids": [
+        "dm1"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "mdf4-mf4",
+      "term": "MDF4 / MF4",
+      "aliases": [
+        "MDF4",
+        "MF4"
+      ],
+      "category": "Software and decoding",
+      "definition": "A measurement-data format used by CANedge and supported analysis tools. Not the same thing as a DBC definition file.",
+      "relevance": "Use compatible measurement-file tools; a definition file supplies a different input.",
+      "example": "",
+      "limitation": "Check the exact file format, definition version and software licence; listed functions are not necessarily implemented in TractorScope.",
+      "related": [
+        "dbc",
+        "decoding"
+      ],
+      "source_ids": [
+        "tools"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "multiplexed-signal",
+      "term": "Multiplexed signal",
+      "aliases": [],
+      "category": "Software and decoding",
+      "definition": "A signal whose interpretation depends on a selector value, allowing different information to share payload space.",
+      "relevance": "Use the selector and applicable definition before interpreting a shared payload region.",
+      "example": "",
+      "limitation": "Check the exact file format, definition version and software licence; listed functions are not necessarily implemented in TractorScope.",
+      "related": [
+        "dbc",
+        "decoding"
+      ],
+      "source_ids": [
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
       "id": "occurrence-count",
       "term": "Occurrence count",
       "aliases": [
@@ -787,6 +1872,50 @@
       "reviewed": "2026-12-20",
       "review_state": "editorially-reviewed",
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "on-request-data",
+      "term": "On-request data",
+      "aliases": [],
+      "category": "Diagnostics",
+      "definition": "Information returned after a request. Passive recording may never contain it.",
+      "relevance": "Stored or less frequently available information may require a supported active request.",
+      "example": "",
+      "limitation": "General protocol explanation; not proof of diagnostic coverage on a particular machine.",
+      "related": [
+        "dm1",
+        "diagnostic-scan"
+      ],
+      "source_ids": [
+        "j1939",
+        "dm1"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "operational-range-versus-valid-encoding-range",
+      "term": "Operational range versus valid encoding range",
+      "aliases": [
+        "Operational range",
+        "valid encoding range"
+      ],
+      "category": "Diagnostics",
+      "definition": "A signal's intended operating range versus the range its protocol representation permits. Neither automatically supplies a machine-specific repair threshold.",
+      "relevance": "A valid number can still fall outside the intended operating range; that alone is not a repair procedure.",
+      "example": "",
+      "limitation": "General protocol explanation; not proof of diagnostic coverage on a particular machine.",
+      "related": [
+        "dm1",
+        "diagnostic-scan"
+      ],
+      "source_ids": [
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
     },
     {
       "id": "orphan-packet",
@@ -814,6 +1943,26 @@
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
     },
     {
+      "id": "parquet",
+      "term": "Parquet",
+      "aliases": [],
+      "category": "Software and decoding",
+      "definition": "A column-oriented data format useful for larger processed datasets.",
+      "relevance": "This is useful for processed datasets, while the original capture should remain preserved.",
+      "example": "",
+      "limitation": "Check the exact file format, definition version and software licence; listed functions are not necessarily implemented in TractorScope.",
+      "related": [
+        "dbc",
+        "decoding"
+      ],
+      "source_ids": [
+        "tools"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
       "id": "payload",
       "term": "Payload",
       "aliases": [
@@ -839,6 +1988,29 @@
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
     },
     {
+      "id": "pdu1-pdu2",
+      "term": "PDU1 / PDU2",
+      "aliases": [
+        "PDU1",
+        "PDU2"
+      ],
+      "category": "Diagnostics",
+      "definition": "J1939 message-format categories that determine whether part of the identifier represents a destination address or group extension.",
+      "relevance": "Correct PGN extraction depends on interpreting the identifier format correctly.",
+      "example": "",
+      "limitation": "General protocol explanation; not proof of diagnostic coverage on a particular machine.",
+      "related": [
+        "dm1",
+        "diagnostic-scan"
+      ],
+      "source_ids": [
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
       "id": "pgn",
       "term": "PGN",
       "aliases": [
@@ -860,6 +2032,72 @@
       "reviewed": "2026-12-20",
       "review_state": "editorially-reviewed",
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "pinout",
+      "term": "Pinout",
+      "aliases": [],
+      "category": "Connection and capture",
+      "definition": "The assignment of electrical functions to connector pins.",
+      "relevance": "Check the vendor diagram against service information for the exact machine.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "proprietary-pgn-spn",
+      "term": "Proprietary PGN / SPN",
+      "aliases": [
+        "Proprietary PGN",
+        "SPN"
+      ],
+      "category": "Diagnostics",
+      "definition": "Manufacturer-specific message or parameter definitions that a generic dictionary may not interpret.",
+      "relevance": "Unknown proprietary traffic should remain unknown rather than receive a guessed standard meaning.",
+      "example": "",
+      "limitation": "General protocol explanation; not proof of diagnostic coverage on a particular machine.",
+      "related": [
+        "dm1",
+        "diagnostic-scan"
+      ],
+      "source_ids": [
+        "j1939",
+        "dm1"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "protect-lamp-pl",
+      "term": "Protect Lamp (PL)",
+      "aliases": [
+        "PL"
+      ],
+      "category": "Diagnostics",
+      "definition": "A separate J1939 lamp-status category, not interchangeable with the MIL or amber lamp.",
+      "relevance": "Preserve each lamp field separately rather than combining all warnings into one status.",
+      "example": "",
+      "limitation": "General protocol explanation; not proof of diagnostic coverage on a particular machine.",
+      "related": [
+        "dm1",
+        "diagnostic-scan"
+      ],
+      "source_ids": [
+        "dm1"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
     },
     {
       "id": "provenance",
@@ -900,7 +2138,9 @@
       "related": [
         "diagnostic-scan",
         "decoding",
-        "recording"
+        "recording",
+        "listen-only-silent-mode",
+        "on-request-data"
       ],
       "source_ids": [
         "can",
@@ -909,6 +2149,26 @@
       "reviewed": "2026-12-20",
       "review_state": "editorially-reviewed",
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "re-decoding",
+      "term": "Re-decoding",
+      "aliases": [],
+      "category": "Connection and capture",
+      "definition": "Applying different or updated definitions to retained raw data without recapturing it.",
+      "relevance": "Keep raw evidence so improved definitions can be applied later.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
     },
     {
       "id": "reassembly",
@@ -925,7 +2185,9 @@
       "related": [
         "bam",
         "incomplete",
-        "orphan-packet"
+        "orphan-packet",
+        "tp-cm",
+        "tp-dt"
       ],
       "source_ids": [
         "j1939",
@@ -961,6 +2223,28 @@
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
     },
     {
+      "id": "red-stop-lamp-rsl",
+      "term": "Red Stop Lamp (RSL)",
+      "aliases": [
+        "RSL"
+      ],
+      "category": "Diagnostics",
+      "definition": "A diagnostic lamp category signalling a serious condition; actual action must follow the machine's instructions.",
+      "relevance": "Do not replace the machine's operator instructions with a generic interpretation of a lamp bit.",
+      "example": "",
+      "limitation": "General protocol explanation; not proof of diagnostic coverage on a particular machine.",
+      "related": [
+        "dm1",
+        "diagnostic-scan"
+      ],
+      "source_ids": [
+        "dm1"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
       "id": "reference",
       "term": "Reference example",
       "aliases": [
@@ -984,6 +2268,30 @@
       "reviewed": "2026-12-20",
       "review_state": "editorially-reviewed",
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "remote-frame",
+      "term": "Remote frame / RTR",
+      "aliases": [
+        "Remote Transmission Request",
+        "RTR"
+      ],
+      "category": "Protocol",
+      "definition": "A Classical CAN frame requesting data associated with an identifier, rather than carrying a data payload.",
+      "relevance": "Do not confuse this frame type with higher-layer diagnostic requests sent as ordinary data frames.",
+      "example": "",
+      "limitation": "A remote frame is not a generic ECU scan; CAN FD does not use this frame type.",
+      "related": [
+        "frame",
+        "dlc",
+        "diagnostic-scan"
+      ],
+      "source_ids": [
+        "can"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General protocol reference; implementation support must be established separately."
     },
     {
       "id": "transport-modes",
@@ -1012,6 +2320,26 @@
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
     },
     {
+      "id": "sample-point",
+      "term": "Sample point",
+      "aliases": [],
+      "category": "Connection and capture",
+      "definition": "The point within a bit interval when the controller samples the signal. An advanced connection setting, not the rate at which a sensor is measured.",
+      "relevance": "A timing setting can affect reception even when the nominal bit rate looks correct.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
       "id": "scaling",
       "term": "Scaling and offset",
       "aliases": [
@@ -1022,7 +2350,7 @@
       "definition": "The conversion from an extracted raw number to a physical value: raw × scale + offset.",
       "relevance": "It turns encoded counts into a reading with units.",
       "example": "The published reference uses 4968 × 0.125 + 0 = 621 rpm. This is a decoding example, not a tractor test.",
-      "limitation": "Check validity and unavailable markers before treating a numeric result as a measurement.",
+      "limitation": "Decoding arithmetic is not sensor calibration or ECU adjustment. Incorrect scaling can produce plausible but wrong readings.",
       "related": [
         "units",
         "dbc",
@@ -1057,6 +2385,29 @@
       "reviewed": "2026-12-20",
       "review_state": "editorially-reviewed",
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "signed-unsigned-signal",
+      "term": "Signed / unsigned signal",
+      "aliases": [
+        "Signed",
+        "unsigned signal"
+      ],
+      "category": "Software and decoding",
+      "definition": "Whether the encoded numeric representation permits negative values.",
+      "relevance": "The same bit pattern can represent different values under signed and unsigned interpretations.",
+      "example": "",
+      "limitation": "Check the exact file format, definition version and software licence; listed functions are not necessarily implemented in TractorScope.",
+      "related": [
+        "dbc",
+        "decoding"
+      ],
+      "source_ids": [
+        "dbc"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
     },
     {
       "id": "simulation",
@@ -1153,6 +2504,215 @@
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
     },
     {
+      "id": "start-bit-bit-length",
+      "term": "Start bit / bit length",
+      "aliases": [
+        "Start bit",
+        "bit length"
+      ],
+      "category": "Software and decoding",
+      "definition": "Where a signal begins in the payload and how many bits represent it.",
+      "relevance": "A misplaced start bit can yield a believable but incorrect decoded value.",
+      "example": "",
+      "limitation": "Check the exact file format, definition version and software licence; listed functions are not necessarily implemented in TractorScope.",
+      "related": [
+        "dbc",
+        "decoding"
+      ],
+      "source_ids": [
+        "dbc"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "stuff-error",
+      "term": "Stuff error",
+      "aliases": [],
+      "category": "Communication faults",
+      "definition": "A violation of CAN bit-stuffing rules.",
+      "relevance": "A decoding dictionary cannot repair a frame rejected at the communication layer.",
+      "example": "",
+      "limitation": "CAN communication status is not a diagnosis of a mechanical fault.",
+      "related": [
+        "frame",
+        "dtc"
+      ],
+      "source_ids": [
+        "errors"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "summary-view",
+      "term": "Summary view",
+      "aliases": [],
+      "category": "Connection and capture",
+      "definition": "An aggregate view grouped by message or signal, rather than every event in order.",
+      "relevance": "Use the summary to find frequent messages or inspect signal statistics, then return to source rows.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "task-controller-tc",
+      "term": "Task Controller (TC)",
+      "aliases": [
+        "TC"
+      ],
+      "category": "Agricultural implements",
+      "definition": "A system managing and documenting agricultural implement operations. Not a TractorScope repair job.",
+      "relevance": "An agricultural operation record is different from a maintenance or repair record.",
+      "example": "",
+      "limitation": "ISOBUS reference terminology; no implement compatibility or control capability is claimed for TractorScope.",
+      "related": [
+        "j1939",
+        "ecu"
+      ],
+      "source_ids": [
+        "isobus"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "tc-bas",
+      "term": "TC-BAS",
+      "aliases": [],
+      "category": "Agricultural implements",
+      "definition": "Basic task documentation, including operation totals.",
+      "relevance": "Basic operation totals can support documentation of work performed.",
+      "example": "",
+      "limitation": "ISOBUS reference terminology; no implement compatibility or control capability is claimed for TractorScope.",
+      "related": [
+        "j1939",
+        "ecu"
+      ],
+      "source_ids": [
+        "isobus"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "tc-geo",
+      "term": "TC-GEO",
+      "aliases": [],
+      "category": "Agricultural implements",
+      "definition": "Location-based task handling, such as geographically varied application.",
+      "relevance": "Geographic control depends on compatible equipment and location inputs.",
+      "example": "",
+      "limitation": "ISOBUS reference terminology; no implement compatibility or control capability is claimed for TractorScope.",
+      "related": [
+        "j1939",
+        "ecu"
+      ],
+      "source_ids": [
+        "isobus"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "tc-sec",
+      "term": "TC-SEC",
+      "aliases": [],
+      "category": "Agricultural implements",
+      "definition": "Automatic control of implement sections, such as sprayer sections.",
+      "relevance": "Section-control capability is not established by merely seeing ISOBUS traffic.",
+      "example": "",
+      "limitation": "ISOBUS reference terminology; no implement compatibility or control capability is claimed for TractorScope.",
+      "related": [
+        "j1939",
+        "ecu"
+      ],
+      "source_ids": [
+        "isobus"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "tecu-tractor-ecu",
+      "term": "TECU / Tractor ECU",
+      "aliases": [
+        "TECU",
+        "Tractor ECU"
+      ],
+      "category": "Agricultural implements",
+      "definition": "In the ISOBUS context, a controller bridging selected tractor information to the implement network. Not necessarily the engine ECU.",
+      "relevance": "Do not mistake the ISOBUS gateway role for the engine controller itself.",
+      "example": "",
+      "limitation": "ISOBUS reference terminology; no implement compatibility or control capability is claimed for TractorScope.",
+      "related": [
+        "j1939",
+        "ecu"
+      ],
+      "source_ids": [
+        "isobus"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "termination-resistor",
+      "term": "Termination resistor",
+      "aliases": [],
+      "category": "Connection and capture",
+      "definition": "A resistor used at the ends of a CAN bus to limit signal reflections; adding an interface does not automatically require another resistor.",
+      "relevance": "Termination is part of the physical network, not a software decoding setting.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "can"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "time-series",
+      "term": "Time series",
+      "aliases": [],
+      "category": "Software and decoding",
+      "definition": "Measurements arranged by time, usually displayed as a plot.",
+      "relevance": "Compare readings over time and retain their timestamps and units.",
+      "example": "",
+      "limitation": "Check the exact file format, definition version and software licence; listed functions are not necessarily implemented in TractorScope.",
+      "related": [
+        "dbc",
+        "decoding"
+      ],
+      "source_ids": [
+        "dbc",
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
       "id": "timestamp",
       "term": "Timestamp",
       "aliases": [
@@ -1165,7 +2725,7 @@
       "definition": "The time assigned to a recorded observation. An epoch time uses a defined origin; elapsed time uses a local starting point.",
       "relevance": "Timing helps order frames and judge whether a reading is current.",
       "example": "",
-      "limitation": "Units and clock origin must be known before comparing recordings; µs means one millionth of a second.",
+      "limitation": "Time resolution does not establish clock accuracy. Preserve hardware capture time separately from arrival/display time and document any synchronization.",
       "related": [
         "stale",
         "recording",
@@ -1178,6 +2738,136 @@
       "reviewed": "2026-12-20",
       "review_state": "editorially-reviewed",
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "tp-cm",
+      "term": "TP.CM",
+      "aliases": [
+        "Transport Protocol Connection Management"
+      ],
+      "category": "Transport",
+      "definition": "J1939 transport-protocol control messages used to announce or manage a multi-packet transfer.",
+      "relevance": "A BAM announcement is a connection-management message, not the assembled application payload.",
+      "example": "",
+      "limitation": "An announcement alone does not establish that the full message arrived.",
+      "related": [
+        "bam",
+        "reassembly",
+        "transport-modes"
+      ],
+      "source_ids": [
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General protocol reference; implementation support must be established separately."
+    },
+    {
+      "id": "tp-dt",
+      "term": "TP.DT",
+      "aliases": [
+        "Transport Protocol Data Transfer"
+      ],
+      "category": "Transport",
+      "definition": "J1939 transport-protocol packets carrying numbered portions of a longer message.",
+      "relevance": "Packet sequence and the matching transfer context matter during reconstruction.",
+      "example": "",
+      "limitation": "A packet without sufficient transfer context is not an independently decoded application message.",
+      "related": [
+        "orphan-packet",
+        "reassembly",
+        "incomplete"
+      ],
+      "source_ids": [
+        "j1939"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General protocol reference; implementation support must be established separately."
+    },
+    {
+      "id": "trace-view",
+      "term": "Trace view",
+      "aliases": [],
+      "category": "Connection and capture",
+      "definition": "A chronological list of recorded or live frames/signals.",
+      "relevance": "Use the trace to inspect the event sequence behind an aggregate result.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "tractor-implement-management-tim",
+      "term": "Tractor Implement Management (TIM)",
+      "aliases": [
+        "TIM"
+      ],
+      "category": "Agricultural implements",
+      "definition": "Functionality allowing compatible implements to influence tractor operation. Not an ECU repair/programming feature.",
+      "relevance": "This is operational tractor/implement coordination, not a general diagnostic command interface.",
+      "example": "",
+      "limitation": "ISOBUS reference terminology; no implement compatibility or control capability is claimed for TractorScope.",
+      "related": [
+        "j1939",
+        "ecu"
+      ],
+      "source_ids": [
+        "isobus"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "transmit-receive-error-counters-tec-rec",
+      "term": "Transmit/receive error counters (TEC/REC)",
+      "aliases": [
+        "TEC/REC"
+      ],
+      "category": "Communication faults",
+      "definition": "Controller counters used in CAN fault confinement; not counts of mechanical faults.",
+      "relevance": "Track these counters when investigating intermittent network problems.",
+      "example": "",
+      "limitation": "CAN communication status is not a diagnosis of a mechanical fault.",
+      "related": [
+        "frame",
+        "dtc"
+      ],
+      "source_ids": [
+        "errors"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "twisted-pair",
+      "term": "Twisted pair",
+      "aliases": [],
+      "category": "Connection and capture",
+      "definition": "Two wires twisted together to help resist electrical interference.",
+      "relevance": "Electrical wiring quality matters before interpreting any decoded reading.",
+      "example": "",
+      "limitation": "Connection and recording concepts; confirm the exact hardware setup and software behaviour.",
+      "related": [
+        "can",
+        "recording"
+      ],
+      "source_ids": [
+        "can"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
     },
     {
       "id": "unavailable",
@@ -1255,6 +2945,29 @@
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
     },
     {
+      "id": "vector-asc-peak-trc",
+      "term": "Vector ASC / PEAK TRC",
+      "aliases": [
+        "Vector ASC",
+        "PEAK TRC"
+      ],
+      "category": "Software and decoding",
+      "definition": "CAN trace-file formats supported by conversion tools.",
+      "relevance": "Conversion should retain the evidence fields required by the investigation.",
+      "example": "",
+      "limitation": "Check the exact file format, definition version and software licence; listed functions are not necessarily implemented in TractorScope.",
+      "related": [
+        "dbc",
+        "decoding"
+      ],
+      "source_ids": [
+        "tools"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
       "id": "verification",
       "term": "Verification",
       "aliases": [
@@ -1277,6 +2990,51 @@
       "reviewed": "2026-12-20",
       "review_state": "editorially-reviewed",
       "applicability": "General explanation; TractorScope-specific limits are stated explicitly."
+    },
+    {
+      "id": "virtual-universal-terminal-vt-ut",
+      "term": "Virtual / Universal Terminal (VT / UT)",
+      "aliases": [
+        "Virtual",
+        "Universal Terminal (VT",
+        "UT)",
+        "VT / UT"
+      ],
+      "category": "Agricultural implements",
+      "definition": "A common operator display for compatible implements.",
+      "relevance": "A common display still requires compatible implement functionality.",
+      "example": "",
+      "limitation": "ISOBUS reference terminology; no implement compatibility or control capability is claimed for TractorScope.",
+      "related": [
+        "j1939",
+        "ecu"
+      ],
+      "source_ids": [
+        "isobus"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
+    },
+    {
+      "id": "webcan",
+      "term": "webCAN",
+      "aliases": [],
+      "category": "Software and decoding",
+      "definition": "CSS's browser application served by CANsub for traffic inspection, decoding, charts and export. Its capabilities are not automatically TractorScope capabilities.",
+      "relevance": "Evaluate the existing vendor interface alongside TractorScope's jobs and evidence workflow.",
+      "example": "",
+      "limitation": "Check the exact file format, definition version and software licence; listed functions are not necessarily implemented in TractorScope.",
+      "related": [
+        "dbc",
+        "decoding"
+      ],
+      "source_ids": [
+        "webcan"
+      ],
+      "reviewed": "2026-12-20",
+      "review_state": "editorially-reviewed",
+      "applicability": "General source-linked explanation. Inclusion does not establish machine compatibility or an implemented TractorScope feature."
     },
     {
       "id": "zero",
