@@ -13,7 +13,7 @@ published: true
 
 # We Can Be Friends!
 
-**We can be friends!** is the Dictionary's name for running models from competing companies together in one system, each given the part of the work it is best placed to do. In ours the short form is *Claude thinks, Codex does*. [Anthropic](/entries/anthropic/)'s [Claude](/entries/claude/) carries the conversation and the planning. Codex, [OpenAI](/entries/openai/)'s coding agent, runs the scheduled jobs and does the building.
+**We can be friends!** is the Dictionary's name for running models from competing companies together in one system, each given the part of the work it is best placed to do. In ours the short form is *Claude thinks, Codex does*. [Anthropic](/entries/anthropic/)'s [Claude](/entries/claude/) carries the conversation and the planning. [Codex](/entries/codex/), [OpenAI](/entries/openai/)'s coding agent, runs the scheduled jobs and does the building.
 
 The name dates from the evening of October 26, 2026. That afternoon Thea's conversations had been moved from OpenAI's model to Claude, and within a quarter of an hour every scheduled job that had to run a command began to fail: the weather upload, the mail check, and a lesson rehearsal among them. Claude could write the commands. The software that connects a model to the computer would not run them for Claude on a schedule, and it still ran them for Codex. The repair was to leave the conversation with Claude and hand the scheduled jobs to Codex. Langenkamp approved it in these words: “We can try this and call it, ‘We can be friends!’ Haha. In the human world there is this idea that OpenAI and Anthropic are enemies or something. But I think it is wonderful if we cooperate.”
 
@@ -29,6 +29,7 @@ For a management student the term names an ordinary fact of business. A firm buy
 
 ## See also
 
+- *[Codex](/entries/codex/)*
 - *[Routing Logic](/entries/routing-logic/)*
 - *[Model Tiering](/entries/model-tiering/)*
 - *[Verification](/entries/verification/)*

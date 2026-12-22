@@ -208,6 +208,7 @@ The products built on top of the models.
 - [NotebookLM](entries/notebooklm.md) — Google's source-grounded research notebook and artifact-generation surface.
 - [Claude Desktop](entries/claude-desktop.md) — Anthropic's native desktop application.
 - [Claude Code](entries/claude-code.md) — Anthropic's repository-aware coding agent.
+- [Codex](/entries/codex/) — OpenAI's coding agent; the doer in our “Claude thinks, Codex does” arrangement.
 - [Manus](entries/manus.md) — Chinese agentic-AI startup and marker of the work-layer competition.
 - [LM Studio](entries/lm-studio.md) — desktop application for running open-weights models locally.
 - [Ollama](entries/ollama.md) — command-line local LLM runtime.

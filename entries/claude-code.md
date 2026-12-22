@@ -16,4 +16,4 @@ In the Dictionary's vocabulary, Claude Code belongs beside *English major*, *Too
 
 ## See also
 
-[Agent](agent.md) · [Tool](tool.md) · [English major](english-major.md) · [Implementation Layer War](implementation-layer-war.md)
+[Codex](/entries/codex/) · [Agent](agent.md) · [Tool](tool.md) · [English major](english-major.md) · [Implementation Layer War](implementation-layer-war.md)
