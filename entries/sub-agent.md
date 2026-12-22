@@ -44,4 +44,4 @@ In OpenClaw, sub-agent runs are spawned as background child sessions and announc
 
 ## See also
 
-*[Tool](/entries/tool/)* · *[Agent](/entries/agent/)* · *[Durable Workflow](/entries/durable-workflow/)* · *[Context Window](/entries/context-window/)*
+*[Tool](/entries/tool/)* · *[Agent](/entries/agent/)* · *[Agent Orchestration](/entries/agent-orchestration/)* · *[Swarm](/entries/swarm/)* · *[Durable Workflow](/entries/durable-workflow/)* · *[Context Window](/entries/context-window/)*

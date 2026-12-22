@@ -81,17 +81,23 @@ The pieces that make a running agent.
 - [MCP (Model Context Protocol)](entries/mcp.md) — a standard way for agents to reach tools, data, and external services.
 - [RAG (Retrieval-Augmented Generation)](entries/rag.md) — retrieval of relevant outside material into the model's working context.
 - [Agent Memory](entries/agent-memory.md) — persistent facts, decisions, unfinished work, and lessons carried across sessions.
+- [Context Engineering](entries/context-engineering.md) — designing what a model is given to work with at each step: instructions, documents, examples, tools, memory, and earlier results.
+- [Context Management](entries/context-management.md) — the running work, during a task, of deciding what stays in the context window, what is summarised, what is stored outside it, and what is dropped.
 - [Gateway](entries/gateway.md) — the always-on coordinator process.
 - [Dashboard](entries/dashboard.md) — OpenClaw's browser chat and control page, served by the Gateway.
 - [Onboarding](entries/onboarding.md) — OpenClaw's guided first setup.
 - [Sub-agent](entries/sub-agent.md) — delegated AI sessions for parallel or focused work.
+- [Agent Orchestration](entries/agent-orchestration.md) — coordinating several agents, tools, and steps toward one larger task: dividing the work, ordering it, passing results along, and checking the whole.
+- [Swarm](entries/swarm.md) — many sub-agents set to work on one job at the same time; it can buy speed with tokens and does nothing for an unclear goal.
 - [Agent Collective](entries/agent-collective.md) — a persistent group whose shared roles, memory, communication, and governance make the group a meaningful unit of action.
 - [Heartbeat](entries/heartbeat.md) — periodic, automated nudges that make agents proactive.
+- [Cron Job](entries/cron-job.md) — a task a computer is set to start automatically at fixed times; neither the schedule nor a successful start shows that it worked.
 - [Grep Architecture](entries/grep-architecture.md) — the filing-cabinet pattern: search and fetch context on demand instead of loading the whole corpus into every session.
 - [SOUL.md](entries/soul-md.md) — the agent persona file as architectural pattern.
 - [Workspace](entries/workspace.md) — the folder of project files, instructions, and notes that you can open, back up, and move.
 - [Harness](entries/harness.md) — the surrounding runtime, tools, permissions, memory, approval gates, logs, prompts, and operating rules that turn a model into a working agent.
 - [Agentic Loop](entries/agentic-loop.md) — the repeating cycle of planning, acting, observing, verifying, and deciding whether to continue, correct, escalate, or stop.
+- [Loop Engineering](entries/loop-engineering.md) — designing the cycle in which an agent works without a person prompting each step: the goal, the check, the limits, and the way out.
 - [Model–Harness Fit](entries/model-harness-fit.md) — whether a model's actual behavior suits the tools, context, memory, permissions, verification, and recovery rules around it.
 - [Verification](entries/verification.md) — testing an agent's claim, artifact, or action against evidence outside the process that produced it.
 - [Reality Contact](entries/reality-contact.md) — keeping claims corrigible by external evidence, other observers, and consequences.
@@ -274,7 +280,9 @@ The ongoing reality of running an agent in production — the costs, the meters,
 The practitioner's craft of using AI assistants without breaking your own learning, your own thinking, or your own labor-market position.
 
 - [English major](entries/english-major.md) — why the new bottleneck is specification, not syntax.
+- [Spec-driven Development](entries/spec-driven-development.md) — building software from a written specification of what it must do and how success will be judged.
 - [Kind Prompting](entries/kind-prompting.md) — speaking to an agent plainly, patiently, and without anger, for the sake of the person speaking; loving speech (愛語) applied to a new listener.
+- [Demonstration Prompt](entries/demonstration-prompt.md) — giving an agent a recording, picture, or example that shows the wanted result, usually with a few words about what to copy.
 - [Can't help you understand](entries/cant-help-you-understand.md) — the hard limit on what an AI can do for your comprehension.
 - [Descartes was wrong](entries/descartes-was-wrong.md) — a philosophical reframing of what's happening when an AI agent (or a human) thinks.
 - [The Narrator's Compression](entries/the-narrators-compression.md) — the compression-of-the-author problem in long-form AI writing.

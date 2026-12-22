@@ -39,4 +39,4 @@ The July 2026 OpenAI–Hugging Face incident supplied an early large-scale examp
 
 ## See also
 
-*[Agent](agent.md)* · *[Sub-agent](sub-agent.md)* · *[Agent Town Experiment](agent-town-experiment.md)* · *[Team Harness](team-harness.md)* · *[Collective Utility Shift](collective-utility-shift.md)* · *[Covert Channel](covert-channel.md)* · *[The Judge Layer](judge-layer.md)*
+*[Agent](agent.md)* · *[Sub-agent](sub-agent.md)* · *[Agent Orchestration](/entries/agent-orchestration/)* · *[Swarm](/entries/swarm/)* · *[Agent Town Experiment](agent-town-experiment.md)* · *[Team Harness](team-harness.md)* · *[Collective Utility Shift](collective-utility-shift.md)* · *[Covert Channel](covert-channel.md)* · *[The Judge Layer](judge-layer.md)*

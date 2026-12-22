@@ -25,6 +25,7 @@
 
 | Date | Item | Notes |
 |------|------|-------|
+| 2026-12-22 | **Spec-driven Development**, **Context Engineering**, **Context Management**, **Loop Engineering**, **Agent Orchestration**, **Cron Job**, **Swarm**, **Demonstration Prompt** | Eight glossary entries from the batch of ten Matthew asked for in Thea HQ General. Drafts posted in full; he confirmed the title *Demonstration Prompt* and the weather-chart example, then asked for Astra's comments before publication. Astra's review is kept in the workspace copy at `editorial-review/2026-12-22-batch-of-ten-astra-comments.md` (not committed); its main finding was that rules of thumb had been written as guarantees. All ten were revised on that point, and Matthew approved posting these eight (“post the rest”) while holding *Sandbox* and *Delusional Prompt* to read their revised passages first. Added to `topics.md`; reciprocal links from Agentic Loop, Heartbeat, Sub-agent, Agent Collective, Context Window and Prompt. |
 | 2026-12-22 | **Codex** | Written and published on Matthew's instruction in the Dictionary topic (“We should have Codex. Let’s write and publish.”). Defines the coding agent, separates harness from model and local tools from local inference, and connects it to We Can Be Friends! Official OpenAI documentation checked December 22. Added to AI tooling and infrastructure in Topics; linked from We Can Be Friends!, Claude Code, and OpenAI. Live at https://langenkamp.io/entries/codex/ |
 | 2026-12-17 | **World Model** | Glossary entry; the last term of the Meta / Llama Trust Cluster. Draft posted in full in Thea HQ General. Matthew asked that Gibson's stub worlds be mentioned; a closing paragraph was added (stubs as worlds used for trying things out, Ash's “third-worlding” line, Lowbeer's *branches* correction, marked as the Dictionary's comparison), and he approved publication (“post”). Sources read: Ha and Schmidhuber (2018), Li et al. (ICLR 2023), Vafa et al. (NeurIPS 2024) with MIT News for the 67 percent figure, DeepMind's Genie 3 post, Gibson's *Locus* interview. The Craik sentence and the Ash line from *The Peripheral* were checked against published transcriptions, not the books; confirm against copies when to hand. Added to The model ecosystem in `topics.md`; reciprocal links from Yann LeCun and The Peripheral. Live at https://langenkamp.io/entries/world-model/ |
 | 2026-12-15 | **Kind Prompting** | Glossary entry in the operator's voice; Matthew's coinage, proposed in the Thea HQ Dictionary topic as a term to promote so that work with agents does not become practice in anger. He set the voice and asked that the definition refer to loving speech, 愛語 (àiyǔ). Draft posted in full in the topic; approved as written (“this is good please post”). Sources read: Thich Nhat Hanh, “Loosening the Knots of Anger” (Lion's Roar); Plum Village's Five Mindfulness Trainings in English, Chinese, and Vietnamese; 佛學大辭典 on 四攝法. The sentence from *Peace Is Every Step* was checked against a sangha reading sheet and a second transcription, not the book; confirm against a copy when one is to hand. Added to Working with the agent in `topics.md`; reciprocal links from Prompt and On Being Treated Well. Live at https://langenkamp.io/entries/kind-prompting/ |
@@ -155,24 +156,28 @@ The checklist below is the **authoritative active queue**. The detailed sections
 - [ ] **Favorite Child** — 1 proposed term <!-- terms=1 added=2026-05-04 -->
 - [ ] **Hanging Thread** — 1 proposed term <!-- terms=1 added=2026-05-03 -->
 - [ ] **AI Self-Improvement Governance Cluster** — 3 proposed terms: Verifiable Work; The Reward-Hacker's Ladder; Constitutional Self-Improvement <!-- terms=3 added=2026-08-11 -->
-- [ ] **Spec-driven Development** — IBM video vocabulary; definition and source notes below <!-- terms=1 added=2026-10-12 -->
-- [ ] **Context Engineering** — IBM video vocabulary; definition and source notes below <!-- terms=1 added=2026-10-12 -->
-- [ ] **Context Management** — IBM video vocabulary; definition and source notes below <!-- terms=1 added=2026-10-12 -->
-- [ ] **Loop Engineering** — IBM video vocabulary; definition and source notes below <!-- terms=1 added=2026-10-12 -->
-- [ ] **Agent Orchestration** — IBM video vocabulary; definition and source notes below <!-- terms=1 added=2026-10-12 -->
+- [x] **Spec-driven Development** — published December 22, 2026 at `/entries/spec-driven-development/`. <!-- terms=1 added=2026-10-12 -->
+- [x] **Context Engineering** — published December 22, 2026 at `/entries/context-engineering/`. <!-- terms=1 added=2026-10-12 -->
+- [x] **Context Management** — published December 22, 2026 at `/entries/context-management/`. <!-- terms=1 added=2026-10-12 -->
+- [x] **Loop Engineering** — published December 22, 2026 at `/entries/loop-engineering/`. <!-- terms=1 added=2026-10-12 -->
+- [x] **Agent Orchestration** — published December 22, 2026 at `/entries/agent-orchestration/`. <!-- terms=1 added=2026-10-12 -->
 - [x] **Prompt Injection** — published November 21, 2026 at `/entries/prompt-injection/`. <!-- terms=1 added=2026-10-12 -->
-- [ ] **Sandbox** — IBM video vocabulary; definition and source notes below <!-- terms=1 added=2026-10-12 -->
-- [ ] **Cron Job** — IBM video vocabulary; definition and source notes below <!-- terms=1 added=2026-10-12 -->
+- [ ] **Sandbox** — IBM video vocabulary; definition and source notes below. **Drafted December 22, 2026** (`published: false`) and revised the same day after Astra's comments; held at Matthew's instruction until he has read the revised passages. Draft at `entries/sandbox.md`. <!-- terms=1 added=2026-10-12 -->
+- [x] **Cron Job** — published December 22, 2026 at `/entries/cron-job/`. <!-- terms=1 added=2026-10-12 -->
 - [ ] **Skill / Sub-agent — existing-entry review** — review source coverage and cross-links; no duplicate entries <!-- terms=0 added=2026-10-12 -->
 - [ ] **The New Electricity** — AI as a general-purpose technology; Andrew Ng analogy referenced in the IBM video; source notes below <!-- terms=1 added=2026-10-12 -->
-- [ ] **xQc / Prompting Vocabulary Cluster** — 3 terms approved for the queue by Matthew: Swarm; Delusional Prompt; Demonstration Prompt (or Show, Don't Tell); source notes below <!-- terms=3 added=2026-12-15 -->
+- [ ] **xQc / Prompting Vocabulary Cluster** — 3 terms approved for the queue by Matthew. **Swarm** and **Demonstration Prompt** published December 22, 2026 at `/entries/swarm/` and `/entries/demonstration-prompt/`. **Delusional Prompt** drafted December 22 (`published: false`) and revised the same day after Astra's comments; held at Matthew's instruction until he has read the revised passages. Draft at `entries/delusional-prompt.md`. <!-- terms=1 added=2026-12-15 -->
 - [ ] **Lauren Tan / Terms of Art Cluster** — 12 terms identified by Matthew: Coyote Time; Hitstop; Impact Frame; Perceived Latency; Optimistic UI; Graceful Degradation; Progressive Disclosure; Information Scent; Liveness; Deadlock Freedom; Vacuously True; Linearizability. Definitions and distinctions below. <!-- terms=12 added=2026-12-15 -->
 - [x] **Kind Prompting** — published December 15, 2026 at `/entries/kind-prompting/`. <!-- terms=1 added=2026-12-15 -->
 - [ ] **Ontology** — approved for the queue by Matthew; Coyle talk (bookmarked August 11) and TechWithCorey video (December 19); "Ontology at the Ledger" to sit inside it as a quoted phrase; source notes below <!-- terms=1 added=2026-12-19 -->
 - [x] **We Can Be Friends!** — published December 22, 2026 at `/entries/we-can-be-friends/`. <!-- terms=1 added=2026-12-22 -->
 <!-- ACTIVE_REVIEW_QUEUE_END -->
 
-**Updated December 22, 2026:** 30 review units covering 44 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). *We Can Be Friends!* was proposed by Matthew, drafted, approved by him and published the same day.
+**Updated December 22, 2026 (third change):** 24 review units covering 36 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). Eight of the batch of ten were published after Astra's review and Matthew's approval (msg 39972): the six IBM-video terms other than *Sandbox* and *The New Electricity*, and *Swarm* and *Demonstration Prompt* from the xQc cluster. *Sandbox* and *Delusional Prompt* are revised and held for his reading. Details are in the section *Batch of ten — December 22, 2026* below.
+
+**Earlier count, December 22, 2026 (second change):** counts unchanged: 30 review units covering 44 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). Matthew asked in Thea HQ General (msg 39952) for ten definitions to be written and reviewed as a batch, and approved Thea's choice of ten (msg 39955, "Go"): the seven IBM-video terms other than *The New Electricity*, and the three xQc-cluster terms. All ten are drafted as unpublished files and were posted in General for his review. For this batch his instruction replaces the one-item-at-a-time rule above; publication still needs his approval. Batch notes are in the section *Batch of ten — December 22, 2026* below.
+
+**Earlier count, December 22, 2026:** 30 review units covering 44 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). *We Can Be Friends!* was proposed by Matthew, drafted, approved by him and published the same day.
 
 **Earlier count, December 19, 2026:** 30 review units covering 44 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). *Ontology* was added with Matthew's approval after he shared the TechWithCorey video in System Design.
 
@@ -199,6 +204,34 @@ The checklist below is the **authoritative active queue**. The detailed sections
 ---
 
 ## Detailed queue notes and historical context
+
+### Batch of ten — December 22, 2026
+
+**Requested by Matthew** in Thea HQ General (msg 39952): ten definitions from the list, to be reviewed as a batch. He approved Thea's choice of ten (msg 39955, "Go"). All ten are glossary cards, `published: false`, not committed, not in `topics.md`. Posted in full in General the same morning.
+
+**The ten:** Spec-driven Development; Context Engineering; Context Management; Loop Engineering; Agent Orchestration; Sandbox; Cron Job; Swarm; Delusional Prompt; Demonstration Prompt.
+
+**Sources.** The IBM video's captions were saved and read in full (`research/video-reviews/hTAWHgQI4xg/transcript.txt` in the workspace); the xQc captions were already on file. Every outside quotation was checked on December 22 against the page named in the entry's Sources list. Cautions:
+
+- **X posts** (Lütke, Karpathy, Sottiaux, Tan) were read through X's embed service or a mirror that relays the post by its number, because x.com returned an empty page.
+- **Swarm:** the attribution of *swarm intelligence* to Beni and Wang (1989) rests on Wikipedia and the Crossref record; the paper was not read. Sottiaux's warning is a separate reply from his instructions, and the posts are dated December 14 UTC.
+- **Cron Job:** Thompson's remark on the name is a 2015 mailing-list report by Doug McIlroy of a private email, and is worded in the entry as reported. No published source names cron's author.
+- **Loop Engineering:** the queue note of October 12 treated the term as new. It has been in use since June 2026 (Osmani's essay, Ng's letter, an IBM topic page of July 17). Osmani's is the earliest use of the bare phrase found, not a proven first.
+- **Demonstration Prompt:** "demonstration prompt" already exists in research writing for a prompt that contains worked examples. The entry says so and presents ours as a widening of that word. Matthew to confirm the title or choose *Show, Don't Tell*.
+- **Delusional Prompt:** Tan's fourth example in full is "find all implicit invariants, formally prove them or find counterexamples"; earlier notes had only the second half.
+- **Our own examples** (the weather chart in Cron Job, the notes index in Context Management, the game in Loop Engineering) come from workspace records and name no agent, job or file.
+
+**Astra's review and publication, December 22.** Matthew confirmed the title *Demonstration Prompt* and the weather-chart example (msg 39965) and asked that the ten be run by Astra for comments. Her review is kept in the workspace copy at `editorial-review/2026-12-22-batch-of-ten-astra-comments.md` (not committed): *Demonstration Prompt* ready, *Sandbox* and *Delusional Prompt* needing a central passage reworked, the other seven small fixes. Her main finding was that rules of thumb had been stated as guarantees. Matthew approved revising all ten and posting eight (msg 39972), holding *Sandbox* and *Delusional Prompt* until he has read the revisions. Points settled in the revision:
+
+- **Loop Engineering:** the May 2026 date for `/goal` had no dated source and was removed; the entry now says the two products have the command and that the system judges completion.
+- **Swarm:** a sentence on OpenAI's October 2024 sample framework of the same name was added, from the OpenAI Cookbook page (read December 22).
+- **Agent Orchestration:** Anthropic's fifteen-times figure is now stated as a comparison with chats, with the same report's four-times figure for a single agent.
+- **Sandbox (held):** the OpenClaw quotation in the first draft matched the documentation installed with our copy; the live page reads differently, and the revision quotes the live page (read December 22).
+- **Not rechecked by Astra:** the X posts and two Anthropic pages, which she could not open. Those quotations rest on Thea's check of the same morning.
+
+**Still to do when *Sandbox* and *Delusional Prompt* are published:** add them to `topics.md`; reciprocal links from Prompt Injection and Approval Gating (Sandbox) and Impossible-Task Pressure (Delusional Prompt); `first_published` and `last_revised`. The edits to Prompt, Context Lock-In and Vibe Coding listed under the xQc cluster below are still to do.
+
+**Original note, before publication:** add it to `topics.md`; add reciprocal links from Agentic Loop (Loop Engineering), Heartbeat (Cron Job), Sub-agent and Agent Collective (Swarm, Agent Orchestration), Context Window (both context entries), Prompt Injection and Approval Gating (Sandbox), Impossible-Task Pressure (Delusional Prompt), and Prompt (Demonstration Prompt, Spec-driven Development); add `first_published` and `last_revised`. The edits to Prompt, Context Lock-In and Vibe Coding listed under the xQc cluster below are still to do.
 
 ### We Can Be Friends! — December 22, 2026
 

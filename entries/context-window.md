@@ -17,6 +17,8 @@ For operators, context-window management is a real craft. Summaries, retrieval s
 
 ## See also
 
+- *[Context Engineering](/entries/context-engineering/)*
+- *[Context Management](/entries/context-management/)*
 - *[Context Window Database Myth](context-window-database-myth.md)*
 - *[RAG](rag.md)*
 - *[Vector database](vector-database.md)*

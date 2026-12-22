@@ -26,3 +26,5 @@ A *[System Prompt](/entries/system-prompt/)* is one higher-authority source of i
 - *[Context Window](/entries/context-window/)*
 - *[English Major](/entries/english-major/)*
 - *[Kind Prompting](/entries/kind-prompting/)*
+- *[Demonstration Prompt](/entries/demonstration-prompt/)*
+- *[Spec-driven Development](/entries/spec-driven-development/)*

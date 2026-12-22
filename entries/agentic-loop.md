@@ -26,4 +26,4 @@ Seeded by IBM Technology's August 2026 video **“AI Model vs Agentic Harness: W
 
 ## See also
 
-[Agent](agent.md) · [Harness](harness.md) · [Verification](verification.md) · [Covert Channel](covert-channel.md) · [The Judge Layer](judge-layer.md) · [Fully Autonomous Agent Myth](fully-autonomous-agent-myth.md) · [Incremental Construction](incremental-construction.md)
+[Agent](agent.md) · [Harness](harness.md) · [Loop Engineering](/entries/loop-engineering/) · [Verification](verification.md) · [Covert Channel](covert-channel.md) · [The Judge Layer](judge-layer.md) · [Fully Autonomous Agent Myth](fully-autonomous-agent-myth.md) · [Incremental Construction](incremental-construction.md)

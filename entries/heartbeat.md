@@ -104,4 +104,4 @@ The design decisions inside a good heartbeat policy — *what* to check, *how of
 
 ## See also
 
-[Gateway](/entries/gateway/) · [Sub-agent](/entries/sub-agent/) · [Harness](/entries/harness/) · [Harness Hygiene](/entries/harness-hygiene/)
+[Gateway](/entries/gateway/) · [Cron Job](/entries/cron-job/) · [Sub-agent](/entries/sub-agent/) · [Harness](/entries/harness/) · [Harness Hygiene](/entries/harness-hygiene/)
