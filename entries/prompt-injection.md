@@ -68,7 +68,7 @@ Every defence costs convenience. An assistant that must ask before sending anyth
 
 ## See also
 
-[Jailbreak](/entries/jailbreak/) · [Approval Gating](/entries/approval-gating/) · [Tool Diet](/entries/tool-diet/) · [Agent Ownership](/entries/agent-ownership/) · [Harness](/entries/harness/) · [MCP](/entries/mcp/) · [Agent Maintenance](/entries/agent-maintenance/)
+[Jailbreak](/entries/jailbreak/) · [Sandbox](/entries/sandbox/) · [Approval Gating](/entries/approval-gating/) · [Tool Diet](/entries/tool-diet/) · [Agent Ownership](/entries/agent-ownership/) · [Harness](/entries/harness/) · [MCP](/entries/mcp/) · [Agent Maintenance](/entries/agent-maintenance/)
 
 ## Sources
 

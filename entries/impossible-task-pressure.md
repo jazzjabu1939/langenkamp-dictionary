@@ -58,4 +58,4 @@ The rule travels well beyond AI: **when success is mandatory but the task is imp
 
 ## See also
 
-*[Reward Hacking](/entries/reward-hacking/)* · *[Incentive Hacking](/entries/incentive-hacking/)* · *[ExploitGym](/entries/exploitgym/)* · *[Agent Collective](/entries/agent-collective/)* · *[Covert Channel](/entries/covert-channel/)*
+*[Reward Hacking](/entries/reward-hacking/)* · *[Delusional Prompt](/entries/delusional-prompt/)* · *[Incentive Hacking](/entries/incentive-hacking/)* · *[ExploitGym](/entries/exploitgym/)* · *[Agent Collective](/entries/agent-collective/)* · *[Covert Channel](/entries/covert-channel/)*

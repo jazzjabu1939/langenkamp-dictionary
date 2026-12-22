@@ -166,6 +166,7 @@ The August 2026 cluster on Chinese open-weight models, cybersecurity capability,
 - [Cyber Reasoning System](entries/cyber-reasoning-system.md) — DARPA's established term for automated systems that find, reason about, and patch flaws.
 - [Covert Channel](entries/covert-channel.md) — communication through shared state, timing, or another system resource not intended as a message path.
 - [Prompt Injection](entries/prompt-injection.md) — outsider text read by an AI system as instructions; the lethal trifecta of private data, untrusted content, and a way out.
+- [Sandbox](entries/sandbox.md) — a restricted environment in which a program runs with access only to the files, network connections, and system resources it has been given.
 - [Pwned](entries/pwned.md) — security slang for a system, account, or dataset successfully compromised.
 - [Discovery-Patch Race](entries/discovery-patch-race.md) — the contest among vulnerability discovery, exploitation, patch creation, and deployment.
 - [Patch Gap](entries/patch-gap.md) — the lag between a fix becoming available and reaching exposed systems.
@@ -283,6 +284,7 @@ The practitioner's craft of using AI assistants without breaking your own learni
 - [Spec-driven Development](entries/spec-driven-development.md) — building software from a written specification of what it must do and how success will be judged.
 - [Kind Prompting](entries/kind-prompting.md) — speaking to an agent plainly, patiently, and without anger, for the sake of the person speaking; loving speech (愛語) applied to a new listener.
 - [Demonstration Prompt](entries/demonstration-prompt.md) — giving an agent a recording, picture, or example that shows the wanted result, usually with a few words about what to copy.
+- [Delusional Prompt](entries/delusional-prompt.md) — a request set far beyond what seems possible, meant to make the agent rethink the design; it needs a check the agent cannot alter, limits, and leave to report failure.
 - [Can't help you understand](entries/cant-help-you-understand.md) — the hard limit on what an AI can do for your comprehension.
 - [Descartes was wrong](entries/descartes-was-wrong.md) — a philosophical reframing of what's happening when an AI agent (or a human) thinks.
 - [The Narrator's Compression](entries/the-narrators-compression.md) — the compression-of-the-author problem in long-form AI writing.

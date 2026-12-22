@@ -18,6 +18,7 @@ Approval gating records where the agent's authority ends and the human's begins.
 ## See also
 
 - *[Tool](tool.md)*
+- *[Sandbox](/entries/sandbox/)*
 - *[Trust Layer](trust-layer.md)*
 - *[Aunties](aunties.md)*
 - *[The Lowbeer Question](lowbeer-question.md)*
