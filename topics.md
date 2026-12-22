@@ -115,6 +115,7 @@ The July 2026 Nate Jones / cheap-intelligence cluster: the vocabulary for the la
 - [Task Distribution](entries/task-distribution.md) — deciding which human, model, agent, or system should do which part of the work.
 - [Team Harness](entries/team-harness.md) — the shared AI work layer embedded in a team's tools, context, permissions, memory, habits, and review loops.
 - [Routing Logic](entries/routing-logic.md) — the decision layer that sends work to the right model, agent, tool, or human.
+- [We Can Be Friends!](entries/we-can-be-friends.md) — models from competing companies working in one system, each given the part it is best placed to do; in ours, Claude thinks and Codex does.
 - [Golden Age for Builders](entries/golden-age-for-builders.md) — the hopeful student-facing claim: as intelligence gets cheaper, the valuable work moves to building systems that make it useful.
 - [Tool Diet](entries/tool-diet.md) — the deliberate constraint of which tools an agent can use, so capability does not become reach without judgment.
 - [Agent Ownership](entries/agent-ownership.md) — the rule that any agent touching real work needs a named owner.

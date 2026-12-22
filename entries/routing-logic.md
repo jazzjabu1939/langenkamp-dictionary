@@ -91,7 +91,7 @@ That is more useful than memorising model rankings, which age about as well as y
 
 ## See also
 
-[Task Distribution](/entries/task-distribution/) · [Team Harness](/entries/team-harness/) · [Tool Diet](/entries/tool-diet/) · [Agent Ownership](/entries/agent-ownership/) · [Verification Gap](/entries/verification-gap/) · [Sovereign Compute](/entries/sovereign-compute/)
+[Task Distribution](/entries/task-distribution/) · [We Can Be Friends!](/entries/we-can-be-friends/) · [Team Harness](/entries/team-harness/) · [Tool Diet](/entries/tool-diet/) · [Agent Ownership](/entries/agent-ownership/) · [Verification Gap](/entries/verification-gap/) · [Sovereign Compute](/entries/sovereign-compute/)
 
 ## Source
 

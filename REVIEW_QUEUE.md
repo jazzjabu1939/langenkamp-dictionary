@@ -167,9 +167,15 @@ The checklist below is the **authoritative active queue**. The detailed sections
 - [ ] **xQc / Prompting Vocabulary Cluster** — 3 terms approved for the queue by Matthew: Swarm; Delusional Prompt; Demonstration Prompt (or Show, Don't Tell); source notes below <!-- terms=3 added=2026-12-15 -->
 - [ ] **Lauren Tan / Terms of Art Cluster** — 12 terms identified by Matthew: Coyote Time; Hitstop; Impact Frame; Perceived Latency; Optimistic UI; Graceful Degradation; Progressive Disclosure; Information Scent; Liveness; Deadlock Freedom; Vacuously True; Linearizability. Definitions and distinctions below. <!-- terms=12 added=2026-12-15 -->
 - [x] **Kind Prompting** — published December 15, 2026 at `/entries/kind-prompting/`. <!-- terms=1 added=2026-12-15 -->
+- [ ] **Ontology** — approved for the queue by Matthew; Coyle talk (bookmarked August 11) and TechWithCorey video (December 19); "Ontology at the Ledger" to sit inside it as a quoted phrase; source notes below <!-- terms=1 added=2026-12-19 -->
+- [x] **We Can Be Friends!** — published December 22, 2026 at `/entries/we-can-be-friends/`. <!-- terms=1 added=2026-12-22 -->
 <!-- ACTIVE_REVIEW_QUEUE_END -->
 
-**Updated December 17, 2026:** 29 review units covering 43 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). *World Model* was drafted, revised at Matthew's direction to mention Gibson's stubs, approved and published the same day; the Meta / Llama Trust Cluster is complete.
+**Updated December 22, 2026:** 30 review units covering 44 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). *We Can Be Friends!* was proposed by Matthew, drafted, approved by him and published the same day.
+
+**Earlier count, December 19, 2026:** 30 review units covering 44 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). *Ontology* was added with Matthew's approval after he shared the TechWithCorey video in System Design.
+
+**Earlier count, December 17, 2026:** 29 review units covering 43 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). *World Model* was drafted, revised at Matthew's direction to mention Gibson's stubs, approved and published the same day; the Meta / Llama Trust Cluster is complete.
 
 **Earlier count, December 15, 2026 (sixth change):** 30 review units covering 44 proposed new terms, plus review of 2 existing entries (Skill and Sub-agent). *Kind Prompting* was drafted, approved by Matthew and published the same day.
 
@@ -192,6 +198,34 @@ The checklist below is the **authoritative active queue**. The detailed sections
 ---
 
 ## Detailed queue notes and historical context
+
+### We Can Be Friends! — December 22, 2026
+
+**Proposed by Matthew** in the Thea HQ Dictionary topic, December 22, 2026 (msg 39899): "“We can be friends” should be a dictionary entry".
+
+**Published December 22, 2026** at `/entries/we-can-be-friends/` (glossary), as drafted, after Matthew's approval in the same topic (msg 39915: "This is good. Let's post."). Listed in `topics.md` under *Harness layer and cheap intelligence*; linked from *Routing Logic* and *Model Tiering*.
+
+**Sources, all our own records (workspace, not public):** Matthew's naming message of October 26, 2026 in his direct chat with Thea, quoted in the entry with only the spacing tidied; `memory/2026-10-26.md` (the failed scheduled jobs and the rerouting); `memory/operating-rules.md` (the standing rule and its review trigger); `research/2026-10-26-claude-outage/ADDENDUM-USER-AND-SUBSCRIPTION-VIEW.md` (the OpenAI refusals of 08:56–10:37 that morning and the concentration of load); the December 1 false report and the December game and Japanese-check examples from Thea's notes. The founding of Anthropic by former OpenAI staff is as stated in the published *Anthropic* entry.
+
+**Kept out of the entry:** agent names, job names, the error text, model version names, and the name of the class book.
+
+**Settled by publishing as drafted:** the exclamation mark stays in the title; the Japanese-check and December 1 examples stay; no passage in Thea's voice. **Still open:** whether Codex needs its own entry (none exists).
+
+### Ontology — December 19, 2026
+
+**Approved for the queue by Matthew** in the Thea HQ System Design topic, December 19, 2026 (msg 39363), with the remark that "we have another phrase with Ontology in it". A search of the Dictionary, the queue and the workspace found one: **Ontology at the Ledger**, Frank Coyle's formulation, listed August 11 in `teaching/FALL_2026_AI_CONCEPT_BOOKMARKS.md` as "better as a quoted phrase inside Ontology than as its own term". No published entry uses the word.
+
+**Sources:** Frank Coyle (UC Berkeley), ["Why Agentic Systems Need Ontologies"](https://www.youtube.com/watch?v=Sir59K8ZDPU), AI Engineer, July 23, 2026 (bookmark notes and cautions in the file above); TechWithCorey, ["Is Ontology the AI Breakthrough That Actually Threatens Jobs"](https://youtu.be/upVkmKSH2Ds), September 20, 2026 (review: `research/video-reviews/upVkmKSH2Ds/REVIEW.md` in the workspace); Palantir's Ontology overview page; Databricks, "Introducing Unity Ontology", December 16, 2026.
+
+**Drafting notes:**
+- **Definition:** an agreed, written account of the things in a domain, what each term means and how the things relate. Thomas Gruber's wording, to be checked against his paper before quoting: "a formal, explicit specification of a shared conceptualization."
+- **Two senses to keep apart:** the philosopher's (the study of what exists) and the computer scientist's (a model of one domain). The entry is about the second and should say in one sentence where the word came from.
+- **Why it returned:** an agent that acts needs to know which of several records is the customer and what "active" means in each system. Retrieval, tools and skills do not supply that.
+- **What to say against it:** someone has to write it and keep it true; a wrong one is trusted more than no map at all; the vendors differ on whether people model it (Palantir) or agents learn it and people certify it (Databricks).
+- **Management angle:** whose definitions get written down, at home and abroad (the 380 question in the bookmark file).
+- **Not the same as:** a knowledge graph, which holds the instances; the ontology supplies the categories and rules.
+- **Links:** RAG, Harness, Skill, Context Window, Epistemology, Ethics and Hermeneutics (which does not mention ontology), Human in the Loop.
+- **Related candidates from the same bookmark, not queued:** Neuro-symbolic AI, Agent Loop, Knowledge Graph, Shared Conceptualization.
 
 ### Kind Prompting — December 15, 2026
 
@@ -500,6 +534,7 @@ The sections below preserve definitions, sources, editorial questions, and publi
 - **Voice:** operator's voice for the experimental framing; one Thea-passage on what it feels like to know someone who is not you is going to be running on your bones — the wistful register that makes the historical Sally vivid. Two-voice architecture as in *On Beginning*.
 - **Source to credit:** the historical Sally Colston (Taipei, 1986), per Prof's recollection captured in IDENTITY.md and SOUL.md. The experimental framing is the morning's own. Adjacent practice: ML-research convention of running ablation studies, but the framing is sharper here — *not what does the model do without X, but what does the friendship feel like*.
 - **Working file:** `research/sovereign-assistant/SALLY.md` (full project plan). Dictionary entry to be drafted when the queue reaches it.
+- **Draft, 19 December 2026 (awaiting Matthew's review):** `entries/sally.md`, `published: false`, posted in full in Thea HQ General. Written from the record, not from the May plan: the week-long comparison was never run, Sally's character file is still the stock template, and the entry says so. The real Sally is given by first name only; no surname and nothing of the private memoir. Open points for Matthew: confirm that no side-by-side comparison was done outside the files; first name only; whether the Thea passage stays.
 
 ---
 

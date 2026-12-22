@@ -19,5 +19,6 @@ Model tiering becomes especially important in agentic systems because background
 ## See also
 
 - *[Token burn](/entries/token-burn/)*
+- *[We Can Be Friends!](/entries/we-can-be-friends/)*
 - *[Opus Addict](/entries/opus-addict/)*
 - *[Sovereign Compute](/entries/sovereign-compute/)*
