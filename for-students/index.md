@@ -10,6 +10,12 @@ permalink: /for-students/
 This page collects course-facing materials that belong near the Dictionary but are written for classroom use: case studies, discussion prompts, and practical guides for working with AI, strategy, judgment, and evidence.
 
 <div class="writing-grid">
+  <a class="writing-card" href="/for-students/coyotes-eat-apples/">
+    <span class="writing-kicker">Short Film · Teaching Note · Exercise</span>
+    <strong>Coyotes Eat Apples</strong>
+    <span>A three-minute film with a fifteen-minute teaching note and the exercise “Two apples.” Hofstede’s power distance and collectivism, and what a manager should find out before judging an act. MANAGMNT 380.</span>
+  </a>
+
   <a class="writing-card" href="/entries/on-beginning/">
     <span class="writing-kicker">Start Here · Practical Guide</span>
     <strong>On Beginning</strong>

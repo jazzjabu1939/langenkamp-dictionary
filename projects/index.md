@@ -11,9 +11,9 @@ The Dictionary defines things. This page collects things we have built: working 
 
 <div class="writing-grid">
   <a class="writing-card" href="/projects/coyotes-eat-apples/">
-    <span class="writing-kicker">Short Film and Teaching Resource · Released</span>
+    <span class="writing-kicker">Short Film · Released</span>
     <strong>Coyotes Eat Apples</strong>
-    <span>A three-minute film for International Management, with a teaching note and a student exercise. A coyote takes an apple, and a class on Hofstede’s cultural dimensions has to decide who gave permission.</span>
+    <span>A three-minute film with soundtrack. A coyote takes an apple, a professor drives to work, and the animals follow him to class.</span>
   </a>
 
   <a class="writing-card tractorscope-card" href="/projects/tractorscope/">
