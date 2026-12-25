@@ -18,4 +18,4 @@ A coyote takes an apple in an orchard. A professor drives to work. The animals f
 
 [Download the film (MP4, 37 MB)](/assets/films/coyotes-eat-apples/coyotes-eat-apples.mp4){: download="Coyotes-Eat-Apples.mp4" }
 
-Published December 25, 2026. Created with AI assistance from Astra in ChatGPT. A teaching note and a student exercise for the film are on the [For Students page](/for-students/coyotes-eat-apples/).
+Published December 25, 2026. Created with AI assistance from Astra in ChatGPT.
