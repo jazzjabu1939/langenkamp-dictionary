@@ -10,6 +10,12 @@ permalink: /projects/
 The Dictionary defines things. This page collects things we have built: working tools, prototypes still under development, and teaching cases. Each one is labelled with its current status.
 
 <div class="writing-grid">
+  <a class="writing-card" href="/projects/coyotes-eat-apples/">
+    <span class="writing-kicker">Short Film · Released</span>
+    <strong>Coyotes Eat Apples</strong>
+    <span>A three-minute film with soundtrack. A coyote takes an apple, a professor drives to campus, and the animals sit in on a class about Hofstede’s cultural dimensions.</span>
+  </a>
+
   <a class="writing-card tractorscope-card" href="/projects/tractorscope/">
     <span class="writing-kicker">Project · In development</span>
     <strong>TractorScope Project</strong>

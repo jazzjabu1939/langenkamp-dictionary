@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Coyotes Eat Apples"
-permalink: /films/coyotes-eat-apples/
+permalink: /projects/coyotes-eat-apples/
 description: "A short film by Matthew Langenkamp. Three minutes and four seconds, with soundtrack."
 date: 2026-12-25
 image: /assets/films/coyotes-eat-apples/title-card.jpg
