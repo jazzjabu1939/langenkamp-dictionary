@@ -46,6 +46,12 @@ This page collects course-facing materials that belong near the Dictionary but a
     <span>Explore unfamiliar places through observation and discovery. Notice details, question your first impressions, and distinguish what you see from what you infer. The game introduces overseas-study syllabi and study pathways, helping you connect curiosity about a place with what you might learn there.</span>
   </a>
 
+  <a class="writing-card" href="/for-students/sixth-tapes/">
+    <span class="writing-kicker">The International Life · Student Work</span>
+    <strong>Sixth Tapes</strong>
+    <span>Short interactive visits to Granada, Tartu, Hanoi and Beijing, made by first-year students in The International Life and shared with their permission.</span>
+  </a>
+
   <a class="writing-card" href="/capstone/">
     <span class="writing-kicker">Teaching Guide</span>
     <strong>Capstone 2.0 Glossary &amp; Guidance</strong>
@@ -77,6 +83,10 @@ This page collects course-facing materials that belong near the Dictionary but a
 ## Strategy Atlas
 
 - **[Two Ways to Win the Personal Computer](/for-students/strategy-atlas/apple-ibm-microsoft/)** - Apple, IBM and Microsoft: core competencies, value capture, shareholder value and ROIC, with a personal history from 1981 to today.
+
+## Sixth Tapes
+
+- **[Sixth Tapes](/for-students/sixth-tapes/)** - Student-made visits to Granada, Tartu, Hanoi and Beijing, from The International Life.
 
 ## Case Studies
 
