@@ -73,7 +73,7 @@ Free and open to all. The interactive tools run in your browser, and nothing you
 - **[Capstone Financial Foundations](capstone/#financial-foundations-workbook)** and **[Two Ways to Compete](capstone/#two-ways-to-compete)**: a printable workbook on the three financial statements, and a short case on cost leadership versus differentiation.
 
 **For working across cultures**
-- **[The International Life](https://international-life-preview.pages.dev/)**: an exploration game about unfamiliar places. Notice details, question first impressions, and tell what you see from what you infer.
+- **[The International Life](https://international-life-preview.pages.dev/first-person/)**: an exploration game about unfamiliar places. Notice details, question first impressions, and tell what you see from what you infer.
 - **[Tru by Hilton](case-studies/tru-by-hilton/)**: a strategy case on brand portfolios, owner economics and cannibalization.
 
 **For working with AI**

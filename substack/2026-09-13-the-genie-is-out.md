@@ -120,4 +120,4 @@ George remembered his dog.
 
 I’m bringing the goats.
 
-[^international-life]: For example, [*The International Life*](https://international-life-preview.pages.dev/), the interactive teaching experience I built with Thea for my first-year seminar. A year ago, I would not have been able to build this: I did not have the coding skills. I had ideas about what I wanted to teach; working with AI made it possible to turn them into something my students could use.
+[^international-life]: For example, [*The International Life*](https://international-life-preview.pages.dev/first-person/), the interactive teaching experience I built with Thea for my first-year seminar. A year ago, I would not have been able to build this: I did not have the coding skills. I had ideas about what I wanted to teach; working with AI made it possible to turn them into something my students could use.

@@ -40,7 +40,7 @@ This page collects course-facing materials that belong near the Dictionary but a
     <span>A 32-page printable workbook connecting the three financial statements to borrowing, capacity, automation, and Andrews’ actual results. Includes pencil-and-paper exercises for class and exam preparation.</span>
   </a>
 
-  <a class="writing-card" href="https://international-life-preview.pages.dev/">
+  <a class="writing-card" href="https://international-life-preview.pages.dev/first-person/">
     <span class="writing-kicker">Exploration Game</span>
     <strong>The International Life</strong>
     <span>Explore unfamiliar places through observation and discovery. Notice details, question your first impressions, and distinguish what you see from what you infer. The game introduces overseas-study syllabi and study pathways, helping you connect curiosity about a place with what you might learn there.</span>
