@@ -36,6 +36,11 @@ The tapes below were made by first-year students in Fall 2026 and are shared wit
     <strong>Beyond the Wall: Beijing in Five Minutes</strong>
     <span>Tea first, then the Central Axis.</span>
   </a>
+
+  <a class="writing-card" href="https://international-life-preview.pages.dev/sixth-tapes/edinburgh/" target="_blank" rel="noopener">
+    <span class="writing-kicker">Edinburgh, Scotland</span>
+    <strong>Beyond the Castle</strong>
+  </a>
 </div>
 
 ## How they were made

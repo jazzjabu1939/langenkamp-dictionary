@@ -49,7 +49,7 @@ This page collects course-facing materials that belong near the Dictionary but a
   <a class="writing-card" href="/for-students/sixth-tapes/">
     <span class="writing-kicker">The International Life · Student Work</span>
     <strong>Sixth Tapes</strong>
-    <span>Short interactive visits to Granada, Tartu, Hanoi and Beijing, made by first-year students in The International Life and shared with their permission.</span>
+    <span>Short interactive visits to Granada, Tartu, Hanoi, Beijing and Edinburgh, made by first-year students in The International Life and shared with their permission.</span>
   </a>
 
   <a class="writing-card" href="/capstone/">
@@ -86,7 +86,7 @@ This page collects course-facing materials that belong near the Dictionary but a
 
 ## Sixth Tapes
 
-- **[Sixth Tapes](/for-students/sixth-tapes/)** - Student-made visits to Granada, Tartu, Hanoi and Beijing, from The International Life.
+- **[Sixth Tapes](/for-students/sixth-tapes/)** - Student-made visits to Granada, Tartu, Hanoi, Beijing and Edinburgh, from The International Life.
 
 ## Case Studies
 
