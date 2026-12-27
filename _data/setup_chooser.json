@@ -213,9 +213,9 @@
     "none": "Nothing to buy now. Do not assume you need new hardware or a subscription."
   },
   "walked": {
-    "walked_8": "Walked by us on Dec 27, 2026 on a MacBook Air, M2, 8 GB, from the install to a first answer. The steps that page marks “not walked” are from the documentation.",
+    "walked_8": "Walked by us on Dec 27, 2026 on a MacBook Air, M2, 8 GB, from the install to a first answer. The steps that page marks “not walked” are from the documentation. Another Mac in this group may differ in details.",
     "walked_other_size": "The cloud path was walked by us on Dec 27, 2026 on a MacBook Air, M2, 8 GB. We have not walked it on a Mac with this much memory, and the local model advice is from the documentation and Ollama's model page.",
-    "walked_unknown": "The cloud path was walked by us on Dec 27, 2026 on a MacBook Air, M2, 8 GB.",
+    "walked_unknown": "The cloud path was walked by us on Dec 27, 2026 on a MacBook Air, M2, 8 GB. We cannot say how close that is to your Mac until you know its memory.",
     "in_use_128": "We work this way ourselves on a MacBook Pro with 128 GB. We have not walked a fresh install there with the current version, so the steps are from the documentation.",
     "docs": "From the documentation; we have not walked it on this kind of computer.",
     "advice": "This is advice with nothing to install, so there was nothing for us to walk."
@@ -223,8 +223,8 @@
   "private_notes": {
     "too_small": "A model good enough for an assistant will not run on this computer, so that material should stay out of the assistant. Everything you send a cloud model goes to its provider.",
     "check_memory": "Check your memory before you decide. With 16 GB or less, a model good enough for an assistant will not run on this computer, and that material should stay out of the assistant.",
-    "local_first": "Set up the local model first and use only it for that material, with no cloud fallback and with web search off. Check where your requests go before you trust it. We have not tested how well a local model of this size does an assistant's work.",
-    "local_only": "Use the local model for that material, with no cloud fallback and with web search off. Check where your requests go before you trust it.",
+    "local_first": "Set up the local model first and use only it for that material, with no cloud fallback, and with web search and memory embeddings left off. Check where your requests go before you trust it. We have not tested how well a local model of this size does an assistant's work.",
+    "local_only": "Use the local model for that material, with no cloud fallback, and with web search and memory embeddings left off. Check where your requests go before you trust it.",
     "intel_big": "A local model may run on this Mac, slowly, on the processor alone. We have not tried one on an Intel Mac. Until you have a local model working and tested, keep that material out of the assistant.",
     "gpu_big": "Whether a good enough local model runs here depends on your graphics card. Until you have a local model working and tested, keep that material out of the assistant.",
     "no_install": "Keep that material out of any assistant or chat service until you know where the approved route stores and processes your work."
@@ -251,7 +251,7 @@
         "8"
       ],
       "setup": "Use a cloud model, and follow the short way on a Mac.",
-      "why": "8 GB is too little memory to run a useful model on the Mac itself. OpenClaw needs little memory, so your Mac runs the assistant and the provider runs the model.",
+      "why": "8 GB is too little memory for a local model to be practical on the Mac itself. OpenClaw needs little memory, so your Mac runs the assistant and the provider runs the model.",
       "cost": "short",
       "steps": "mac_short",
       "walked": "walked_8",
@@ -265,7 +265,7 @@
         "16"
       ],
       "setup": "Use a cloud model for real work, and follow the short way on a Mac. Try a small local model only as an experiment.",
-      "why": "16 GB can load the small <code>gemma4:e2b</code>, a 4.6 GB download. It can answer questions, with no promise that it handles tools well. The cloud model does the work you depend on.",
+      "why": "16 GB can load the small <code>gemma4:e2b</code>, a download of 4.6 to 7.5 GB depending on the format. It can answer questions, with no promise that it handles tools well. Ollama's default settings on this much memory also give a model a short context, which OpenClaw's setup may not accept; the local page explains. The cloud model does the work you depend on.",
       "cost": "short_plus_local",
       "steps": "mac_short",
       "also": {
@@ -283,7 +283,7 @@
         "24"
       ],
       "setup": "Start with a cloud model on the short way on a Mac. A local model is worth trying next; begin with <code>gemma4:12b</code>.",
-      "why": "This much memory can hold a mid-sized local model beside your other programs. <code>gemma4:12b</code> is a 7.7 GB download, and a running model needs more memory than its download size.",
+      "why": "This much memory should hold a mid-sized local model beside your other programs. <code>gemma4:12b</code> is a download of about 8 GB. A running model needs more memory than its download size, and more again as a conversation grows, so treat the pairing as a starting estimate.",
       "cost": "short_plus_local",
       "steps": "mac_short",
       "also": {
@@ -294,7 +294,8 @@
       "private": "local_first",
       "private_steps": "mac_local",
       "private_link": "check",
-      "private_setup": "Set up a local model first, beginning with <code>gemma4:12b</code>, and keep the material that must stay on your Mac with it. You can add a cloud model later for work that may leave."
+      "private_setup": "Set up a local model first, beginning with <code>gemma4:12b</code>, and keep the material that must stay on your Mac with it. You can add a cloud model later for work that may leave.",
+      "private_cost": "local"
     },
     {
       "id": "apple-48",
@@ -303,7 +304,7 @@
         "48"
       ],
       "setup": "Start with a cloud model on the short way on a Mac. A local model is worth trying next; begin with <code>gemma4:26b</code>.",
-      "why": "This much memory can hold the larger Gemma 4 models: <code>gemma4:26b</code> is a 16 GB download and <code>gemma4:31b</code> is 19 GB. A running model needs more memory than its download size.",
+      "why": "This much memory should hold the larger Gemma 4 models: <code>gemma4:26b</code> is a download of 16 to 19 GB and <code>gemma4:31b</code> of 19 to 20 GB, depending on the format. A running model needs more memory than its download size, and more again as a conversation grows, so treat the pairing as a starting estimate.",
       "cost": "short_plus_local",
       "steps": "mac_short",
       "also": {
@@ -314,7 +315,8 @@
       "private": "local_first",
       "private_steps": "mac_local",
       "private_link": "check",
-      "private_setup": "Set up a local model first, beginning with <code>gemma4:26b</code>, and keep the material that must stay on your Mac with it. You can add a cloud model later for work that may leave."
+      "private_setup": "Set up a local model first, beginning with <code>gemma4:26b</code>, and keep the material that must stay on your Mac with it. You can add a cloud model later for work that may leave.",
+      "private_cost": "local"
     },
     {
       "id": "apple-96",
@@ -323,7 +325,7 @@
         "96"
       ],
       "setup": "A local model can be your everyday model; start with <code>gemma4:31b</code>. Keep a cloud model for the hardest work.",
-      "why": "With this much memory the largest Gemma 4 model, a 19 GB download, runs with room to spare. We run local models every day on a MacBook Pro with 128 GB and still send the hardest work to a cloud model.",
+      "why": "With this much memory the largest Gemma 4 model, a download of 19 to 20 GB, fits with memory left over for a long conversation. We run one on a MacBook Pro with 128 GB and still send the hardest work to a cloud model.",
       "cost": "local",
       "steps": "mac_local",
       "also": {
@@ -340,7 +342,7 @@
       "memory": [
         "unknown"
       ],
-      "setup": "Find out how much memory your Mac has. Until you know, plan on a cloud model and the short way on a Mac, which works at any memory size.",
+      "setup": "Find out how much memory your Mac has. Until you know, plan on a cloud model and the short way on a Mac, which does not depend on your Mac's memory.",
       "why": "Memory decides whether a local model can run. It does not limit a cloud model.",
       "cost": "short",
       "steps": "mac_short",
@@ -400,7 +402,7 @@
         "8"
       ],
       "setup": "Use a cloud model, and install with the Windows page.",
-      "why": "8 GB is too little memory to run a useful model on the computer itself. OpenClaw needs little memory, so your computer runs the assistant and the provider runs the model.",
+      "why": "8 GB is too little memory for a local model to be practical on the computer itself. OpenClaw needs little memory, so your computer runs the assistant and the provider runs the model.",
       "cost": "cloud",
       "steps": "windows_cloud",
       "walked": "docs",
@@ -414,7 +416,7 @@
         "16"
       ],
       "setup": "Use a cloud model for real work, and install with the Windows page. Try a small local model only as an experiment.",
-      "why": "16 GB can load the small <code>gemma4:e2b</code>, a 4.6 GB download, with no promise that it handles tools well. On Windows the graphics card also decides how fast a local model answers.",
+      "why": "16 GB can load the small <code>gemma4:e2b</code>, a download of 4.6 to 7.5 GB depending on the format, with no promise that it handles tools well. On Windows the graphics card also decides how fast a local model answers.",
       "cost": "cloud",
       "steps": "windows_cloud",
       "also": {
@@ -466,7 +468,7 @@
         "8"
       ],
       "setup": "Use a cloud model, and install with the Linux notes on the Mac page.",
-      "why": "8 GB is too little memory to run a useful model on the computer itself. OpenClaw needs little memory, so your computer runs the assistant and the provider runs the model.",
+      "why": "8 GB is too little memory for a local model to be practical on the computer itself. OpenClaw needs little memory, so your computer runs the assistant and the provider runs the model.",
       "cost": "cloud",
       "steps": "linux_cloud",
       "walked": "docs",
@@ -480,7 +482,7 @@
         "16"
       ],
       "setup": "Use a cloud model for real work, and install with the Linux notes on the Mac page. Try a small local model only as an experiment.",
-      "why": "16 GB can load the small <code>gemma4:e2b</code>, a 4.6 GB download, with no promise that it handles tools well. On Linux the graphics card also decides how fast a local model answers.",
+      "why": "16 GB can load the small <code>gemma4:e2b</code>, a download of 4.6 to 7.5 GB depending on the format, with no promise that it handles tools well. On Linux the graphics card also decides how fast a local model answers.",
       "cost": "cloud",
       "steps": "linux_cloud",
       "also": {

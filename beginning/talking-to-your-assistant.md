@@ -13,6 +13,8 @@ description: "After setup: what the chat inside Terminal is, how to open OpenCla
 
 Setup ends by opening a conversation with your assistant. OpenClaw gives you two places to hold that conversation: a chat inside Terminal, and a page in your web browser. Both reach the same assistant and show the same conversations.
 
+Give the assistant no real work yet. The next page, [Start the assistant safely](/beginning/start/), sets a limit on what it may run.
+
 **How this page was checked.** The chat inside Terminal is described from our own setup on December 27, 2026 (OpenClaw 2026.12.22 on a MacBook Air) and from OpenClaw's [TUI page](https://docs.openclaw.ai/web/tui). The page in the browser is described from the documentation only: we did not open it during that setup. Key names and commands are the ones in the documentation on that date.
 
 ## The chat inside Terminal
@@ -42,7 +44,9 @@ A first answer can be slow. Ours took more than 25 seconds and at most about six
 
 ### Start a new conversation
 
-Type `/new` and press Return. The documentation says OpenClaw archives the conversation you were in and starts a fresh one. **Control-P** opens a list of your recent conversations. We have not checked where an archived conversation appears afterwards.
+Type `/new` and press Return. The documentation says OpenClaw archives the conversation you were in and starts a fresh one. We have not checked where an archived conversation appears afterwards, so until you have, stay in one conversation if you may want it again.
+
+**Control-P** opens a list of your recent conversations: up to 50, from the last seven days.
 
 A new conversation does not start with the old messages in front of the model. [Memory and continuity](/beginning/memory/) explains what carries over.
 
@@ -87,14 +91,14 @@ The command opens your browser and signs that browser in. The documentation says
 ### Find your way around
 
 - **Sessions**, in the bar at the side, lists your conversations. **New session**, marked **+**, starts a new one.
-- Type in the box at the bottom of the chat and press **Return** to send. **Shift-Return** adds a new line.
+- Type in the box at the bottom of the chat and press **Return** to send. **Shift-Return** adds a new line. That is the setting the page starts with; it can be changed.
 - **Settings** holds the model, the appearance, and the rest.
 
 ## Same assistant, same conversations
 
 Both the chat inside Terminal and the page in the browser connect to the Gateway on your computer. OpenClaw's documentation says the Gateway stores every conversation, "so every client shows the same ones". Our own setup showed one sign of this: the chat inside Terminal opened on a conversation named `dashboard:welcome`.
 
-To carry one conversation across, the documentation gives two ways. In the browser, the menu at the top of a conversation has **Continue in terminal…**, which shows a command to run. In Terminal, `openclaw resume` lists recent conversations to open. We have not tried either.
+The two do not always open on the same conversation. To find one you started in Terminal, open **Sessions** in the browser and choose it from the list. To go the other way, the documentation gives two routes: in the browser, the menu at the top of a conversation has **Continue in terminal…**, which shows a command to run; in Terminal, `openclaw resume` lists recent conversations to open. We have not tried any of the three.
 
 ## When to use which
 

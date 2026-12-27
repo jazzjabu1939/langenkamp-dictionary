@@ -33,10 +33,15 @@ Setup asks "Test AI access now with a live completion?" and may report that the 
 
 ## "No model is configured"
 
-Setup finished without saving a model, which can follow a failed access test. List the models your account offers and set one, using your own provider's name and a model from the list:
+Setup finished without saving a model, which can follow a failed access test. List OpenClaw's models for your provider, using your own provider's name:
 
 ```bash
 openclaw models list --provider google
+```
+
+Then set one, using a name from that list:
+
+```bash
 openclaw models set google/gemini-3.8-flash
 ```
 
@@ -46,7 +51,7 @@ See the list at the end of [Two ways to talk to your assistant](/beginning/talki
 
 ## Safari closes itself when I sign in
 
-We saw this on a Mac with a new Safari (26.5) on an old macOS (14.6.1): Safari closed each time a password form was submitted. Unticking **Safari → Settings → AutoFill → User names and passwords** cleared it. Updating macOS is the lasting repair.
+We saw this on a Mac with a new Safari (26.5) on an old macOS (14.6.1): Safari closed each time a password form was submitted. Unticking **Safari → Settings → AutoFill → User names and passwords** cleared it. We expect a macOS update to be the lasting repair; we have not yet updated that Mac to confirm it.
 
 ## Ollama doesn't answer
 
@@ -58,7 +63,7 @@ Press **Control-C** to stop the model, then choose a smaller one. On a 16 GB com
 
 ## My local model isn't listed during setup
 
-Run the `ollama run` command from [Part 1](/beginning/local-model/#part-1-get-one-local-model-answering) again so the model is loaded, then rerun setup with `openclaw onboard`. In the OpenClaw desktop app, you can also choose **Choose connection → Local only** on the Ollama card to select any installed model. If your screens look different, follow the [current Ollama setup page](https://docs.openclaw.ai/providers/ollama/setup).
+Run the `ollama run` command from [Part 1](/beginning/local-model/#part-1-get-one-local-model-answering) again so the model is loaded, then rerun setup with `openclaw onboard`. If it is still missing, the model may not meet setup's conditions; see [If setup does not offer your model](/beginning/local-model/#if-setup-does-not-offer-your-model). In the OpenClaw desktop app, you can also choose **Choose connection → Local only** on the Ollama card to select any installed model. If your screens look different, follow the [current Ollama setup page](https://docs.openclaw.ai/providers/ollama/setup).
 
 ## OpenClaw can't reach Ollama
 

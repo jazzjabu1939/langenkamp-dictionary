@@ -17,7 +17,7 @@ Setup has already started your assistant, and it may have left a chat open. This
 
 ## Know which account it runs in
 
-The assistant can read and change files in the account it runs in. If you followed [The short way on a Mac](/beginning/mac-short/), it has an account of its own, and your documents, mail and saved passwords are out of its reach. If you installed it in your everyday account, it can reach what you can reach there. Give it practice files only until you have set the limits below and seen how it behaves.
+The assistant can read and change files in the account it runs in. If you followed [The short way on a Mac](/beginning/mac-short/), it has an account of its own. It starts there with none of your documents, mail or saved passwords, and macOS keeps your account's private files from it. That does not cover shared folders, external disks, or anything you sign in to inside its account. If you installed it in your everyday account, it can reach what you can reach there. Give it practice files only until you have set the limits below and seen how it behaves.
 
 ## Limit what the assistant can run
 
@@ -29,7 +29,7 @@ openclaw gateway restart
 openclaw exec-policy show
 ```
 
-The first line sets the limit. The second restarts the Gateway so the limit takes effect. The third shows the policy now in effect. We have not seen its output on the current version; look for the word `deny`.
+The first line sets the limit. The second restarts the Gateway so the limit takes effect. The third prints the policy now in effect, which should be `deny`. We have not seen its output on the current version. If you cannot tell from what it prints that the policy in effect is `deny`, keep the output and give the assistant no real work yet.
 
 This blocks the assistant from running shell commands on your computer. It does not by itself restrict file tools, web tools, or every plugin, and the documentation lists one more exception: separate coding programs that an assistant can be set up to start. Do not treat the workspace folder as a security boundary without checking the file-access settings. See [permission modes](https://docs.openclaw.ai/tools/permission-modes) for the other settings.
 
@@ -51,9 +51,9 @@ It should say the Gateway is running. The documentation's example shows it liste
 ## Confirm which model answers
 
 1. Open the chat, in Terminal or in the browser. [Two ways to talk to your assistant](/beginning/talking-to-your-assistant/) shows both.
-2. Send a short message and make sure you get a reply.
+2. If you have not yet had a reply from your assistant, send a short message and make sure you get one. Readers who came by the short Mac page already have.
 3. Type `/status` in the chat. It shows the model this conversation is using. Local users should see their local model; cloud users should see their chosen cloud model.
-4. Cloud users: also complete the [first cloud checkpoint](/beginning/cloud-model/#first-cloud-checkpoint).
+4. Cloud users: look at your account's usage or quota page at the provider, as the [first cloud checkpoint](/beginning/cloud-model/#first-cloud-checkpoint) describes, so that you know which account is being metered.
 
 Keep any login link for the browser page private. It works as a password for a short time.
 

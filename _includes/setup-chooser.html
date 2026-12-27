@@ -23,7 +23,7 @@
   .setup-chooser .sc-setup { font-size: 1.08rem; font-weight: 600; }
   .setup-chooser .sc-private { background: #f5efea; border-radius: 4px; padding: 0.55rem 0.75rem; }
   .setup-chooser .sc-walked { font-size: 0.95rem; }
-  .setup-chooser .sc-note { font-size: 0.9rem; color: var(--lk-muted, #6c6661); margin: 0.8rem 0 0; }
+  .setup-chooser .sc-note { font-size: 0.9rem; color: #5a544e; margin: 0.8rem 0 0; }
   .setup-chooser-table table { font-size: 0.9rem; }
   .setup-chooser-table td { vertical-align: top; }
   .setup-chooser-table td ol { margin: 0; padding-left: 1.2rem; }
@@ -35,7 +35,7 @@
   <div class="sc-controls">
     <div class="sc-field">
       <label for="sc-computer">Your computer</label>
-      <select id="sc-computer" name="computer" autocomplete="off">
+      <select id="sc-computer" name="computer" autocomplete="off" aria-describedby="sc-hint">
         <option value="">Choose one</option>
         {%- for c in sc.computers %}
         <option value="{{ c.id }}">{{ c.label }}</option>
@@ -44,7 +44,7 @@
     </div>
     <div class="sc-field">
       <label for="sc-memory">Its memory (RAM)</label>
-      <select id="sc-memory" name="memory" autocomplete="off">
+      <select id="sc-memory" name="memory" autocomplete="off" aria-describedby="sc-hint sc-memory-help">
         <option value="">Choose one</option>
         {%- for m in sc.memory %}
         <option value="{{ m.id }}">{{ m.label }}</option>
@@ -56,7 +56,8 @@
       <label for="sc-private">Some of my material must not leave my computer.</label>
     </div>
   </div>
-  <div class="sc-result" id="sc-result" role="region" aria-live="polite" aria-label="Recommended setup">
+  <p class="sc-note" id="sc-hint">Not sure? On a Mac, <strong>Apple menu → About This Mac</strong> shows both the chip and the memory. If your memory falls between two choices, pick the lower one.</p>
+  <div class="sc-result" id="sc-result" role="region" aria-live="polite" aria-atomic="true" aria-label="Recommended setup">
     <p id="sc-prompt">Choose your computer and its memory, and a recommendation appears here.</p>
   </div>
   <noscript><p class="sc-note">The drop-downs need scripts, which are switched off in your browser. {% if include.compact %}The same recommendations are set out as <a href="/beginning/choose/#the-whole-table">a table on the Choose your setup page</a>.{% else %}The same recommendations are set out in the table below.{% endif %}</p></noscript>
@@ -69,7 +70,7 @@
 <div class="setup-chooser-table">
 <details id="the-whole-table" open>
 <summary>The whole table</summary>
-<p>These are the same recommendations the drop-downs give. If you do not know your memory: on a Mac open <strong>Apple menu → About This Mac</strong>; on Windows open <strong>Settings → System → About</strong>; on Linux use your distribution's system-information tool. Until you know, plan on a cloud model.</p>
+<p>These are the same recommendations the drop-downs give. If your memory falls between two rows, use the lower one. If you do not know your memory: on a Mac open <strong>Apple menu → About This Mac</strong>; on Windows open <strong>Settings → System → About</strong>; on Linux use your distribution's system-information tool. Until you know, plan on a cloud model.</p>
 <table>
   <thead>
     <tr>
@@ -89,7 +90,7 @@
       <td>{% for mid in r.memory %}{% assign mem = sc.memory | where: "id", mid | first %}{{ mem.label }}{% unless forloop.last %}; {% endunless %}{% endfor %}</td>
       <td><p><strong>{{ r.setup }}</strong></p><p>{{ r.why }}</p><p>{{ sc.costs[r.cost] }}</p></td>
       <td><ol>{% for s in sc.step_sets[r.steps] %}<li><a href="{{ s.url }}">{{ s.label }}</a></li>{% endfor %}</ol>{% if r.also %}<p><a href="{{ r.also.url }}">{{ r.also.label }}</a></p>{% endif %}</td>
-      <td>{% if r.private_setup %}<p><strong>{{ r.private_setup }}</strong></p>{% endif %}<p>{{ sc.private_notes[r.private] }}</p>{% if r.private_steps %}<p>Steps for that case:</p><ol>{% for s in sc.step_sets[r.private_steps] %}<li><a href="{{ s.url }}">{{ s.label }}</a></li>{% endfor %}</ol>{% endif %}{% if r.private_link %}{% assign pl = sc.private_links[r.private_link] %}<p><a href="{{ pl.url }}">{{ pl.label }}</a></p>{% endif %}</td>
+      <td>{% if r.private_setup %}<p><strong>{{ r.private_setup }}</strong></p>{% endif %}<p>{{ sc.private_notes[r.private] }}</p>{% if r.private_cost %}<p>Cost in that case: {{ sc.costs[r.private_cost] }}</p>{% endif %}{% if r.private_steps %}<p>Steps for that case:</p><ol>{% for s in sc.step_sets[r.private_steps] %}<li><a href="{{ s.url }}">{{ s.label }}</a></li>{% endfor %}</ol>{% endif %}{% if r.private_link %}{% assign pl = sc.private_links[r.private_link] %}<p><a href="{{ pl.url }}">{{ pl.label }}</a></p>{% endif %}</td>
       <td>{{ sc.walked[r.walked] }}</td>
     </tr>
     {%- endfor %}
@@ -117,7 +118,7 @@
       id: rule.id,
       setup: (isPrivate && rule.private_setup) ? rule.private_setup : rule.setup,
       why: rule.why,
-      cost: data.costs[rule.cost],
+      cost: data.costs[(isPrivate && rule.private_cost) ? rule.private_cost : rule.cost],
       steps: data.step_sets[stepsKey],
       also: (isPrivate && rule.private_steps) ? null : (rule.also || null),
       walked: data.walked[rule.walked],

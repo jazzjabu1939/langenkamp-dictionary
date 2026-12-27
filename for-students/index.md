@@ -68,7 +68,7 @@ This page collects course-facing materials that belong near the Dictionary but a
   <a class="writing-card" href="/case-studies/testing-a-setup-sheet/">
     <span class="writing-kicker">Case Study · Working with AI</span>
     <strong>Testing a Setup Sheet</strong>
-    <span>We wrote setup instructions from the documentation, then followed them for an hour on a spare Mac. Twelve places differed, and one finding was lost. With questions for discussion.</span>
+    <span>We wrote setup instructions from the documentation, then followed them for an hour on a spare Mac. Eleven places needed correcting, and one finding was lost. With questions for discussion.</span>
   </a>
 
   <a class="writing-card" href="/using-in-a-course/">

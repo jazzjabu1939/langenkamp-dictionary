@@ -1,11 +1,11 @@
 ---
 layout: default
 title: "Testing a Setup Sheet"
-description: "A case study: we wrote setup instructions from the documentation, then followed them for an hour on a spare Mac. Twelve places differed."
+description: "A case study: we wrote setup instructions from the documentation, then followed them for an hour on a spare Mac. Eleven places needed correcting."
 permalink: /case-studies/testing-a-setup-sheet/
 ---
 
-# Testing a Setup Sheet: One Hour, Twelve Differences
+# Testing a Setup Sheet: One Hour, Eleven Corrections
 
 *A case study from the making of [On Beginning](/entries/on-beginning/)*
 
@@ -16,13 +16,13 @@ Walk of December 27, 2026
 
 A student partner wanted to set up an AI assistant alone, on a MacBook Air with 8 GB of memory. We wrote a sheet of sixteen numbered steps that afternoon, working from OpenClaw's documentation and from an install we had done on another Mac a month earlier.
 
-Then one of us sat down at a spare MacBook Air with the same chip and memory and followed the sheet as a student would. It took an hour. The setup worked. The sheet differed from what was on the screen in twelve places, and one mistake of our own cost us the answer to the question we most wanted settled.
+Then one of us sat down at a spare MacBook Air with the same chip and memory and followed the sheet as a student would. It took an hour. The setup worked. We compared the sheet with the screen at twelve places. It was right at one and wrong or silent at eleven. One mistake of our own also cost us the answer to the question we most wanted settled.
 
 This case sets out what we expected, what we found, and what we changed.
 
 ## The question
 
-The documentation was current. We had installed the same software before. The sheet read well.
+We had read the documentation. We had installed the same software before. The sheet read well.
 
 **Is that enough to hand a set of instructions to someone who will follow them alone?**
 
@@ -30,7 +30,7 @@ The documentation was current. We had installed the same software before. The sh
 
 - **The computer:** a MacBook Air with an M2 chip and 8 GB of memory, on macOS 14.6.1.
 - **The accounts:** a new standard account on the Mac, and a new, ordinary Google account opened for the test. We did not claim Google's student offer, which is for verified students.
-- **The software:** the installer gave OpenClaw 2026.12.22. The documentation installed on our own working computer was for an older version.
+- **The software:** the installer gave OpenClaw 2026.12.22. The sheet's Google steps had first been read from documentation installed on our own working computer, which was for an older version, and then checked against the current Google page on the web.
 - **The people:** Matthew typed. Thea answered from another computer and could not see the test account's screen, so every reading came from text or screenshots that Matthew sent.
 
 ## What we expected
@@ -51,7 +51,7 @@ The setup works. In the test account the assistant answered "ready" to the sheet
 
 The first answer took more than 25 seconds and at most about six minutes. Nobody was watching the screen when it arrived.
 
-## Twelve places where the sheet was wrong or silent
+## Twelve places compared, eleven wrong or silent
 
 **Google's pages**
 
@@ -74,7 +74,7 @@ The first answer took more than 25 seconds and at most about six minutes. Nobody
 11. **The background program.** Setup had already installed and started it. The sheet's three commands were not needed.
 12. **The wait.** The sheet did not say how long an answer may take. The first one took well over 25 seconds.
 
-Eleven of the twelve were things the sheet got wrong or left out. Most were small. Any one of them could stop a person working alone, who cannot tell a harmless difference from a sign that something has broken.
+Eleven of the twelve were things the sheet got wrong or left out. Most were small. In our judgment any one of them could stop a person working alone, who cannot tell a harmless difference from a sign that something has broken.
 
 ## The crash that belonged to one computer
 
@@ -92,7 +92,7 @@ The first test message sat on the screen with no answer. Half a minute passed. I
 
 We cannot say whether the free key was enough or whether the answer came only once billing was on. Both readings fit what we saw.
 
-We tried to recover the finding with a second key. In that Google account a new key attached itself to the same billing, so the test account can no longer produce an unbilled key.
+We tried to recover the finding with a second key. In that Google account the new key was attached to the same billing, so the attempt settled nothing.
 
 Two things went wrong together. The sheet had not said how long to wait, so a slow answer looked like a failed one. And we changed a second thing while the first was still in doubt.
 
@@ -120,7 +120,7 @@ Two things went wrong together. The sheet had not said how long to wait, so a sl
 ## Questions for discussion
 
 1. Sort the twelve differences into two piles: those a careful second reading of the documentation could have caught, and those only a walk could find. What does the second pile have in common?
-2. The documentation we first read was for an older version than the one a student would install. How would you find out which version your instructions describe?
+2. Part of the documentation we first read was for an older version than the one a student would install. How would you find out which version your instructions describe?
 3. Billing was switched on while a request was still waiting. Write the two-line rule that would have saved the finding. Who should hold that rule during a test: the person at the keyboard or the person watching?
 4. The person typing and the person answering could not see the same screen. What did that cost? What did it force them to do that turned out to be useful?
 5. Compare two labels on a set of instructions: "Tested" and "Steps 5 to 12 walked on a MacBook Air, M2, 8 GB, on December 27, 2026". What can a reader do with the second that they cannot do with the first?

@@ -21,7 +21,7 @@ description: "Install OpenClaw on a Mac mini, MacBook, iMac or Mac Studio with a
 
 - **Decide on cloud or local.** If you haven't yet, see [Choose your setup](/beginning/choose/).
 - **Local model users:** first finish [Part 1 of Connect a local model](/beginning/local-model/#part-1-get-one-local-model-answering), so Ollama is installed and your model has answered once. Then come straight back here. OpenClaw's setup finds models that Ollama has loaded in the last few minutes.
-- **Think about which account to install in.** The assistant can read and change files in the account it runs in. A separate standard account, as on [the short page](/beginning/mac-short/#part-2-a-separate-account-for-the-assistant), keeps your own files out of its reach.
+- **Think about which account to install in.** The assistant can read and change files in the account it runs in. In a separate standard account, as on [the short page](/beginning/mac-short/#part-2-a-separate-account-for-the-assistant), it starts with none of your own files, and macOS keeps your account's private files from it.
 - **On a Mac mini:** the steps are the same as on any other Mac. Do your first week with a display and keyboard attached. Running it unattended can come later.
 
 ## Install
@@ -62,7 +62,13 @@ Use the same install command in a terminal. When Node.js is missing, the documen
 curl -fsSL --proto '=https' --tlsv1.2 https://openclaw.ai/install-cli.sh | bash
 ```
 
-After that installer, the `openclaw` command lives in `~/.openclaw/bin`; the [Intel Mac page](/beginning/intel-mac/#using-the-commands-in-the-rest-of-this-guide) shows how to call it. Setup then follows the steps above. For a local model, follow Ollama's Linux installation instructions; there is no Mac-style app to look for.
+This installer does not start setup by itself. When it finishes, start setup with the command's full path:
+
+```bash
+"$HOME/.openclaw/bin/openclaw" onboard
+```
+
+Setup then follows [Start setup](#start-setup) above. The `openclaw` command lives in `~/.openclaw/bin`; the [Intel Mac page](/beginning/intel-mac/#using-the-commands-in-the-rest-of-this-guide) shows how to call it in the rest of this guide. If Git is missing, this installer adds it with your system's package manager, which can still ask for a password. For a local model, follow Ollama's Linux installation instructions; there is no Mac-style app to look for.
 
 ---
 

@@ -55,12 +55,19 @@ openclaw models fallbacks list
 
 The default should be the provider and model you selected. Leave [fallback](/entries/fallback/) models unconfigured for the first experiment, or include only ones whose costs and data handling you understand.
 
-If no default is shown, list the models your account offers and set one. Replace `google` with `openai` or `anthropic` as needed, and use a name from the list:
+If no default is shown, list OpenClaw's models for your provider first. Replace `google` with `openai` or `anthropic` as needed:
 
 ```bash
 openclaw models list --provider google
+```
+
+Then set one, using a name from that list:
+
+```bash
 openclaw models set google/gemini-3.8-flash
 ```
+
+The list shows what OpenClaw knows of the provider's models. It does not prove that your account may use each one; the first reply does that.
 
 A model name alone does not tell you which account is being billed. Check the selected connection and the provider's usage page too.
 

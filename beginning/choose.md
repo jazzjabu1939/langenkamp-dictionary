@@ -37,7 +37,7 @@ The recommendations are deliberately cautious. Where we have not tried a path on
 
 A cloud model can be a practical first choice for an older Intel Mac or a modest Windows or Linux computer. You do not need enough RAM to load that cloud model locally, though your computer must still support OpenClaw.
 
-Web search, messaging apps, cloud syncing, and online memory services are each separate connections. Leave all of them off for your first experiment. "I'm using a local model" and "my whole system is offline" are two different claims.
+Web search, messaging apps, cloud syncing, and online memory services are each separate connections. Leave all of them off for your first experiment, where setup lets you. "I'm using a local model" and "my whole system is offline" are two different claims.
 
 ## Will my computer run a local model?
 
@@ -53,17 +53,19 @@ Gemma 4, the family used in this guide, includes local models named `gemma4:e2b`
 
 | Model | Download size on Ollama's page |
 |---|---|
-| `gemma4:e2b` | 4.6 GB |
-| `gemma4:e4b` | 6.6 GB |
-| `gemma4:12b` | 7.7 GB |
-| `gemma4:26b` | 16 GB |
-| `gemma4:31b` | 19 GB |
+| `gemma4:e2b` | 4.6 to 7.5 GB |
+| `gemma4:e4b` | 6.6 to 9.5 GB |
+| `gemma4:12b` | 7.7 to 8.0 GB |
+| `gemma4:26b` | 16 to 19 GB |
+| `gemma4:31b` | 19 to 20 GB |
+
+Ollama gives a range for each model because the download comes in more than one format.
 
 **With 8 GB or less, plan on a cloud model.** The smallest download above is more than half of that memory before the model has read a word of your work.
 
-**For a 16 GB computer, start with the small `gemma4:e2b`.** It is a starting experiment, not a promise of good tool use. Keep other large applications closed and test one short request first. Do not start with `gemma4:31b` on a 16 GB machine.
+**If you try a local model on a 16 GB computer, start with the small `gemma4:e2b`.** It is a starting experiment, not a promise of good tool use. Keep other large applications closed and test one short request first. Do not start with `gemma4:31b` on a 16 GB machine.
 
-**With 24 GB or more on a Mac with an Apple chip,** a larger model is worth trying after you have a cloud model working: `gemma4:12b` at 24 to 36 GB, `gemma4:26b` at 48 to 64 GB, `gemma4:31b` at 96 GB or more. We run local models every day on a MacBook Pro with 128 GB. We have not tried the sizes in between, so treat those pairings as starting points taken from the download sizes.
+**With 24 GB or more on a Mac with an Apple chip,** a larger model is worth trying after you have a cloud model working: `gemma4:12b` at 24 to 36 GB, `gemma4:26b` at 48 to 64 GB, `gemma4:31b` at 96 GB or more. We run one on a MacBook Pro with 128 GB. We have not tried the sizes in between, so treat those pairings as starting estimates taken from the download sizes. A model needs more memory as a conversation grows, and Ollama's [context length page](https://docs.ollama.com/context-length) explains the settings involved.
 
 **On Windows and Linux, memory alone does not decide it.** How fast a local model answers depends on the graphics card. Ollama lists the cards it supports on its [hardware page](https://docs.ollama.com/gpu). Start with a cloud model and add a local one afterwards.
 

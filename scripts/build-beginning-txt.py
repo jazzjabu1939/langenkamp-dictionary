@@ -81,6 +81,8 @@ def chooser_text() -> str:
             lines.append(f"  Also: [{r['also']['label']}]({r['also']['url']})")
         note = strip_tags(r.get("private_setup", "")) + " " + data["private_notes"][r["private"]]
         lines.append(f"  If some material must not leave the computer: {note.strip()}")
+        if r.get("private_cost"):
+            lines.append(f"  Cost in that case: {data['costs'][r['private_cost']]}")
         if r.get("private_steps"):
             psteps = "; ".join(f"[{s['label']}]({s['url']})" for s in data["step_sets"][r["private_steps"]])
             lines.append(f"  Steps for that case: {psteps}")

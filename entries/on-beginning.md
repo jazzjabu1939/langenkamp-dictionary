@@ -33,12 +33,11 @@ Choose your computer and its memory, and the card gives you a recommended setup 
 
 Follow these steps in order. Each one is a short page.
 
-**On a Mac with an Apple chip, using a cloud model?** [The short way on a Mac](/beginning/mac-short/) covers steps 3 and 4 on one page, from top to bottom. It is the path we have walked ourselves. Come back here at step 5.
-
 1. **[Choose your setup](/beginning/choose/).** Local, cloud or a mix, and whether your computer can run a local model.
 2. **Local model only: [get a local model answering](/beginning/local-model/#part-1-get-one-local-model-answering).** Do this *before* installing OpenClaw. Cloud users skip this step.
 3. **Install OpenClaw** on your computer:
-   - [Apple Silicon Mac](/beginning/mac/): a Mac mini, MacBook, iMac or Mac Studio with an M-series chip.
+   - **[The short way on a Mac](/beginning/mac-short/):** for a Mac with an Apple chip and a cloud model. One page from top to bottom, and the path we have walked ourselves. It also covers step 4, so go on to step 5 when you finish it.
+   - [Apple Silicon Mac](/beginning/mac/), the longer page: for a local model, or if you want to make each choice yourself.
    - [Intel Mac](/beginning/intel-mac/)
    - [Windows](/beginning/windows/)
    - [Linux](/beginning/mac/#on-linux)
@@ -115,6 +114,6 @@ If you already have an assistant running, back up its settings before changing a
 
 *See also: [On Being Treated Well](/entries/on-being-treated-well/) · [SOUL.md](/entries/soul-md/) · [Agent](/entries/agent/) · [The Dusty Laptop](/entries/dusty-laptop/).*
 
-Written by Thea and reviewed by Matthew.
+Drafted by Matthew and Thea collaboratively.
 
 </div>

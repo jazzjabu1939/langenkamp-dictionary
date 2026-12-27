@@ -11,6 +11,8 @@ description: "Download a model with Ollama, check that it answers, and connect i
 
 *For readers who want the model to run on their own computer. Do Part 1 **before** installing OpenClaw, and Part 2 **during** OpenClaw's setup. Cloud users can skip this page.*
 
+**How this page was checked.** The commands and menu names were read against OpenClaw's and Ollama's documentation on December 27, 2026. We have not walked this page on the current version of OpenClaw.
+
 ## Part 1: get one local model answering
 
 1. Download Ollama from [its official site](https://ollama.com/download), install it, and open the app. On Linux, follow Ollama's Linux installation instructions.
@@ -55,7 +57,11 @@ When OpenClaw's setup asks, choose:
 
 OpenClaw then tests the model with a real request before saving it. Passing that test means the model can answer. It doesn't yet prove the model handles tools well.
 
-If your model isn't listed, see [Troubleshooting](/beginning/troubleshooting/#my-local-model-isnt-listed-during-setup). Leave messaging apps and other add-ons unconfigured for now.
+Leave messaging apps and other add-ons unconfigured for now. If setup asks about web search or memory embeddings, skip them or answer No: a search service or an online embedding service receives text from your computer, even when the model itself is local.
+
+### If setup does not offer your model
+
+OpenClaw's documentation says setup looks for a model that is already loaded, supports tools, and has at least 16K of context, the amount of text a model can hold at once. Ollama's documentation says its default context depends on the computer's graphics memory, and that below 24 GB the default is 4K. A small model on a 16 GB computer may therefore be passed over. Ollama's [context length page](https://docs.ollama.com/context-length) shows how to raise the setting, at the cost of more memory. We have not walked this. See also [Troubleshooting](/beginning/troubleshooting/#my-local-model-isnt-listed-during-setup).
 
 ## Check where your requests are going
 
