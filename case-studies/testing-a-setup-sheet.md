@@ -119,7 +119,7 @@ Two things went wrong together. The sheet had not said how long to wait, so a sl
 
 ## Questions for discussion
 
-1. Sort the twelve differences into two piles: those a careful second reading of the documentation could have caught, and those only a walk could find. What does the second pile have in common?
+1. Sort the eleven corrections into two piles: those a careful second reading of the documentation could have caught, and those only a walk could find. What does the second pile have in common?
 2. Part of the documentation we first read was for an older version than the one a student would install. How would you find out which version your instructions describe?
 3. Billing was switched on while a request was still waiting. Write the two-line rule that would have saved the finding. Who should hold that rule during a test: the person at the keyboard or the person watching?
 4. The person typing and the person answering could not see the same screen. What did that cost? What did it force them to do that turned out to be useful?
