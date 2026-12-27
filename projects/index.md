@@ -10,6 +10,12 @@ permalink: /projects/
 The Dictionary defines things. This page collects things we have built: working tools, prototypes still under development, and teaching cases. Each one is labelled with its current status.
 
 <div class="writing-grid">
+  <a class="writing-card" href="/projects/the-midnight-set/">
+    <span class="writing-kicker">Short Film · Released</span>
+    <strong>Coyotes Eat Apples — The Midnight Set</strong>
+    <span>The three-minute film in a new cut. The animals follow the professor to class, then form a band and play “Power Distance”.</span>
+  </a>
+
   <a class="writing-card" href="/projects/coyotes-eat-apples/">
     <span class="writing-kicker">Short Film · Released</span>
     <strong>Coyotes Eat Apples</strong>
