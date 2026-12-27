@@ -5,7 +5,7 @@ permalink: /beginning/local-model/
 description: "Download a model with Ollama, check that it answers, and connect it to OpenClaw during setup."
 ---
 
-*Part of [On Beginning](/entries/on-beginning/). Steps 2 and 4 of 8.*
+*Part of [On Beginning](/entries/on-beginning/). Steps 2 and 4 of 9.*
 
 # Connect a local model with Ollama
 
@@ -33,7 +33,7 @@ Avoid any model name that includes **`cloud`** (such as `gemma4:31b-cloud`). Tho
 
 **Checkpoint:** a model on your computer answered you. You haven't yet tested whether it can use tools. That comes later.
 
-**Now go straight on and install OpenClaw** for your [Apple Silicon Mac](/beginning/mac/), [Intel Mac](/beginning/intel-mac/), or [Windows](/beginning/windows/) computer. Ollama keeps a model in memory for a few minutes after you use it, and OpenClaw's setup looks for models that are already loaded.
+**Now go straight on and install OpenClaw** for your [Apple Silicon Mac](/beginning/mac/), [Intel Mac](/beginning/intel-mac/), [Windows](/beginning/windows/) or [Linux](/beginning/mac/#on-linux) computer. Ollama keeps a model in memory for a few minutes after you use it, and OpenClaw's setup looks for models that are already loaded.
 
 If nothing happens or your computer slows down, see [Troubleshooting](/beginning/troubleshooting/#ollama-doesnt-answer).
 
@@ -41,7 +41,7 @@ If nothing happens or your computer slows down, see [Troubleshooting](/beginning
 
 When OpenClaw's setup asks, choose:
 
-1. **Custom setup**, not Quick start.
+1. The quick choice at setup's first menu. [The Mac page explains the two menus you may see](/beginning/mac/#start-setup).
 2. **Ollama** as the provider, then **Local only**.
 3. For the Ollama address (the *[base URL](/entries/base-url/)*), enter:
 
@@ -87,6 +87,6 @@ Installing Ollama does not by itself make your setup local. Check both the selec
 
 ---
 
-**Next:** [Start the assistant safely](/beginning/start/).
+**Next:** [Two ways to talk to your assistant](/beginning/talking-to-your-assistant/).
 
 **Related:** [Ollama](/entries/ollama/) · [Runner](/entries/runner/) · [Local Model](/entries/local-model/) · [Ollama setup in OpenClaw](https://docs.openclaw.ai/providers/ollama/setup) · [Troubleshooting](/beginning/troubleshooting/)

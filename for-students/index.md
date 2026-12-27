@@ -65,6 +65,12 @@ This page collects course-facing materials that belong near the Dictionary but a
     <span>A strategy case on Hilton's hotel brand portfolio, Tru, Hampton, owner economics, and cannibalization risk.</span>
   </a>
 
+  <a class="writing-card" href="/case-studies/testing-a-setup-sheet/">
+    <span class="writing-kicker">Case Study · Working with AI</span>
+    <strong>Testing a Setup Sheet</strong>
+    <span>We wrote setup instructions from the documentation, then followed them for an hour on a spare Mac. Twelve places differed, and one finding was lost. With questions for discussion.</span>
+  </a>
+
   <a class="writing-card" href="/using-in-a-course/">
     <span class="writing-kicker">Course Guide</span>
     <strong>Using This Dictionary in a Course</strong>
@@ -93,6 +99,8 @@ This page collects course-facing materials that belong near the Dictionary but a
 - **[Capstone: Two Ways to Compete](/capstone/#two-ways-to-compete)** - A printable strategy case contrasting Low End and High End competition.
 
 - **[Tru by Hilton](/case-studies/tru-by-hilton/)** - A brand portfolio strategy case on Tru, Hampton, and midscale lodging.
+
+- **[Testing a Setup Sheet](/case-studies/testing-a-setup-sheet/)** - What an hour of following our own instructions found, from the making of On Beginning.
 
 ## Student Entries
 

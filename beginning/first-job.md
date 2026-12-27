@@ -5,7 +5,7 @@ permalink: /beginning/first-job/
 description: "Find the assistant's workspace, write its instruction file, and test one small file task whose right answer you already know."
 ---
 
-*Part of [On Beginning](/entries/on-beginning/). Step 6 of 8.*
+*Part of [On Beginning](/entries/on-beginning/). Step 7 of 9.*
 
 # Give it a first job
 

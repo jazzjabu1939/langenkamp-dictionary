@@ -5,7 +5,7 @@ permalink: /beginning/memory/
 description: "What an AI assistant keeps between conversations, how it finds saved material again, and a simple test to check it."
 ---
 
-*Part of [On Beginning](/entries/on-beginning/). Step 7 of 8.*
+*Part of [On Beginning](/entries/on-beginning/). Step 8 of 9.*
 
 # Memory and continuity
 

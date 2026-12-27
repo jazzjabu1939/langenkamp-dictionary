@@ -6,6 +6,7 @@ assistant and ask questions about the guide. Run after editing any page of the
 guide; `--check` exits non-zero if the committed file is out of date.
 """
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -18,11 +19,13 @@ OUT = ROOT / "beginning" / "guide.txt"
 PAGES = [
     "entries/on-beginning.md",
     "beginning/choose.md",
+    "beginning/mac-short.md",
     "beginning/mac.md",
     "beginning/intel-mac.md",
     "beginning/windows.md",
     "beginning/local-model.md",
     "beginning/cloud-model.md",
+    "beginning/talking-to-your-assistant.md",
     "beginning/start.md",
     "beginning/first-job.md",
     "beginning/memory.md",
@@ -52,7 +55,37 @@ Notes for an AI assistant helping someone with this guide:
   the conversation, and tell them to remove such values from error messages.
 - Ask which computer they have (Apple Silicon Mac, Intel Mac, Windows, or
   Linux) and whether they chose a cloud or local model before giving steps.
+- Each page says which steps the authors walked themselves and which come
+  from documentation. Pass that on when it bears on the person's problem.
 """
+
+
+def strip_tags(text: str) -> str:
+    return re.sub(r"</?code>", "`", text)
+
+
+def chooser_text() -> str:
+    """The setup chooser's recommendations as plain text, from the same data file the page uses."""
+    data = json.loads((ROOT / "_data" / "setup_chooser.json").read_text(encoding="utf-8"))
+    computers = {c["id"]: c["label"] for c in data["computers"]}
+    memory = {m["id"]: m["label"] for m in data["memory"]}
+    lines = ["Recommended setup by computer and memory (the page shows this as two drop-downs and a tick-box):", ""]
+    for r in data["rules"]:
+        mem = "; ".join(memory[m] for m in r["memory"])
+        lines.append(f"- **{computers[r['computer']]}, {mem}.** {strip_tags(r['setup'])}")
+        lines.append(f"  Why: {strip_tags(r['why'])}")
+        lines.append(f"  Cost: {data['costs'][r['cost']]}")
+        steps = "; ".join(f"[{s['label']}]({s['url']})" for s in data["step_sets"][r["steps"]])
+        lines.append(f"  Steps, in order: {steps}")
+        if r.get("also"):
+            lines.append(f"  Also: [{r['also']['label']}]({r['also']['url']})")
+        note = strip_tags(r.get("private_setup", "")) + " " + data["private_notes"][r["private"]]
+        lines.append(f"  If some material must not leave the computer: {note.strip()}")
+        if r.get("private_steps"):
+            psteps = "; ".join(f"[{s['label']}]({s['url']})" for s in data["step_sets"][r["private_steps"]])
+            lines.append(f"  Steps for that case: {psteps}")
+        lines.append(f"  Walked by us? {data['walked'][r['walked']]}")
+    return "\n".join(lines)
 
 
 def page_text(rel: str) -> str:
@@ -61,6 +94,11 @@ def page_text(rel: str) -> str:
     permalink = re.search(r"^permalink:\s*(\S+)", front.group(1), re.M).group(1)
     body = text[front.end():]
     body = re.sub(r"^</?div[^>]*>\s*$\n?", "", body, flags=re.M)
+    body = re.sub(r"^\{% include setup-chooser\.html compact=true %\}\s*$",
+                  "(On the web page, two drop-downs give a recommendation here. The full list is on the Choose your setup page, next in this file.)",
+                  body, flags=re.M)
+    body = re.sub(r"^\{% include setup-chooser\.html %\}\s*$", lambda m: chooser_text(), body, flags=re.M)
+    body = re.sub(r'<a id="[^"]*"></a>', "", body)
     body = re.sub(r"^\*Part of \[On Beginning\].*\*\s*$\n?", "", body, flags=re.M)
     # Site-relative links become absolute so an assistant can follow them.
     body = re.sub(r"\]\(/", f"]({SITE}/", body)

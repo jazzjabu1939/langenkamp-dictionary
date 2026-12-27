@@ -2,14 +2,24 @@
 layout: default
 title: "Choose your setup"
 permalink: /beginning/choose/
-description: "Decide whether your assistant's model runs on your own computer or a provider's, and check whether your computer can run a local model."
+description: "Pick your computer and its memory to get a recommended setup, then read why: local or cloud, and what your computer can run."
 ---
 
-*Part of [On Beginning](/entries/on-beginning/). Step 1 of 8.*
+*Part of [On Beginning](/entries/on-beginning/). Step 1 of 9.*
 
 # Choose your setup
 
 *For anyone deciding between a local model, a cloud model, or a mix of the two.*
+
+## Start with your computer
+
+Choose your computer and its memory. Tick the box if some of your material must stay on your computer. The card then gives a recommended setup, the reason, what it costs, the pages to follow in order, and whether we have walked that path ourselves.
+
+{% include setup-chooser.html %}
+
+The recommendations are deliberately cautious. Where we have not tried a path on a kind of computer, the card says so. The sections below give the reasoning.
+
+**Last checked:** model names and download sizes were read from Ollama's [Gemma 4 page](https://ollama.com/library/gemma4) on December 27, 2026.
 
 ## Where should the model run?
 
@@ -21,7 +31,8 @@ description: "Decide whether your assistant's model runs on your own computer or
 
 ## Which path should I follow?
 
-- **Cloud model:** go straight to installing OpenClaw for your computer ([Apple Silicon Mac](/beginning/mac/), [Intel Mac](/beginning/intel-mac/), or [Windows](/beginning/windows/)), then follow [Connect a cloud model](/beginning/cloud-model/). OpenAI and Anthropic are examples. Your computer runs OpenClaw and keeps the workspace, while the provider runs the model.
+- **Cloud model on a Mac with an Apple chip:** follow [The short way on a Mac](/beginning/mac-short/). It is one page, and it is the path we have walked ourselves.
+- **Cloud model on another computer:** go straight to installing OpenClaw for your computer ([Intel Mac](/beginning/intel-mac/), [Windows](/beginning/windows/), or [Linux](/beginning/mac/#on-linux)), then follow [Connect a cloud model](/beginning/cloud-model/). OpenAI, Anthropic and Google are examples. Your computer runs OpenClaw and keeps the workspace, while the provider runs the model.
 - **Local model:** first [get a local model answering](/beginning/local-model/#part-1-get-one-local-model-answering), then install OpenClaw, then connect the model during setup. This needs enough memory and a supported Ollama installation.
 
 A cloud model can be a practical first choice for an older Intel Mac or a modest Windows or Linux computer. You do not need enough RAM to load that cloud model locally, though your computer must still support OpenClaw.
@@ -40,7 +51,21 @@ OpenClaw itself needs little memory. The model is what's demanding. Before downl
 
 Gemma 4, the family used in this guide, includes local models named `gemma4:e2b`, `gemma4:e4b`, `gemma4:12b`, `gemma4:26b`, and `gemma4:31b`. Start with a smaller model if memory is limited.
 
+| Model | Download size on Ollama's page |
+|---|---|
+| `gemma4:e2b` | 4.6 GB |
+| `gemma4:e4b` | 6.6 GB |
+| `gemma4:12b` | 7.7 GB |
+| `gemma4:26b` | 16 GB |
+| `gemma4:31b` | 19 GB |
+
+**With 8 GB or less, plan on a cloud model.** The smallest download above is more than half of that memory before the model has read a word of your work.
+
 **For a 16 GB computer, start with the small `gemma4:e2b`.** It is a starting experiment, not a promise of good tool use. Keep other large applications closed and test one short request first. Do not start with `gemma4:31b` on a 16 GB machine.
+
+**With 24 GB or more on a Mac with an Apple chip,** a larger model is worth trying after you have a cloud model working: `gemma4:12b` at 24 to 36 GB, `gemma4:26b` at 48 to 64 GB, `gemma4:31b` at 96 GB or more. We run local models every day on a MacBook Pro with 128 GB. We have not tried the sizes in between, so treat those pairings as starting points taken from the download sizes.
+
+**On Windows and Linux, memory alone does not decide it.** How fast a local model answers depends on the graphics card. Ollama lists the cards it supports on its [hardware page](https://docs.ollama.com/gpu). Start with a cloud model and add a local one afterwards.
 
 Download size is not a RAM requirement. Our installed `gemma4:31b` download occupies about 19 GB on disk, and running it needs additional memory for the conversation and other work. Check the current [Ollama model page](https://ollama.com/library/gemma4), choose a model with tool support, and begin with a short task. More memory gives you room for larger models; it does not guarantee better answers.
 
@@ -56,8 +81,10 @@ Our companion article, [The Dusty Laptop](/entries/dusty-laptop/), looks at how 
 
 If you have a Chromebook, a tablet, or a managed computer that blocks installation, pause here. If you are following this guide for a class, ask your instructor which alternative is available: a lab computer, an approved remote environment, or a permitted cloud service. Do not assume you must buy hardware or a subscription. A remote environment is not local to your laptop; check where your work will be stored and processed.
 
+The same advice holds if some of your material must not leave your computer and your computer cannot run a local model. Keep that material out of the assistant, and ask your instructor which route is approved for it.
+
 ---
 
-**Next:** local model users, [get a local model answering](/beginning/local-model/#part-1-get-one-local-model-answering). Cloud users, install OpenClaw on your [Apple Silicon Mac](/beginning/mac/), [Intel Mac](/beginning/intel-mac/), or [Windows](/beginning/windows/) computer.
+**Next:** cloud users on a Mac with an Apple chip, [the short way on a Mac](/beginning/mac-short/). Local model users, [get a local model answering](/beginning/local-model/#part-1-get-one-local-model-answering). Other cloud users, install OpenClaw on your [Intel Mac](/beginning/intel-mac/), [Windows](/beginning/windows/) or [Linux](/beginning/mac/#on-linux) computer. The longer [Apple Silicon Mac](/beginning/mac/) page is there if you want to make each choice yourself.
 
 **Related:** [Local Model](/entries/local-model/) · [Model](/entries/model/) · [The Dusty Laptop](/entries/dusty-laptop/) · [Troubleshooting](/beginning/troubleshooting/)

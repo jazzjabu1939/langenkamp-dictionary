@@ -5,7 +5,7 @@ permalink: /beginning/windows/
 description: "Install OpenClaw on a Windows computer with the PowerShell installer, or with the Windows Hub desktop app."
 ---
 
-*Part of [On Beginning](/entries/on-beginning/). Step 3 of 8.*
+*Part of [On Beginning](/entries/on-beginning/). Step 3 of 9.*
 
 # Install OpenClaw on Windows
 
@@ -34,10 +34,12 @@ This guide follows the PowerShell route, where OpenClaw and Ollama run directly 
 
 ## Start setup
 
-Setup (called *[onboarding](/entries/onboarding/)*) starts automatically after installation. Choose **Custom setup**, not Quick start, then follow **one** of these:
+Setup (called *[onboarding](/entries/onboarding/)*) starts automatically after installation. At setup's first menu, the quick choice is enough for this guide. The documentation calls it **Quick start**; the menu we met on a Mac called it **QuickStart (recommended)**. [The Mac page explains the two menus](/beginning/mac/#start-setup). Neither decides what the assistant may run; you set that on [Start the assistant safely](/beginning/start/). Then follow **one** of these:
 
 - [Connect a local model (Ollama)](/beginning/local-model/#part-2-choose-ollama-during-openclaw-setup)
-- [Connect a cloud model (OpenAI or Anthropic)](/beginning/cloud-model/)
+- [Connect a cloud model (OpenAI, Anthropic or Google)](/beginning/cloud-model/)
+
+*From the documentation; we have not walked this page on Windows.*
 
 ---
 

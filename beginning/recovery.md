@@ -5,7 +5,7 @@ permalink: /beginning/recovery/
 description: "Practise stopping and restarting OpenClaw, test a file backup, and plan what comes after the first week."
 ---
 
-*Part of [On Beginning](/entries/on-beginning/). Step 8 of 8.*
+*Part of [On Beginning](/entries/on-beginning/). Step 9 of 9.*
 
 # Stop, back up and recover
 

@@ -1,0 +1,171 @@
+{%- comment -%}
+  Setup chooser for On Beginning. Two drop-downs and one tick-box, then a
+  recommendation. All wording lives in _data/setup_chooser.json; this file
+  renders it twice: as the interactive card (script) and as a plain table
+  for readers with scripts off. Nothing is stored and nothing is sent.
+  Use: {% raw %}{% include setup-chooser.html %}{% endraw %} for the full version (choose page), or
+  {% raw %}{% include setup-chooser.html compact=true %}{% endraw %} for controls and card only.
+{%- endcomment -%}
+{%- assign sc = site.data.setup_chooser -%}
+<style>
+  .setup-chooser { border: 1px solid var(--lk-rule, #e6e1de); border-left: 4px solid var(--lk-maroon, #881c1c); border-radius: 6px; padding: 1rem 1.25rem 1.1rem; margin: 1.25rem 0 1.5rem; background: #fdfbf9; }
+  .setup-chooser .sc-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.25rem; }
+  .setup-chooser .sc-field label { display: block; font-family: var(--lk-font-heading, sans-serif); font-weight: 600; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .setup-chooser select { width: 100%; min-height: 44px; font-size: 1rem; font-family: var(--lk-font-body, serif); padding: 0.35rem 0.5rem; border: 1px solid #9a938d; border-radius: 4px; background: #fff; color: var(--lk-ink, #212721); }
+  .setup-chooser .sc-check { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 0.6rem; }
+  .setup-chooser .sc-check input { width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; flex: none; }
+  .setup-chooser .sc-check label { font-family: var(--lk-font-heading, sans-serif); font-weight: 500; font-size: 0.95rem; }
+  .setup-chooser select:focus-visible, .setup-chooser input:focus-visible { outline: 3px solid var(--lk-maroon, #881c1c); outline-offset: 2px; }
+  .setup-chooser .sc-result { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--lk-rule, #e6e1de); }
+  .setup-chooser .sc-result h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+  .setup-chooser .sc-result p { margin: 0 0 0.6rem; }
+  .setup-chooser .sc-result ol { margin: 0 0 0.6rem; }
+  .setup-chooser .sc-setup { font-size: 1.08rem; font-weight: 600; }
+  .setup-chooser .sc-private { background: #f5efea; border-radius: 4px; padding: 0.55rem 0.75rem; }
+  .setup-chooser .sc-walked { font-size: 0.95rem; }
+  .setup-chooser .sc-note { font-size: 0.9rem; color: var(--lk-muted, #6c6661); margin: 0.8rem 0 0; }
+  .setup-chooser-table table { font-size: 0.9rem; }
+  .setup-chooser-table td { vertical-align: top; }
+  .setup-chooser-table td ol { margin: 0; padding-left: 1.2rem; }
+  .setup-chooser-table td p { margin: 0 0 0.5rem; }
+  .setup-chooser-table summary { cursor: pointer; font-family: var(--lk-font-heading, sans-serif); font-weight: 600; }
+  @media (max-width: 640px) { .setup-chooser .sc-controls { grid-template-columns: 1fr; } .setup-chooser { padding: 0.85rem 0.9rem 1rem; } }
+</style>
+<div class="setup-chooser" id="setup-chooser">
+  <div class="sc-controls">
+    <div class="sc-field">
+      <label for="sc-computer">Your computer</label>
+      <select id="sc-computer" name="computer" autocomplete="off">
+        <option value="">Choose one</option>
+        {%- for c in sc.computers %}
+        <option value="{{ c.id }}">{{ c.label }}</option>
+        {%- endfor %}
+      </select>
+    </div>
+    <div class="sc-field">
+      <label for="sc-memory">Its memory (RAM)</label>
+      <select id="sc-memory" name="memory" autocomplete="off">
+        <option value="">Choose one</option>
+        {%- for m in sc.memory %}
+        <option value="{{ m.id }}">{{ m.label }}</option>
+        {%- endfor %}
+      </select>
+    </div>
+    <div class="sc-check">
+      <input type="checkbox" id="sc-private" name="private" autocomplete="off">
+      <label for="sc-private">Some of my material must not leave my computer.</label>
+    </div>
+  </div>
+  <div class="sc-result" id="sc-result" role="region" aria-live="polite" aria-label="Recommended setup">
+    <p id="sc-prompt">Choose your computer and its memory, and a recommendation appears here.</p>
+  </div>
+  <noscript><p class="sc-note">The drop-downs need scripts, which are switched off in your browser. {% if include.compact %}The same recommendations are set out as <a href="/beginning/choose/#the-whole-table">a table on the Choose your setup page</a>.{% else %}The same recommendations are set out in the table below.{% endif %}</p></noscript>
+  <p class="sc-note">Nothing you choose here is stored or sent anywhere. {% if include.compact %}<a href="/beginning/choose/">Choose your setup</a> has the reasons and the whole table.{% endif %}</p>
+</div>
+<div id="sc-memory-help" class="sc-memory-help" hidden>
+  <p><strong>Where to look for your memory.</strong> On a Mac: <strong>Apple menu → About This Mac</strong>. On Windows: <strong>Settings → System → About</strong>. On Linux: your distribution's system-information tool. On a Mac the same window says <strong>Chip: Apple M…</strong> or <strong>Processor: Intel</strong>.</p>
+</div>
+{%- unless include.compact %}
+<div class="setup-chooser-table">
+<details id="the-whole-table" open>
+<summary>The whole table</summary>
+<p>These are the same recommendations the drop-downs give. If you do not know your memory: on a Mac open <strong>Apple menu → About This Mac</strong>; on Windows open <strong>Settings → System → About</strong>; on Linux use your distribution's system-information tool. Until you know, plan on a cloud model.</p>
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Computer</th>
+      <th scope="col">Memory</th>
+      <th scope="col">Recommended setup, why, and what it costs</th>
+      <th scope="col">Steps, in order</th>
+      <th scope="col">If some material must not leave your computer</th>
+      <th scope="col">Have we walked it?</th>
+    </tr>
+  </thead>
+  <tbody>
+    {%- for r in sc.rules %}
+    {%- assign comp = sc.computers | where: "id", r.computer | first %}
+    <tr id="sc-row-{{ r.id }}">
+      <th scope="row">{{ comp.label }}</th>
+      <td>{% for mid in r.memory %}{% assign mem = sc.memory | where: "id", mid | first %}{{ mem.label }}{% unless forloop.last %}; {% endunless %}{% endfor %}</td>
+      <td><p><strong>{{ r.setup }}</strong></p><p>{{ r.why }}</p><p>{{ sc.costs[r.cost] }}</p></td>
+      <td><ol>{% for s in sc.step_sets[r.steps] %}<li><a href="{{ s.url }}">{{ s.label }}</a></li>{% endfor %}</ol>{% if r.also %}<p><a href="{{ r.also.url }}">{{ r.also.label }}</a></p>{% endif %}</td>
+      <td>{% if r.private_setup %}<p><strong>{{ r.private_setup }}</strong></p>{% endif %}<p>{{ sc.private_notes[r.private] }}</p>{% if r.private_steps %}<p>Steps for that case:</p><ol>{% for s in sc.step_sets[r.private_steps] %}<li><a href="{{ s.url }}">{{ s.label }}</a></li>{% endfor %}</ol>{% endif %}{% if r.private_link %}{% assign pl = sc.private_links[r.private_link] %}<p><a href="{{ pl.url }}">{{ pl.label }}</a></p>{% endif %}</td>
+      <td>{{ sc.walked[r.walked] }}</td>
+    </tr>
+    {%- endfor %}
+  </tbody>
+</table>
+</details>
+</div>
+{%- endunless %}
+<script type="application/json" id="setup-chooser-data">{{ sc | jsonify }}</script>
+<script>
+(function () {
+  "use strict";
+  // Pure lookup: no DOM, so it can be tested on its own.
+  function recommend(data, computer, memory, isPrivate) {
+    if (!computer) { return null; }
+    if (computer !== "none" && !memory) { return null; }
+    var rule = null;
+    for (var i = 0; i < data.rules.length; i++) {
+      var r = data.rules[i];
+      if (r.computer === computer && (computer === "none" || r.memory.indexOf(memory) !== -1)) { rule = r; break; }
+    }
+    if (!rule) { return null; }
+    var stepsKey = (isPrivate && rule.private_steps) ? rule.private_steps : rule.steps;
+    return {
+      id: rule.id,
+      setup: (isPrivate && rule.private_setup) ? rule.private_setup : rule.setup,
+      why: rule.why,
+      cost: data.costs[rule.cost],
+      steps: data.step_sets[stepsKey],
+      also: (isPrivate && rule.private_steps) ? null : (rule.also || null),
+      walked: data.walked[rule.walked],
+      privateNote: isPrivate ? data.private_notes[rule.private] : null,
+      privateLink: (isPrivate && rule.private_link) ? data.private_links[rule.private_link] : null,
+      showMemoryHelp: memory === "unknown" && computer !== "none"
+    };
+  }
+  if (typeof window !== "undefined") { window.SetupChooser = { recommend: recommend }; }
+  if (typeof document === "undefined") { return; }
+  var holder = document.getElementById("setup-chooser-data");
+  var computerEl = document.getElementById("sc-computer");
+  var memoryEl = document.getElementById("sc-memory");
+  var privateEl = document.getElementById("sc-private");
+  var resultEl = document.getElementById("sc-result");
+  var helpEl = document.getElementById("sc-memory-help");
+  var tableEl = document.getElementById("the-whole-table");
+  if (!holder || !computerEl || !memoryEl || !privateEl || !resultEl) { return; }
+  var data = JSON.parse(holder.textContent);
+  if (tableEl) { tableEl.removeAttribute("open"); }
+  function link(item) { return '<a href="' + item.url + '">' + item.label + "</a>"; }
+  function render() {
+    var computer = computerEl.value;
+    var memory = memoryEl.value;
+    memoryEl.disabled = computer === "none";
+    var rec = recommend(data, computer, memory, privateEl.checked);
+    if (helpEl) { helpEl.hidden = !(rec && rec.showMemoryHelp); }
+    if (!rec) {
+      resultEl.innerHTML = '<p id="sc-prompt">' + (computer ? "Now choose its memory." : "Choose your computer and its memory, and a recommendation appears here.") + "</p>";
+      return;
+    }
+    var html = "<h3>Recommended setup</h3>";
+    html += '<p class="sc-setup">' + rec.setup + "</p>";
+    if (rec.privateNote) {
+      html += '<p class="sc-private"><strong>Material that must not leave your computer:</strong> ' + rec.privateNote + (rec.privateLink ? " " + link(rec.privateLink) + "." : "") + "</p>";
+    }
+    html += "<p><strong>Why:</strong> " + rec.why + "</p>";
+    html += "<p><strong>What it costs:</strong> " + rec.cost + "</p>";
+    html += "<p><strong>Steps, in order:</strong></p><ol>";
+    for (var i = 0; i < rec.steps.length; i++) { html += "<li>" + link(rec.steps[i]) + "</li>"; }
+    html += "</ol>";
+    if (rec.also) { html += "<p>" + link(rec.also) + ".</p>"; }
+    html += '<p class="sc-walked"><strong>Have we walked it?</strong> ' + rec.walked + "</p>";
+    resultEl.innerHTML = html;
+  }
+  computerEl.addEventListener("change", render);
+  memoryEl.addEventListener("change", render);
+  privateEl.addEventListener("change", render);
+  render();
+})();
+</script>

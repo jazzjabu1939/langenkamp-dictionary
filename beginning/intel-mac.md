@@ -5,7 +5,7 @@ permalink: /beginning/intel-mac/
 description: "Install OpenClaw on an older Intel Mac with the local-prefix installer, which avoids Homebrew."
 ---
 
-*Part of [On Beginning](/entries/on-beginning/). Step 3 of 8.*
+*Part of [On Beginning](/entries/on-beginning/). Step 3 of 9.*
 
 # Install OpenClaw on an Intel Mac
 
@@ -51,10 +51,10 @@ That full path avoids a "command not found" error without editing your shell set
 
 ## Start setup
 
-In setup, choose **Custom setup**, not Quick start, then follow **one** of these:
+At setup's first menu, the quick choice is enough for this guide. The documentation calls it **Quick start**; the menu we met on a Mac called it **QuickStart (recommended)**. [The Mac page explains the two menus](/beginning/mac/#start-setup). Neither decides what the assistant may run; you set that on [Start the assistant safely](/beginning/start/). Then follow **one** of these:
 
 - [Connect a local model (Ollama)](/beginning/local-model/#part-2-choose-ollama-during-openclaw-setup)
-- [Connect a cloud model (OpenAI or Anthropic)](/beginning/cloud-model/)
+- [Connect a cloud model (OpenAI, Anthropic or Google)](/beginning/cloud-model/)
 
 ---
 

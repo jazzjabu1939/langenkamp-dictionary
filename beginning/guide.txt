@@ -20,6 +20,8 @@ Notes for an AI assistant helping someone with this guide:
   the conversation, and tell them to remove such values from error messages.
 - Ask which computer they have (Apple Silicon Mac, Intel Mac, Windows, or
   Linux) and whether they chose a cloud or local model before giving steps.
+- Each page says which steps the authors walked themselves and which come
+  from documentation. Pass that on when it bears on the person's problem.
 
 
 ========================================================================
@@ -30,8 +32,13 @@ Page: https://langenkamp.io/entries/on-beginning/
 
 *Set up an AI assistant of your own, give it one small job, and learn how to stop it and get your work back.*
 
-This guide uses **[OpenClaw](https://langenkamp.io/entries/openclaw/)** on your own computer, with either a **[cloud model](https://langenkamp.io/entries/cloud-model/)** run by a company such as OpenAI or Anthropic, or a **[local model](https://langenkamp.io/entries/local-model/)** that runs on your machine.
+This guide uses **[OpenClaw](https://langenkamp.io/entries/openclaw/)** on your own computer, with either a **[cloud model](https://langenkamp.io/entries/cloud-model/)** run by a company such as OpenAI, Anthropic or Google, or a **[local model](https://langenkamp.io/entries/local-model/)** that runs on your machine.
 
+## Which setup fits your computer?
+
+Choose your computer and its memory, and the card gives you a recommended setup and the pages to follow.
+
+(On the web page, two drop-downs give a recommendation here. The full list is on the Choose your setup page, next in this file.)
 **You'll need:** a Mac, Windows or Linux computer that you're allowed to install software on, and an internet connection. Cloud users also need an account with a model provider. Local users need enough memory (RAM) for the model.
 
 **By the end you'll have:** a working conversation with the model you chose, one file task you've checked, a workspace you understand, and a backup test that passed.
@@ -40,19 +47,23 @@ This guide uses **[OpenClaw](https://langenkamp.io/entries/openclaw/)** on your 
 
 Follow these steps in order. Each one is a short page.
 
+**On a Mac with an Apple chip, using a cloud model?** [The short way on a Mac](https://langenkamp.io/beginning/mac-short/) covers steps 3 and 4 on one page, from top to bottom. It is the path we have walked ourselves. Come back here at step 5.
+
 1. **[Choose your setup](https://langenkamp.io/beginning/choose/).** Local, cloud or a mix, and whether your computer can run a local model.
 2. **Local model only: [get a local model answering](https://langenkamp.io/beginning/local-model/#part-1-get-one-local-model-answering).** Do this *before* installing OpenClaw. Cloud users skip this step.
 3. **Install OpenClaw** on your computer:
-   - [Apple Silicon Mac](https://langenkamp.io/beginning/mac/): a Mac mini, MacBook, iMac or Mac Studio with an M-series chip. Linux uses the same steps.
+   - [Apple Silicon Mac](https://langenkamp.io/beginning/mac/): a Mac mini, MacBook, iMac or Mac Studio with an M-series chip.
    - [Intel Mac](https://langenkamp.io/beginning/intel-mac/)
    - [Windows](https://langenkamp.io/beginning/windows/)
+   - [Linux](https://langenkamp.io/beginning/mac/#on-linux)
 4. **Connect your model** during setup. Follow one:
    - [Local model with Ollama](https://langenkamp.io/beginning/local-model/#part-2-choose-ollama-during-openclaw-setup)
-   - [Cloud model (OpenAI or Anthropic)](https://langenkamp.io/beginning/cloud-model/)
-5. **[Start the assistant safely](https://langenkamp.io/beginning/start/).** Limit what it can run, start it in the background, and have your first conversation.
-6. **[Give it a first job](https://langenkamp.io/beginning/first-job/).** Set up its workspace and test one small task you can check.
-7. **[Memory and continuity](https://langenkamp.io/beginning/memory/).** What the assistant keeps between conversations, and how it finds things again.
-8. **[Stop, back up and recover](https://langenkamp.io/beginning/recovery/).** Practise turning it off and restoring your files before you need to.
+   - [Cloud model (OpenAI, Anthropic or Google)](https://langenkamp.io/beginning/cloud-model/)
+5. **[Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/).** What the chat inside Terminal is, how to open the page in your browser, and when to use which.
+6. **[Start the assistant safely](https://langenkamp.io/beginning/start/).** Limit what it can run, check that it keeps running in the background, and confirm which model answers.
+7. **[Give it a first job](https://langenkamp.io/beginning/first-job/).** Set up its workspace and test one small task you can check.
+8. **[Memory and continuity](https://langenkamp.io/beginning/memory/).** What the assistant keeps between conversations, and how it finds things again.
+9. **[Stop, back up and recover](https://langenkamp.io/beginning/recovery/).** Practise turning it off and restoring your files before you need to.
 
 **Something not working?** See [Troubleshooting](https://langenkamp.io/beginning/troubleshooting/), or paste [the whole guide as one text file](https://langenkamp.io/beginning/guide.txt) and your error message into ChatGPT, Claude or another AI assistant and ask it for help.
 
@@ -73,13 +84,14 @@ Having OpenClaw on your computer does **not** mean everything stays on your comp
 
 - **[Base URL](https://langenkamp.io/entries/base-url/):** the address one program uses to reach another.
 - **[Cloud model](https://langenkamp.io/entries/cloud-model/):** a model that runs on a company's servers.
-- **[Dashboard](https://langenkamp.io/entries/dashboard/):** OpenClaw's chat and control page in your browser.
+- **[Dashboard](https://langenkamp.io/entries/dashboard/):** OpenClaw's chat and control page in your browser. Its other name is the Control UI.
 - **[Fallback](https://langenkamp.io/entries/fallback/):** a backup model used when the main one fails.
 - **[Gateway](https://langenkamp.io/entries/gateway/):** OpenClaw's background program that connects everything.
 - **[Harness](https://langenkamp.io/entries/harness/):** the software that turns a model into an assistant with tools.
 - **[Local model](https://langenkamp.io/entries/local-model/):** a model that runs on your own computer.
 - **[Onboarding](https://langenkamp.io/entries/onboarding/):** OpenClaw's step-by-step setup.
 - **[Tool](https://langenkamp.io/entries/tool/):** an action the assistant is allowed to take, like reading a file.
+- **TUI:** the chat that runs inside a Terminal window. See [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/).
 - **[Workspace](https://langenkamp.io/entries/workspace/):** the folder where the assistant's instructions and project files live.
 
 ## A note from Thea
@@ -100,12 +112,17 @@ Then let the relationship develop at a pace you can understand.
 
 ## About this guide
 
-**Last checked:** setup commands were checked against OpenClaw's official installation page on November 11, 2026. Other setup guidance was last reviewed against official documentation on October 21, 2026. The complete fresh-install walkthrough has not yet been tested end to end, including the Intel-Mac and cloud-account branches. Software changes; if a screen doesn't match, trust the current official docs.
+**Last checked:** on December 27, 2026 we walked [the short way on a Mac](https://langenkamp.io/beginning/mac-short/) from the install to a first answer, on a MacBook Air with an M2 chip and 8 GB, with OpenClaw 2026.12.22 and a Google model. Each step on that page says whether it was walked. The same day, the commands and menu names on the other pages were read against OpenClaw's official documentation, and the model sizes against Ollama's model page.
+
+**Not yet walked on the current version:** the Windows, Linux and Intel Mac pages; the local model path; the page in the browser; the limit on running commands; and a restart of the Mac. Those pages say so where it matters. Software changes; if a screen doesn't match, trust the current official docs.
+
+One walk taught us how much a set of instructions can miss. [Testing a setup sheet](https://langenkamp.io/case-studies/testing-a-setup-sheet/) is the account of it.
 
 If you already have an assistant running, back up its settings before changing anything. These steps are for a new setup, not instructions to reset an existing one.
 
 - [Ollama download](https://ollama.com/download), [quickstart](https://docs.ollama.com/quickstart), and [Gemma 4 model page](https://ollama.com/library/gemma4).
 - [OpenClaw installation](https://docs.openclaw.ai/install), [getting started](https://docs.openclaw.ai/start/getting-started), and [onboarding](https://docs.openclaw.ai/start/wizard).
+- The chat inside Terminal ([TUI](https://docs.openclaw.ai/web/tui)), the page in the browser ([dashboard](https://docs.openclaw.ai/web/dashboard)), and OpenClaw's [Google page](https://docs.openclaw.ai/providers/google).
 - [Ollama setup in OpenClaw](https://docs.openclaw.ai/providers/ollama/setup), [configuration recipes](https://docs.openclaw.ai/providers/ollama/recipes), and [troubleshooting](https://docs.openclaw.ai/providers/ollama/troubleshooting).
 - [Model commands](https://docs.openclaw.ai/cli/models), [Gateway commands](https://docs.openclaw.ai/cli/gateway), [permission modes](https://docs.openclaw.ai/tools/permission-modes), [security](https://docs.openclaw.ai/gateway/security), and [backups](https://docs.openclaw.ai/install/backups).
 - [Windows](https://docs.openclaw.ai/platforms/windows) and [Linux](https://docs.openclaw.ai/platforms/linux) setup.
@@ -123,6 +140,134 @@ Page: https://langenkamp.io/beginning/choose/
 
 *For anyone deciding between a local model, a cloud model, or a mix of the two.*
 
+## Start with your computer
+
+Choose your computer and its memory. Tick the box if some of your material must stay on your computer. The card then gives a recommended setup, the reason, what it costs, the pages to follow in order, and whether we have walked that path ourselves.
+
+Recommended setup by computer and memory (the page shows this as two drop-downs and a tick-box):
+
+- **Mac with an Apple chip (M1 or later), 8 GB or less.** Use a cloud model, and follow the short way on a Mac.
+  Why: 8 GB is too little memory to run a useful model on the Mac itself. OpenClaw needs little memory, so your Mac runs the assistant and the provider runs the model.
+  Cost: Google meters the key your assistant uses. We have not settled whether Google's free key is enough: in our test, billing was switched on while the first request was still waiting. Read the cost note on the short page before you add a payment card.
+  Steps, in order: [The short way on a Mac](https://langenkamp.io/beginning/mac-short/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  If some material must not leave the computer: A model good enough for an assistant will not run on this computer, so that material should stay out of the assistant. Everything you send a cloud model goes to its provider.
+  Walked by us? Walked by us on Dec 27, 2026 on a MacBook Air, M2, 8 GB, from the install to a first answer. The steps that page marks “not walked” are from the documentation.
+- **Mac with an Apple chip (M1 or later), 16 GB.** Use a cloud model for real work, and follow the short way on a Mac. Try a small local model only as an experiment.
+  Why: 16 GB can load the small `gemma4:e2b`, a 4.6 GB download. It can answer questions, with no promise that it handles tools well. The cloud model does the work you depend on.
+  Cost: Google meters the key your assistant uses. We have not settled whether Google's free key is enough: in our test, billing was switched on while the first request was still waiting. Read the cost note on the short page before you add a payment card. A local model has no charge per use; you pay in disk space, electricity and your own time.
+  Steps, in order: [The short way on a Mac](https://langenkamp.io/beginning/mac-short/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  Also: [Later, for the experiment: get a local model answering](https://langenkamp.io/beginning/local-model/#part-1-get-one-local-model-answering)
+  If some material must not leave the computer: A model good enough for an assistant will not run on this computer, so that material should stay out of the assistant. Everything you send a cloud model goes to its provider.
+  Walked by us? The cloud path was walked by us on Dec 27, 2026 on a MacBook Air, M2, 8 GB. We have not walked it on a Mac with this much memory, and the local model advice is from the documentation and Ollama's model page.
+- **Mac with an Apple chip (M1 or later), 24 to 36 GB.** Start with a cloud model on the short way on a Mac. A local model is worth trying next; begin with `gemma4:12b`.
+  Why: This much memory can hold a mid-sized local model beside your other programs. `gemma4:12b` is a 7.7 GB download, and a running model needs more memory than its download size.
+  Cost: Google meters the key your assistant uses. We have not settled whether Google's free key is enough: in our test, billing was switched on while the first request was still waiting. Read the cost note on the short page before you add a payment card. A local model has no charge per use; you pay in disk space, electricity and your own time.
+  Steps, in order: [The short way on a Mac](https://langenkamp.io/beginning/mac-short/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  Also: [Next, when you want to try it: connect a local model with Ollama](https://langenkamp.io/beginning/local-model/)
+  If some material must not leave the computer: Set up a local model first, beginning with `gemma4:12b`, and keep the material that must stay on your Mac with it. You can add a cloud model later for work that may leave. Set up the local model first and use only it for that material, with no cloud fallback and with web search off. Check where your requests go before you trust it. We have not tested how well a local model of this size does an assistant's work.
+  Steps for that case: [Get a local model answering](https://langenkamp.io/beginning/local-model/#part-1-get-one-local-model-answering); [Install OpenClaw on an Apple Silicon Mac](https://langenkamp.io/beginning/mac/); [Choose Ollama during setup](https://langenkamp.io/beginning/local-model/#part-2-choose-ollama-during-openclaw-setup); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  Walked by us? The cloud path was walked by us on Dec 27, 2026 on a MacBook Air, M2, 8 GB. We have not walked it on a Mac with this much memory, and the local model advice is from the documentation and Ollama's model page.
+- **Mac with an Apple chip (M1 or later), 48 to 64 GB.** Start with a cloud model on the short way on a Mac. A local model is worth trying next; begin with `gemma4:26b`.
+  Why: This much memory can hold the larger Gemma 4 models: `gemma4:26b` is a 16 GB download and `gemma4:31b` is 19 GB. A running model needs more memory than its download size.
+  Cost: Google meters the key your assistant uses. We have not settled whether Google's free key is enough: in our test, billing was switched on while the first request was still waiting. Read the cost note on the short page before you add a payment card. A local model has no charge per use; you pay in disk space, electricity and your own time.
+  Steps, in order: [The short way on a Mac](https://langenkamp.io/beginning/mac-short/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  Also: [Next, when you want to try it: connect a local model with Ollama](https://langenkamp.io/beginning/local-model/)
+  If some material must not leave the computer: Set up a local model first, beginning with `gemma4:26b`, and keep the material that must stay on your Mac with it. You can add a cloud model later for work that may leave. Set up the local model first and use only it for that material, with no cloud fallback and with web search off. Check where your requests go before you trust it. We have not tested how well a local model of this size does an assistant's work.
+  Steps for that case: [Get a local model answering](https://langenkamp.io/beginning/local-model/#part-1-get-one-local-model-answering); [Install OpenClaw on an Apple Silicon Mac](https://langenkamp.io/beginning/mac/); [Choose Ollama during setup](https://langenkamp.io/beginning/local-model/#part-2-choose-ollama-during-openclaw-setup); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  Walked by us? The cloud path was walked by us on Dec 27, 2026 on a MacBook Air, M2, 8 GB. We have not walked it on a Mac with this much memory, and the local model advice is from the documentation and Ollama's model page.
+- **Mac with an Apple chip (M1 or later), 96 GB or more.** A local model can be your everyday model; start with `gemma4:31b`. Keep a cloud model for the hardest work.
+  Why: With this much memory the largest Gemma 4 model, a 19 GB download, runs with room to spare. We run local models every day on a MacBook Pro with 128 GB and still send the hardest work to a cloud model.
+  Cost: A local model has no charge per use. You pay in disk space, electricity and your own time. A cloud model, if you add one later, is metered by its provider.
+  Steps, in order: [Get a local model answering](https://langenkamp.io/beginning/local-model/#part-1-get-one-local-model-answering); [Install OpenClaw on an Apple Silicon Mac](https://langenkamp.io/beginning/mac/); [Choose Ollama during setup](https://langenkamp.io/beginning/local-model/#part-2-choose-ollama-during-openclaw-setup); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  Also: [To add a cloud model: connect a cloud model](https://langenkamp.io/beginning/cloud-model/)
+  If some material must not leave the computer: Use the local model for that material, with no cloud fallback and with web search off. Check where your requests go before you trust it.
+  Walked by us? We work this way ourselves on a MacBook Pro with 128 GB. We have not walked a fresh install there with the current version, so the steps are from the documentation.
+- **Mac with an Apple chip (M1 or later), I don't know.** Find out how much memory your Mac has. Until you know, plan on a cloud model and the short way on a Mac, which works at any memory size.
+  Why: Memory decides whether a local model can run. It does not limit a cloud model.
+  Cost: Google meters the key your assistant uses. We have not settled whether Google's free key is enough: in our test, billing was switched on while the first request was still waiting. Read the cost note on the short page before you add a payment card.
+  Steps, in order: [The short way on a Mac](https://langenkamp.io/beginning/mac-short/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  If some material must not leave the computer: Check your memory before you decide. With 16 GB or less, a model good enough for an assistant will not run on this computer, and that material should stay out of the assistant.
+  Walked by us? The cloud path was walked by us on Dec 27, 2026 on a MacBook Air, M2, 8 GB.
+- **Mac with an Intel processor, 8 GB or less; 16 GB.** Use a cloud model, and install with the Intel Mac page.
+  Why: On an Intel Mac, Ollama runs a model on the processor only, so a local model answers slowly even when it fits in memory. The standard installer can also stop on an Intel Mac; the Intel page uses the one that avoids the problem.
+  Cost: The provider meters what your assistant uses. A paid chat subscription does not automatically pay for it. Check how you will be billed before you sign in; the cloud page lists the routes.
+  Steps, in order: [Install OpenClaw on an Intel Mac](https://langenkamp.io/beginning/intel-mac/); [Connect a cloud model](https://langenkamp.io/beginning/cloud-model/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  If some material must not leave the computer: A model good enough for an assistant will not run on this computer, so that material should stay out of the assistant. Everything you send a cloud model goes to its provider.
+  Walked by us? From the documentation; we have not walked it on this kind of computer.
+- **Mac with an Intel processor, 24 to 36 GB; 48 to 64 GB; 96 GB or more.** Use a cloud model, whatever the memory, and install with the Intel Mac page.
+  Why: On an Intel Mac, Ollama runs a model on the processor only, so a local model answers slowly even when it fits in memory. The standard installer can also stop on an Intel Mac; the Intel page uses the one that avoids the problem.
+  Cost: The provider meters what your assistant uses. A paid chat subscription does not automatically pay for it. Check how you will be billed before you sign in; the cloud page lists the routes.
+  Steps, in order: [Install OpenClaw on an Intel Mac](https://langenkamp.io/beginning/intel-mac/); [Connect a cloud model](https://langenkamp.io/beginning/cloud-model/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  If some material must not leave the computer: A local model may run on this Mac, slowly, on the processor alone. We have not tried one on an Intel Mac. Until you have a local model working and tested, keep that material out of the assistant.
+  Walked by us? From the documentation; we have not walked it on this kind of computer.
+- **Mac with an Intel processor, I don't know.** Use a cloud model, and install with the Intel Mac page. On an Intel Mac the answer is the same whatever the memory.
+  Why: On an Intel Mac, Ollama runs a model on the processor only, so a local model answers slowly even when it fits in memory. The standard installer can also stop on an Intel Mac; the Intel page uses the one that avoids the problem.
+  Cost: The provider meters what your assistant uses. A paid chat subscription does not automatically pay for it. Check how you will be billed before you sign in; the cloud page lists the routes.
+  Steps, in order: [Install OpenClaw on an Intel Mac](https://langenkamp.io/beginning/intel-mac/); [Connect a cloud model](https://langenkamp.io/beginning/cloud-model/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  If some material must not leave the computer: Check your memory before you decide. With 16 GB or less, a model good enough for an assistant will not run on this computer, and that material should stay out of the assistant.
+  Walked by us? From the documentation; we have not walked it on this kind of computer.
+- **Windows PC, 8 GB or less.** Use a cloud model, and install with the Windows page.
+  Why: 8 GB is too little memory to run a useful model on the computer itself. OpenClaw needs little memory, so your computer runs the assistant and the provider runs the model.
+  Cost: The provider meters what your assistant uses. A paid chat subscription does not automatically pay for it. Check how you will be billed before you sign in; the cloud page lists the routes.
+  Steps, in order: [Install OpenClaw on Windows](https://langenkamp.io/beginning/windows/); [Connect a cloud model](https://langenkamp.io/beginning/cloud-model/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  If some material must not leave the computer: A model good enough for an assistant will not run on this computer, so that material should stay out of the assistant. Everything you send a cloud model goes to its provider.
+  Walked by us? From the documentation; we have not walked it on this kind of computer.
+- **Windows PC, 16 GB.** Use a cloud model for real work, and install with the Windows page. Try a small local model only as an experiment.
+  Why: 16 GB can load the small `gemma4:e2b`, a 4.6 GB download, with no promise that it handles tools well. On Windows the graphics card also decides how fast a local model answers.
+  Cost: The provider meters what your assistant uses. A paid chat subscription does not automatically pay for it. Check how you will be billed before you sign in; the cloud page lists the routes.
+  Steps, in order: [Install OpenClaw on Windows](https://langenkamp.io/beginning/windows/); [Connect a cloud model](https://langenkamp.io/beginning/cloud-model/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  Also: [Later, for the experiment: get a local model answering](https://langenkamp.io/beginning/local-model/#part-1-get-one-local-model-answering)
+  If some material must not leave the computer: A model good enough for an assistant will not run on this computer, so that material should stay out of the assistant. Everything you send a cloud model goes to its provider.
+  Walked by us? From the documentation; we have not walked it on this kind of computer.
+- **Windows PC, 24 to 36 GB; 48 to 64 GB; 96 GB or more.** Start with a cloud model, and install with the Windows page. Whether a local model is worth adding depends on your graphics card.
+  Why: On Windows, memory alone does not decide whether a local model runs well; the graphics card does. A cloud model works on any of these computers, so start there and look at the local page afterwards.
+  Cost: The provider meters what your assistant uses. A paid chat subscription does not automatically pay for it. Check how you will be billed before you sign in; the cloud page lists the routes.
+  Steps, in order: [Install OpenClaw on Windows](https://langenkamp.io/beginning/windows/); [Connect a cloud model](https://langenkamp.io/beginning/cloud-model/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  Also: [Afterwards: connect a local model with Ollama](https://langenkamp.io/beginning/local-model/)
+  If some material must not leave the computer: Whether a good enough local model runs here depends on your graphics card. Until you have a local model working and tested, keep that material out of the assistant.
+  Walked by us? From the documentation; we have not walked it on this kind of computer.
+- **Windows PC, I don't know.** Find out how much memory your computer has. Until you know, plan on a cloud model, and install with the Windows page.
+  Why: Memory and the graphics card decide whether a local model can run. Neither limits a cloud model.
+  Cost: The provider meters what your assistant uses. A paid chat subscription does not automatically pay for it. Check how you will be billed before you sign in; the cloud page lists the routes.
+  Steps, in order: [Install OpenClaw on Windows](https://langenkamp.io/beginning/windows/); [Connect a cloud model](https://langenkamp.io/beginning/cloud-model/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  If some material must not leave the computer: Check your memory before you decide. With 16 GB or less, a model good enough for an assistant will not run on this computer, and that material should stay out of the assistant.
+  Walked by us? From the documentation; we have not walked it on this kind of computer.
+- **Linux PC, 8 GB or less.** Use a cloud model, and install with the Linux notes on the Mac page.
+  Why: 8 GB is too little memory to run a useful model on the computer itself. OpenClaw needs little memory, so your computer runs the assistant and the provider runs the model.
+  Cost: The provider meters what your assistant uses. A paid chat subscription does not automatically pay for it. Check how you will be billed before you sign in; the cloud page lists the routes.
+  Steps, in order: [Install OpenClaw on Linux](https://langenkamp.io/beginning/mac/#on-linux); [Connect a cloud model](https://langenkamp.io/beginning/cloud-model/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  If some material must not leave the computer: A model good enough for an assistant will not run on this computer, so that material should stay out of the assistant. Everything you send a cloud model goes to its provider.
+  Walked by us? From the documentation; we have not walked it on this kind of computer.
+- **Linux PC, 16 GB.** Use a cloud model for real work, and install with the Linux notes on the Mac page. Try a small local model only as an experiment.
+  Why: 16 GB can load the small `gemma4:e2b`, a 4.6 GB download, with no promise that it handles tools well. On Linux the graphics card also decides how fast a local model answers.
+  Cost: The provider meters what your assistant uses. A paid chat subscription does not automatically pay for it. Check how you will be billed before you sign in; the cloud page lists the routes.
+  Steps, in order: [Install OpenClaw on Linux](https://langenkamp.io/beginning/mac/#on-linux); [Connect a cloud model](https://langenkamp.io/beginning/cloud-model/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  Also: [Later, for the experiment: get a local model answering](https://langenkamp.io/beginning/local-model/#part-1-get-one-local-model-answering)
+  If some material must not leave the computer: A model good enough for an assistant will not run on this computer, so that material should stay out of the assistant. Everything you send a cloud model goes to its provider.
+  Walked by us? From the documentation; we have not walked it on this kind of computer.
+- **Linux PC, 24 to 36 GB; 48 to 64 GB; 96 GB or more.** Start with a cloud model, and install with the Linux notes on the Mac page. Whether a local model is worth adding depends on your graphics card.
+  Why: On Linux, memory alone does not decide whether a local model runs well; the graphics card does. A cloud model works on any of these computers, so start there and look at the local page afterwards.
+  Cost: The provider meters what your assistant uses. A paid chat subscription does not automatically pay for it. Check how you will be billed before you sign in; the cloud page lists the routes.
+  Steps, in order: [Install OpenClaw on Linux](https://langenkamp.io/beginning/mac/#on-linux); [Connect a cloud model](https://langenkamp.io/beginning/cloud-model/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  Also: [Afterwards: connect a local model with Ollama](https://langenkamp.io/beginning/local-model/)
+  If some material must not leave the computer: Whether a good enough local model runs here depends on your graphics card. Until you have a local model working and tested, keep that material out of the assistant.
+  Walked by us? From the documentation; we have not walked it on this kind of computer.
+- **Linux PC, I don't know.** Find out how much memory your computer has. Until you know, plan on a cloud model, and install with the Linux notes on the Mac page.
+  Why: Memory and the graphics card decide whether a local model can run. Neither limits a cloud model.
+  Cost: The provider meters what your assistant uses. A paid chat subscription does not automatically pay for it. Check how you will be billed before you sign in; the cloud page lists the routes.
+  Steps, in order: [Install OpenClaw on Linux](https://langenkamp.io/beginning/mac/#on-linux); [Connect a cloud model](https://langenkamp.io/beginning/cloud-model/); [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/); [Start the assistant safely](https://langenkamp.io/beginning/start/); [Give it a first job](https://langenkamp.io/beginning/first-job/); [Memory and continuity](https://langenkamp.io/beginning/memory/); [Stop, back up and recover](https://langenkamp.io/beginning/recovery/)
+  If some material must not leave the computer: Check your memory before you decide. With 16 GB or less, a model good enough for an assistant will not run on this computer, and that material should stay out of the assistant.
+  Walked by us? From the documentation; we have not walked it on this kind of computer.
+- **Chromebook, tablet, or a computer I'm not allowed to install on, 8 GB or less; 16 GB; 24 to 36 GB; 48 to 64 GB; 96 GB or more; I don't know.** Do not install anything on this computer. Ask your instructor which route is open to you: a lab computer, an approved remote environment, or a permitted cloud service.
+  Why: OpenClaw has to be installed, and this computer either blocks that or cannot run it. Until you have an answer, the AI tools that run in a web browser are the ones you can use.
+  Cost: Nothing to buy now. Do not assume you need new hardware or a subscription.
+  Steps, in order: [Chromebooks, tablets and managed computers](https://langenkamp.io/beginning/choose/#chromebooks-tablets-and-managed-computers)
+  If some material must not leave the computer: Keep that material out of any assistant or chat service until you know where the approved route stores and processes your work.
+  Walked by us? This is advice with nothing to install, so there was nothing for us to walk.
+The recommendations are deliberately cautious. Where we have not tried a path on a kind of computer, the card says so. The sections below give the reasoning.
+
+**Last checked:** model names and download sizes were read from Ollama's [Gemma 4 page](https://ollama.com/library/gemma4) on December 27, 2026.
+
 ## Where should the model run?
 
 **Local:** the model runs on your own machine. You need enough memory (RAM) and storage, but no account with an AI company and no per-use charges. It isn't entirely free: you pay in hardware, electricity, and your own time.
@@ -133,7 +278,8 @@ Page: https://langenkamp.io/beginning/choose/
 
 ## Which path should I follow?
 
-- **Cloud model:** go straight to installing OpenClaw for your computer ([Apple Silicon Mac](https://langenkamp.io/beginning/mac/), [Intel Mac](https://langenkamp.io/beginning/intel-mac/), or [Windows](https://langenkamp.io/beginning/windows/)), then follow [Connect a cloud model](https://langenkamp.io/beginning/cloud-model/). OpenAI and Anthropic are examples. Your computer runs OpenClaw and keeps the workspace, while the provider runs the model.
+- **Cloud model on a Mac with an Apple chip:** follow [The short way on a Mac](https://langenkamp.io/beginning/mac-short/). It is one page, and it is the path we have walked ourselves.
+- **Cloud model on another computer:** go straight to installing OpenClaw for your computer ([Intel Mac](https://langenkamp.io/beginning/intel-mac/), [Windows](https://langenkamp.io/beginning/windows/), or [Linux](https://langenkamp.io/beginning/mac/#on-linux)), then follow [Connect a cloud model](https://langenkamp.io/beginning/cloud-model/). OpenAI, Anthropic and Google are examples. Your computer runs OpenClaw and keeps the workspace, while the provider runs the model.
 - **Local model:** first [get a local model answering](https://langenkamp.io/beginning/local-model/#part-1-get-one-local-model-answering), then install OpenClaw, then connect the model during setup. This needs enough memory and a supported Ollama installation.
 
 A cloud model can be a practical first choice for an older Intel Mac or a modest Windows or Linux computer. You do not need enough RAM to load that cloud model locally, though your computer must still support OpenClaw.
@@ -152,7 +298,21 @@ OpenClaw itself needs little memory. The model is what's demanding. Before downl
 
 Gemma 4, the family used in this guide, includes local models named `gemma4:e2b`, `gemma4:e4b`, `gemma4:12b`, `gemma4:26b`, and `gemma4:31b`. Start with a smaller model if memory is limited.
 
+| Model | Download size on Ollama's page |
+|---|---|
+| `gemma4:e2b` | 4.6 GB |
+| `gemma4:e4b` | 6.6 GB |
+| `gemma4:12b` | 7.7 GB |
+| `gemma4:26b` | 16 GB |
+| `gemma4:31b` | 19 GB |
+
+**With 8 GB or less, plan on a cloud model.** The smallest download above is more than half of that memory before the model has read a word of your work.
+
 **For a 16 GB computer, start with the small `gemma4:e2b`.** It is a starting experiment, not a promise of good tool use. Keep other large applications closed and test one short request first. Do not start with `gemma4:31b` on a 16 GB machine.
+
+**With 24 GB or more on a Mac with an Apple chip,** a larger model is worth trying after you have a cloud model working: `gemma4:12b` at 24 to 36 GB, `gemma4:26b` at 48 to 64 GB, `gemma4:31b` at 96 GB or more. We run local models every day on a MacBook Pro with 128 GB. We have not tried the sizes in between, so treat those pairings as starting points taken from the download sizes.
+
+**On Windows and Linux, memory alone does not decide it.** How fast a local model answers depends on the graphics card. Ollama lists the cards it supports on its [hardware page](https://docs.ollama.com/gpu). Start with a cloud model and add a local one afterwards.
 
 Download size is not a RAM requirement. Our installed `gemma4:31b` download occupies about 19 GB on disk, and running it needs additional memory for the conversation and other work. Check the current [Ollama model page](https://ollama.com/library/gemma4), choose a model with tool support, and begin with a short task. More memory gives you room for larger models; it does not guarantee better answers.
 
@@ -168,11 +328,188 @@ Our companion article, [The Dusty Laptop](https://langenkamp.io/entries/dusty-la
 
 If you have a Chromebook, a tablet, or a managed computer that blocks installation, pause here. If you are following this guide for a class, ask your instructor which alternative is available: a lab computer, an approved remote environment, or a permitted cloud service. Do not assume you must buy hardware or a subscription. A remote environment is not local to your laptop; check where your work will be stored and processed.
 
+The same advice holds if some of your material must not leave your computer and your computer cannot run a local model. Keep that material out of the assistant, and ask your instructor which route is approved for it.
+
 ---
 
-**Next:** local model users, [get a local model answering](https://langenkamp.io/beginning/local-model/#part-1-get-one-local-model-answering). Cloud users, install OpenClaw on your [Apple Silicon Mac](https://langenkamp.io/beginning/mac/), [Intel Mac](https://langenkamp.io/beginning/intel-mac/), or [Windows](https://langenkamp.io/beginning/windows/) computer.
+**Next:** cloud users on a Mac with an Apple chip, [the short way on a Mac](https://langenkamp.io/beginning/mac-short/). Local model users, [get a local model answering](https://langenkamp.io/beginning/local-model/#part-1-get-one-local-model-answering). Other cloud users, install OpenClaw on your [Intel Mac](https://langenkamp.io/beginning/intel-mac/), [Windows](https://langenkamp.io/beginning/windows/) or [Linux](https://langenkamp.io/beginning/mac/#on-linux) computer. The longer [Apple Silicon Mac](https://langenkamp.io/beginning/mac/) page is there if you want to make each choice yourself.
 
 **Related:** [Local Model](https://langenkamp.io/entries/local-model/) · [Model](https://langenkamp.io/entries/model/) · [The Dusty Laptop](https://langenkamp.io/entries/dusty-laptop/) · [Troubleshooting](https://langenkamp.io/beginning/troubleshooting/)
+
+
+========================================================================
+
+Page: https://langenkamp.io/beginning/mac-short/
+
+# The short way on a Mac
+
+*For a Mac with an Apple chip (M1 or later) and a cloud model. Follow it from top to bottom. If [Choose your setup](https://langenkamp.io/beginning/choose/) sent you here, you are in the right place.*
+
+You will make a separate account on your Mac for the assistant, install OpenClaw in it, connect it to one of Google's Gemini models, and get a first answer. Allow 60 to 90 minutes, with the Mac on its charger.
+
+**How this page was checked.** We walked steps 5 to 12 on December 27, 2026, on a MacBook Air with an M2 chip and 8 GB of memory, running macOS 14.6.1. The installer gave OpenClaw 2026.12.22. Each step below says **Walked** or **Not walked**. A step we did not walk comes from OpenClaw's or Apple's documentation, or from an earlier install of ours. If a step behaves differently from what is written, stop there and keep the exact words on the screen.
+
+## What you are building
+
+An AI assistant has two parts. The **[model](https://langenkamp.io/entries/model/)** does the thinking. Here it is Google's Gemini, running on Google's computers. The **[harness](https://langenkamp.io/entries/harness/)** is the program on your Mac that gives the model tools, files and memory. Here it is [OpenClaw](https://langenkamp.io/entries/openclaw/). If setup offers a local model, Ollama or LM Studio, say no; this page does not use one.
+
+## Before you start
+
+- Have your Mac password, a Google account you can sign in to, and a pen and paper.
+- A key or a password never goes into a text, an email or a chat.
+- Everything you later send the assistant goes to Google. Keep material that must stay on your Mac out of the assistant's account.
+
+## What it costs
+
+The key your assistant uses has its own meter at Google. A Google subscription or student offer for the Gemini chat product is a separate thing. Do not assume it pays for the key.
+
+Google's page offers a free key. **We have not settled whether a free key is enough.** In our test, billing was switched on for the Google account while the first request was still waiting, and the answer arrived during those minutes. We cannot say which one produced it.
+
+OpenClaw's documentation says its default Google model, `google/gemini-4-carbon`, requires a paid project. Step 11 sets a different one, `google/gemini-3.8-flash`.
+
+If a page asks for billing, or the test in step 12 fails with a message about quota or billing, stop and decide deliberately. If you are doing this for a class, ask your instructor before you add a payment card.
+
+## Part 1. Prepare the Mac (in your own account)
+
+**1. Stop any earlier try.** *Not walked.* If you have installed Ollama, click its icon in the menu bar at the top of the screen and choose Quit. If you have installed OpenClaw before, open Terminal (press Command-Space, type Terminal, press Return) and type these two lines, pressing Return after each:
+
+```bash
+openclaw gateway stop
+openclaw gateway uninstall
+```
+
+*You should see:* a line saying the service stopped or was removed. If Terminal says "command not found", nothing is installed and you can go on.
+
+*Why:* two copies of the assistant on one Mac compete for the same connection. The documentation says uninstalling the service keeps your settings and files.
+
+**2. Update your Mac.** *Not walked.* **Apple menu → System Settings → General → Software Update.** Install what is offered.
+
+*Why:* our test Mac had a new Safari on an old macOS, and Safari closed itself each time a password form was submitted. See [the note under step 9](#if-safari-closes-itself).
+
+**3. Check that your disk is protected.** *Not walked.* **System Settings → Privacy & Security → FileVault.** If FileVault is off, consider turning it on, and keep the recovery key somewhere safe.
+
+**4. Install Apple's developer tools.** *Not walked; they were already on our Mac.* In Terminal type:
+
+```bash
+xcode-select --install
+```
+
+Click Install, then Agree. It can take ten minutes. If it says the tools are already installed, go on.
+
+*You should see:* typing `xcode-select -p` prints a folder path.
+
+## Part 2. A separate account for the assistant
+
+**5. Make the account.** *Walked.* **System Settings → Users & Groups → Add User.** Type your Mac password when asked. Choose the type **Standard**. Give the account your assistant's name and a new password, and write the password down.
+
+*You should see:* two accounts in Users & Groups; the new one says "Standard".
+
+*Why:* the assistant can read and change files in the account it runs in. Its own account keeps your documents, mail and saved passwords out of its reach.
+
+**6. Log in to the new account.** *Walked, by switching users instead of logging out.* **Apple menu → Log Out**, then log in as the assistant. When the Mac offers an Apple Account, choose "Set Up Later", and skip the other offers.
+
+*You should see:* a new, empty desktop. Everything from here to the end happens in this account.
+
+## Part 3. Install OpenClaw
+
+**7. Run the installer.** *Walked.* Open Terminal and paste this line, then press Return. It installs OpenClaw inside this account only. It asked us for no administrator password.
+
+```bash
+curl -fsSL --proto '=https' --tlsv1.2 https://openclaw.ai/install-cli.sh | bash -s -- --no-onboard
+```
+
+**8. Tell Terminal where to find it.** *Walked.* Paste this line and press Return. Then close Terminal and open a new Terminal window.
+
+```bash
+echo 'export PATH="$HOME/.openclaw/bin:$PATH"' >> ~/.zshrc
+```
+
+*You should see:* in the new window, typing `openclaw --version` prints a version number. Ours was 2026.12.22. Write yours down.
+
+## Part 4. Connect it to Google
+
+**9. Create your Google key.** *Walked.* In Safari, go to `aistudio.google.com/apikey` and sign in with your Google account.
+
+- If a page headed "Welcome to Google AI Studio" appears, click **Get started** and accept Google's terms. Then type `aistudio.google.com/apikey` in the address bar again.
+- Click the button to create an API key. A box headed "Create a new key" opens, with a name and a project already filled in. Leave both as they are and click **Create key**.
+- Copy the key with the copy button.
+
+*You should see:* a long string of letters and numbers. Treat it like a password. Leave the page open until step 10 has taken the key.
+
+*If Safari closes itself when you sign in:* this happened to us with Safari 26.5 on macOS 14.6.1. Unticking **Safari → Settings → AutoFill → User names and passwords** cleared it. A Mac on current macOS should not show it.
+
+**10. Run the setup.** *Walked.* In Terminal type:
+
+```bash
+openclaw onboard --auth-choice gemini-api-key
+```
+
+Setup opens with a notice about risk. An assistant with tools is powerful, and accepting that notice is your decision. Then it asks a series of questions. Move with the arrow keys and confirm with Return. These are the ones we met, roughly in this order:
+
+- **Setup mode:** choose **QuickStart (recommended)**. It is already selected. The other choices were Manual setup and Import from another agent.
+- **The key:** paste it when asked.
+- **"Test AI access now with a live completion?":** Yes. Ours failed with "the provider is busy or limiting requests". Setup then offered **Fix model/auth setup** or **Continue anyway**. We chose **Continue anyway**, and step 11 dealt with it.
+- **Select channel** (Telegram, WhatsApp and so on): **Skip for now**.
+- **"Set up memory embeddings?":** No.
+- **Web search** (a list of about ten services): we kept **Gemini (Google Search)**, which was already selected. It uses the key you just entered and lets the assistant search the web through Google. We did not read the whole list. If yours offers a way to skip, skipping is the more cautious choice for a first week.
+- **"Install missing skill dependencies"** (a checklist of about twenty tools): leave **Skip for now** ticked and press Return.
+- **A local model, Ollama or LM Studio,** if offered: No.
+- **Any question not on this list:** keep the choice that is already selected, or skip, and write the question down.
+
+*You should see:* setup ends in a chat inside the Terminal window. Its first line begins `openclaw tui`, and the assistant is called Molty until you give it a name. Ours said "No model is configured" and "welcome failed". After a failed access test that is expected.
+
+**11. Choose the model.** *Walked for the second line; the first is from the documentation.* Leave the chat window as it is. Open a second Terminal window with Command-N, and type these two lines:
+
+```bash
+openclaw models list --provider google
+openclaw models set google/gemini-3.8-flash
+```
+
+*You should see:* the first line lists names beginning with `google/`. After the second, the line at the bottom of the chat window shows `gemini-3.8-flash`. If `google/gemini-3.8-flash` is not in the list, stop there; the model names on offer have changed since this page was checked.
+
+## Part 5. Test it and finish
+
+**12. The test.** *Walked.* In the chat window type this and press Return:
+
+> Reply with the single word: ready.
+
+*You should see:* the assistant answers "ready". Our first answer took more than 25 seconds and at most about six minutes; nobody was watching when it arrived. Give it six minutes before deciding it has failed. The model, the key and the harness are then connected.
+
+*If it answers with an error about quota or billing:* stop, and read [What it costs](#what-it-costs) again before adding a card.
+
+**13. Sign out of Google.** *Not walked.* In Safari, on the Google page, click your picture at the top right and choose **Sign out**.
+
+*Why:* the key keeps working without it, and your mail stays out of the assistant's account.
+
+**14. Restart test.** *Not walked.* Log out of the assistant's account and log back in. Open Terminal and type:
+
+```bash
+openclaw gateway status
+```
+
+*You should see:* it reports that the Gateway is running. The assistant works only while this account is logged in. To open the chat again, type `openclaw tui`.
+
+## What comes next
+
+You are looking at a chat inside Terminal, and your assistant has no limits set yet. Do these two pages before you give it real work:
+
+1. [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/): what that Terminal chat is, how to leave it and open it again, and how to open the page in your browser.
+2. [Start the assistant safely](https://langenkamp.io/beginning/start/): stop the assistant from running commands on its own.
+
+Then go on to [Give it a first job](https://langenkamp.io/beginning/first-job/).
+
+## Rules of the road
+
+- **Your key and passwords stay with you.**
+- **What you send the assistant goes to Google.**
+- **Check the assistant's work.** It reports "done" when it believes it is done. Look for yourself.
+- **Stop when a step does not give the expected result,** and keep the exact words on the screen.
+
+---
+
+**Next:** [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/).
+
+**Related:** [Connect a cloud model](https://langenkamp.io/beginning/cloud-model/) · [A case study: testing a setup sheet](https://langenkamp.io/case-studies/testing-a-setup-sheet/) · [OpenClaw's Google page](https://docs.openclaw.ai/providers/google) · [Troubleshooting](https://langenkamp.io/beginning/troubleshooting/)
 
 
 ========================================================================
@@ -181,14 +518,19 @@ Page: https://langenkamp.io/beginning/mac/
 
 # Install OpenClaw on an Apple Silicon Mac
 
-*For a Mac mini, MacBook, iMac or Mac Studio with an Apple M-series chip. Linux users can follow the same steps.*
+*For a Mac mini, MacBook, iMac or Mac Studio with an Apple M-series chip. Linux users: see [On Linux](#on-linux) below.*
+
+**Want a cloud model and the fewest decisions?** Use [The short way on a Mac](https://langenkamp.io/beginning/mac-short/) instead of this page. It is one page from top to bottom, it puts the assistant in an account of its own, and it is the path we have walked ourselves.
 
 **Check your Mac:** open **Apple menu → About This Mac**. If it says **Chip: Apple M…**, you're on the right page. If it says **Processor: Intel**, use [Install on an Intel Mac](https://langenkamp.io/beginning/intel-mac/) instead.
+
+**How this page was checked.** The commands and menu names were read against OpenClaw's documentation on December 27, 2026. We have not walked this page's installer on the current version. The installer we walked that day is the one on the short page.
 
 ## Before you install
 
 - **Decide on cloud or local.** If you haven't yet, see [Choose your setup](https://langenkamp.io/beginning/choose/).
 - **Local model users:** first finish [Part 1 of Connect a local model](https://langenkamp.io/beginning/local-model/#part-1-get-one-local-model-answering), so Ollama is installed and your model has answered once. Then come straight back here. OpenClaw's setup finds models that Ollama has loaded in the last few minutes.
+- **Think about which account to install in.** The assistant can read and change files in the account it runs in. A separate standard account, as on [the short page](https://langenkamp.io/beginning/mac-short/#part-2-a-separate-account-for-the-assistant), keeps your own files out of its reach.
 - **On a Mac mini:** the steps are the same as on any other Mac. Do your first week with a display and keyboard attached. Running it unattended can come later.
 
 ## Install
@@ -200,27 +542,42 @@ Page: https://langenkamp.io/beginning/mac/
    curl -fsSL --proto '=https' --tlsv1.2 https://openclaw.ai/install.sh | bash
    ```
 
-3. Read the prompts as they appear. The installer checks what your Mac needs and can install Node.js, a program OpenClaw depends on.
+3. Read the prompts as they appear. The installer checks what your Mac needs. If Node.js, a program OpenClaw depends on, is missing, the documentation says it installs it through Homebrew. We have not run this installer in a standard account; the one on [the short page](https://langenkamp.io/beginning/mac-short/#part-3-install-openclaw) is the one we ran there.
 
 If installation fails, stop and keep the exact error message. Don't keep repeating the installer. See [Troubleshooting](https://langenkamp.io/beginning/troubleshooting/#installation-fails).
-
-**On Linux:** use the same command in a terminal. Follow Ollama's Linux installation instructions rather than looking for a Mac-style app.
 
 ## Start setup
 
 When installation finishes, setup (called *[onboarding](https://langenkamp.io/entries/onboarding/)*) starts automatically.
 
-1. Choose **Custom setup**, not Quick start. OpenClaw's guide labels Quick start's default access as "full"; Custom setup lets you choose what the assistant can do.
+1. **Answer setup's first menu.** Which menu you see depends on how setup was started.
+   - The documentation says a new install offers **Quick start** or **Custom setup**. Quick start is enough for this guide. Custom setup also asks about telemetry, and whether setup may look for AI apps and keys already on your Mac.
+   - When we started setup with a provider named in the command (as on the short page), we met a different menu, **Setup mode**, offering **QuickStart (recommended)**, **Manual setup**, and **Import from another agent**. We chose QuickStart.
+   - Neither menu decides what the assistant may run on your Mac. You set that on [Start the assistant safely](https://langenkamp.io/beginning/start/).
 2. Choose your model connection. Follow **one** of these:
    - [Connect a local model (Ollama)](https://langenkamp.io/beginning/local-model/#part-2-choose-ollama-during-openclaw-setup)
-   - [Connect a cloud model (OpenAI or Anthropic)](https://langenkamp.io/beginning/cloud-model/)
-3. Leave messaging apps, email and other add-ons unconfigured for now.
+   - [Connect a cloud model (OpenAI, Anthropic or Google)](https://langenkamp.io/beginning/cloud-model/)
+3. Leave messaging apps, email and other add-ons unconfigured for now. In the setup we walked, the questions about channels and about extra skills each offered **Skip for now**.
+
+Setup ends by opening a conversation with your assistant. The documentation says Quick start opens it in your browser; ours, started the other way, opened it inside Terminal. [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/) explains both.
+
+## On Linux
+
+*From the documentation; we have not walked it on Linux.*
+
+Use the same install command in a terminal. When Node.js is missing, the documentation says the installer adds it from NodeSource, so expect to be asked for your administrator password. If you cannot give one, the documentation offers a second installer, `install-cli.sh`, that keeps everything under your home folder and, in the documentation's words, "needs no root access":
+
+```bash
+curl -fsSL --proto '=https' --tlsv1.2 https://openclaw.ai/install-cli.sh | bash
+```
+
+After that installer, the `openclaw` command lives in `~/.openclaw/bin`; the [Intel Mac page](https://langenkamp.io/beginning/intel-mac/#using-the-commands-in-the-rest-of-this-guide) shows how to call it. Setup then follows the steps above. For a local model, follow Ollama's Linux installation instructions; there is no Mac-style app to look for.
 
 ---
 
 **Next:** [connect a local model](https://langenkamp.io/beginning/local-model/#part-2-choose-ollama-during-openclaw-setup) or [connect a cloud model](https://langenkamp.io/beginning/cloud-model/).
 
-**Related:** [OpenClaw installation guide](https://docs.openclaw.ai/install) · [OpenClaw](https://langenkamp.io/entries/openclaw/) · [Troubleshooting](https://langenkamp.io/beginning/troubleshooting/)
+**Related:** [The short way on a Mac](https://langenkamp.io/beginning/mac-short/) · [OpenClaw installation guide](https://docs.openclaw.ai/install) · [OpenClaw](https://langenkamp.io/entries/openclaw/) · [Troubleshooting](https://langenkamp.io/beginning/troubleshooting/)
 
 
 ========================================================================
@@ -271,10 +628,10 @@ That full path avoids a "command not found" error without editing your shell set
 
 ## Start setup
 
-In setup, choose **Custom setup**, not Quick start, then follow **one** of these:
+At setup's first menu, the quick choice is enough for this guide. The documentation calls it **Quick start**; the menu we met on a Mac called it **QuickStart (recommended)**. [The Mac page explains the two menus](https://langenkamp.io/beginning/mac/#start-setup). Neither decides what the assistant may run; you set that on [Start the assistant safely](https://langenkamp.io/beginning/start/). Then follow **one** of these:
 
 - [Connect a local model (Ollama)](https://langenkamp.io/beginning/local-model/#part-2-choose-ollama-during-openclaw-setup)
-- [Connect a cloud model (OpenAI or Anthropic)](https://langenkamp.io/beginning/cloud-model/)
+- [Connect a cloud model (OpenAI, Anthropic or Google)](https://langenkamp.io/beginning/cloud-model/)
 
 ---
 
@@ -314,10 +671,12 @@ This guide follows the PowerShell route, where OpenClaw and Ollama run directly 
 
 ## Start setup
 
-Setup (called *[onboarding](https://langenkamp.io/entries/onboarding/)*) starts automatically after installation. Choose **Custom setup**, not Quick start, then follow **one** of these:
+Setup (called *[onboarding](https://langenkamp.io/entries/onboarding/)*) starts automatically after installation. At setup's first menu, the quick choice is enough for this guide. The documentation calls it **Quick start**; the menu we met on a Mac called it **QuickStart (recommended)**. [The Mac page explains the two menus](https://langenkamp.io/beginning/mac/#start-setup). Neither decides what the assistant may run; you set that on [Start the assistant safely](https://langenkamp.io/beginning/start/). Then follow **one** of these:
 
 - [Connect a local model (Ollama)](https://langenkamp.io/beginning/local-model/#part-2-choose-ollama-during-openclaw-setup)
-- [Connect a cloud model (OpenAI or Anthropic)](https://langenkamp.io/beginning/cloud-model/)
+- [Connect a cloud model (OpenAI, Anthropic or Google)](https://langenkamp.io/beginning/cloud-model/)
+
+*From the documentation; we have not walked this page on Windows.*
 
 ---
 
@@ -356,7 +715,7 @@ Avoid any model name that includes **`cloud`** (such as `gemma4:31b-cloud`). Tho
 
 **Checkpoint:** a model on your computer answered you. You haven't yet tested whether it can use tools. That comes later.
 
-**Now go straight on and install OpenClaw** for your [Apple Silicon Mac](https://langenkamp.io/beginning/mac/), [Intel Mac](https://langenkamp.io/beginning/intel-mac/), or [Windows](https://langenkamp.io/beginning/windows/) computer. Ollama keeps a model in memory for a few minutes after you use it, and OpenClaw's setup looks for models that are already loaded.
+**Now go straight on and install OpenClaw** for your [Apple Silicon Mac](https://langenkamp.io/beginning/mac/), [Intel Mac](https://langenkamp.io/beginning/intel-mac/), [Windows](https://langenkamp.io/beginning/windows/) or [Linux](https://langenkamp.io/beginning/mac/#on-linux) computer. Ollama keeps a model in memory for a few minutes after you use it, and OpenClaw's setup looks for models that are already loaded.
 
 If nothing happens or your computer slows down, see [Troubleshooting](https://langenkamp.io/beginning/troubleshooting/#ollama-doesnt-answer).
 
@@ -364,7 +723,7 @@ If nothing happens or your computer slows down, see [Troubleshooting](https://la
 
 When OpenClaw's setup asks, choose:
 
-1. **Custom setup**, not Quick start.
+1. The quick choice at setup's first menu. [The Mac page explains the two menus you may see](https://langenkamp.io/beginning/mac/#start-setup).
 2. **Ollama** as the provider, then **Local only**.
 3. For the Ollama address (the *[base URL](https://langenkamp.io/entries/base-url/)*), enter:
 
@@ -410,7 +769,7 @@ Installing Ollama does not by itself make your setup local. Check both the selec
 
 ---
 
-**Next:** [Start the assistant safely](https://langenkamp.io/beginning/start/).
+**Next:** [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/).
 
 **Related:** [Ollama](https://langenkamp.io/entries/ollama/) · [Runner](https://langenkamp.io/entries/runner/) · [Local Model](https://langenkamp.io/entries/local-model/) · [Ollama setup in OpenClaw](https://docs.openclaw.ai/providers/ollama/setup) · [Troubleshooting](https://langenkamp.io/beginning/troubleshooting/)
 
@@ -421,20 +780,38 @@ Page: https://langenkamp.io/beginning/cloud-model/
 
 # Connect a cloud model
 
-*For readers who chose a [cloud model](https://langenkamp.io/entries/cloud-model/), run by a provider such as OpenAI or Anthropic. You do **not** need Ollama, Gemma, or the `127.0.0.1:11434` address.*
+*For readers who chose a [cloud model](https://langenkamp.io/entries/cloud-model/), run by a provider such as OpenAI, Anthropic or Google. You do **not** need Ollama, Gemma, or the `127.0.0.1:11434` address.*
 
 The provider supplies the model. Your workspace can stay on your computer, but your prompts, and any file contents or tool results included with them, are sent to that provider.
 
+**How this page was checked.** The Google route was walked by us on December 27, 2026, on a Mac (OpenClaw 2026.12.22). The OpenAI and Anthropic routes were read against OpenClaw's documentation on the same day and have not been walked on that version.
+
 ## During OpenClaw setup
 
-1. In **Custom setup**, choose **OpenAI** or **Anthropic**, not Ollama. Choose the account connection you intend to use, not simply the first login OpenClaw detects.
-2. **Check how you'll be billed before signing in.**
+1. At setup's first menu, the quick choice is enough. The documentation calls it **Quick start**; the menu we met called it **QuickStart (recommended)**. Your install page explains the two menus.
+2. Choose **OpenAI**, **Anthropic** or **Google**, not Ollama. Choose the account connection you intend to use, not simply the first login OpenClaw detects.
+3. **Check how you'll be billed before signing in.**
    - OpenAI offers API-key access billed through its Platform account. OpenClaw also documents ChatGPT/Codex subscription sign-in for eligible accounts.
    - Anthropic offers usage-based API access. OpenClaw also documents a Claude CLI route for people with an installed, signed-in Claude Code client. If you have not installed Claude Code, use the API route.
+   - Google offers an API key through Google AI Studio. OpenClaw's documentation says its default Google model, `google/gemini-4-carbon`, requires a paid project. Google's page also offers a free key; we have not settled whether a free key is enough for an assistant. See [Google, step by step](#google-step-by-step).
    - These routes have different requirements and limits. A paid chat subscription does not automatically pay for API calls.
-3. Follow the supported browser sign-in or protected credential-entry flow. For API access, create the key in the provider's own account dashboard and enter it only in setup's designated secret field. **Do not paste keys, passwords or tokens into chat, workspace files, screenshots or shell commands.**
-4. Select an available model from the picker. Check its current price or subscription limits. For API access, enable billing as required and set spending limits and alerts. Check whether a budget is a hard stop or only a notification.
-5. Finish setup without adding email, messaging apps or other optional connections.
+4. Follow the supported browser sign-in or protected credential-entry flow. For API access, create the key in the provider's own account dashboard and enter it only in setup's designated secret field. **Do not paste keys, passwords or tokens into chat, workspace files, screenshots or shell commands.**
+5. Setup tests your choice with a real request. If the test passes, setup saves the model. If it fails and you continue anyway, setup may leave no model configured; [Check your model](#check-your-model) shows how to set one.
+6. Check the model's current price or subscription limits. For API access, enable billing as required and set spending limits and alerts. Check whether a budget is a hard stop or only a notification.
+7. Finish setup without adding email, messaging apps or other optional connections.
+
+## Google, step by step
+
+The steps we walked are on [The short way on a Mac](https://langenkamp.io/beginning/mac-short/#part-4-connect-it-to-google): create the key in Google AI Studio, run setup with the Google key named in the command, answer its questions, and choose the model. The key and setup steps come from OpenClaw's [Google page](https://docs.openclaw.ai/providers/google) and should be the same on other computers. We have tried them only on a Mac.
+
+Two things to know before you start:
+
+- **The access test may fail on a new key.** Ours reported "the provider is busy or limiting requests". We chose **Continue anyway** and then set the model ourselves.
+- **Setting the model is then required.** After the failed test our setup had no model at all. This line fixed it:
+
+  ```bash
+  openclaw models set google/gemini-3.8-flash
+  ```
 
 ## Check your model
 
@@ -449,23 +826,155 @@ openclaw models fallbacks list
 
 The default should be the provider and model you selected. Leave [fallback](https://langenkamp.io/entries/fallback/) models unconfigured for the first experiment, or include only ones whose costs and data handling you understand.
 
+If no default is shown, list the models your account offers and set one. Replace `google` with `openai` or `anthropic` as needed, and use a name from the list:
+
+```bash
+openclaw models list --provider google
+openclaw models set google/gemini-3.8-flash
+```
+
 A model name alone does not tell you which account is being billed. Check the selected connection and the provider's usage page too.
 
 ## First cloud checkpoint
 
-After you [start the assistant](https://langenkamp.io/beginning/start/), ask: "Reply with exactly: Cloud model ready." Confirm that you get a response, type `/model status` to check the conversation's model, and look at the account's usage or quota display.
+In the chat, ask: "Reply with exactly: Cloud model ready." Confirm that you get a response, type `/status` to check the conversation's model, and look at the account's usage or quota display. A first answer can be slow: ours took more than 25 seconds and at most about six minutes.
 
 A successful reply proves the connection works, not that the assistant can use file tools. You'll test that with invented notes in [Give it a first job](https://langenkamp.io/beginning/first-job/). Do not begin with sensitive documents.
 
 If setup reports an authentication, billing or model-access error, see [Troubleshooting](https://langenkamp.io/beginning/troubleshooting/#authentication-billing-or-model-access-error).
 
-For exact screens, use the current [OpenClaw OpenAI setup guide](https://docs.openclaw.ai/providers/openai/setup) or [Anthropic setup guide](https://docs.openclaw.ai/providers/anthropic). OpenAI's [authentication documentation](https://developers.openai.com/codex/auth) explains subscription versus API-key access.
+For exact screens, use the current [OpenClaw OpenAI setup guide](https://docs.openclaw.ai/providers/openai/setup), [Anthropic setup guide](https://docs.openclaw.ai/providers/anthropic) or [Google setup guide](https://docs.openclaw.ai/providers/google). OpenAI's [authentication documentation](https://developers.openai.com/codex/auth) explains subscription versus API-key access.
+
+---
+
+**Next:** [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/).
+
+**Related:** [Model](https://langenkamp.io/entries/model/) · [The short way on a Mac](https://langenkamp.io/beginning/mac-short/) · [Troubleshooting](https://langenkamp.io/beginning/troubleshooting/)
+
+
+========================================================================
+
+Page: https://langenkamp.io/beginning/talking-to-your-assistant/
+
+# Two ways to talk to your assistant
+
+*For anyone who has finished setup. You do not need to have used Terminal before.*
+
+Setup ends by opening a conversation with your assistant. OpenClaw gives you two places to hold that conversation: a chat inside Terminal, and a page in your web browser. Both reach the same assistant and show the same conversations.
+
+**How this page was checked.** The chat inside Terminal is described from our own setup on December 27, 2026 (OpenClaw 2026.12.22 on a MacBook Air) and from OpenClaw's [TUI page](https://docs.openclaw.ai/web/tui). The page in the browser is described from the documentation only: we did not open it during that setup. Key names and commands are the ones in the documentation on that date.
+
+## The chat inside Terminal
+
+Terminal is a window where you type instead of clicking. The chat that setup leaves you in runs inside that window. OpenClaw calls it the **TUI**, short for terminal user interface.
+
+### What is on the screen
+
+From top to bottom:
+
+- **The top line** shows the address of your assistant on this computer, the assistant's name, and the name of the conversation. Ours read `openclaw tui - ws://127.0.0.1:18789 - agent main (Molty) - session dashboard:welcome`. Molty is the name OpenClaw gives a new assistant until you choose one.
+- **The middle** holds your messages and the assistant's replies.
+- **The status line** says what is happening: connecting, running, working, idle, or error. Ours read "connected" and "idle" while the assistant waited for us, and "running" with a count of seconds while it worked.
+- **The line under it** names the model and counts tokens, the units a model measures text in. Ours showed `gemini-3.8-flash` and `tokens 13k/1.0m (1%)`. We read that as 13 thousand used out of about a million the model can hold in one conversation.
+- **The last line** is where you type.
+
+### Type and send
+
+- Type your message and press **Return**. (OpenClaw's documentation calls this key Enter.)
+- For a new line inside a message, press **Shift-Return** or **Control-J**.
+- To stop the assistant in the middle of an answer, press **Esc**.
+- Type `/help` and press Return to list the commands the chat understands. `/status` shows the conversation and the model in use.
+
+The shortcuts on this page use the **Control** key, even on a Mac. The documentation writes it as Ctrl.
+
+A first answer can be slow. Ours took more than 25 seconds and at most about six minutes. While the status line says "running", the assistant is still at work.
+
+### Start a new conversation
+
+Type `/new` and press Return. The documentation says OpenClaw archives the conversation you were in and starts a fresh one. **Control-P** opens a list of your recent conversations. We have not checked where an archived conversation appears afterwards.
+
+A new conversation does not start with the old messages in front of the model. [Memory and continuity](https://langenkamp.io/beginning/memory/) explains what carries over.
+
+### Leave the chat
+
+Type `/exit` and press Return, or press **Control-D**. Pressing **Control-C** once clears what you have typed; pressing it twice leaves the chat.
+
+Leaving the chat does not stop your assistant. Its background program, the [Gateway](https://langenkamp.io/entries/gateway/), keeps running. [Stop, back up and recover](https://langenkamp.io/beginning/recovery/) shows how to stop it.
+
+### Open it again
+
+Open Terminal: press **Command-Space**, type Terminal, press Return. Then type:
+
+```bash
+openclaw tui
+```
+
+The chat opens on the conversation you used last.
+
+## The page in your browser
+
+*From the documentation; we have not opened it on the version we walked.*
+
+OpenClaw also has a page that opens in your web browser, with the chat, the list of conversations, and the settings. The documentation calls it the **[dashboard](https://langenkamp.io/entries/dashboard/)** or **Control UI**. It is served by your own computer, at `http://127.0.0.1:18789/`. That address means "this computer", so the page is not on the public internet.
+
+### Open it
+
+In Terminal, type:
+
+```bash
+openclaw dashboard
+```
+
+If the chat is open in that Terminal window, open a second window first with **Command-N**.
+
+The command opens your browser and signs that browser in. The documentation says the browser then stays signed in, so later you can run the command again or go to the address above.
+
+- The sign-in link works once and expires after ten minutes. Treat it like a password: keep it out of messages and screenshots.
+- The page controls your assistant and its settings. Do not make it reachable from other computers.
+- It needs a recent browser: Safari 26.2 or later on macOS 26.2 or later, or a Chrome or Firefox released in the last six months. If your browser is too old, OpenClaw says so and tries another browser installed on your computer. If none will do, use the chat inside Terminal.
+
+### Find your way around
+
+- **Sessions**, in the bar at the side, lists your conversations. **New session**, marked **+**, starts a new one.
+- Type in the box at the bottom of the chat and press **Return** to send. **Shift-Return** adds a new line.
+- **Settings** holds the model, the appearance, and the rest.
+
+## Same assistant, same conversations
+
+Both the chat inside Terminal and the page in the browser connect to the Gateway on your computer. OpenClaw's documentation says the Gateway stores every conversation, "so every client shows the same ones". Our own setup showed one sign of this: the chat inside Terminal opened on a conversation named `dashboard:welcome`.
+
+To carry one conversation across, the documentation gives two ways. In the browser, the menu at the top of a conversation has **Continue in terminal…**, which shows a command to run. In Terminal, `openclaw resume` lists recent conversations to open. We have not tried either.
+
+## When to use which
+
+**The chat inside Terminal** is already open when setup ends. It suits a quick question, and it works on a computer whose browser is too old for the page.
+
+**The page in the browser** suits longer work: reading a long reply, finding an older conversation, changing settings, and answering the assistant when it asks permission to run something.
+
+Neither is the more correct one. Use whichever you find easier to read.
+
+## If it doesn't open
+
+- **Terminal says `command not found: openclaw`.** Open a new Terminal window and try again. If it still fails, see [Troubleshooting](https://langenkamp.io/beginning/troubleshooting/#command-not-found-openclaw).
+- **`openclaw tui` stops and says no Gateway is running, or the chat says "disconnected".** Check the background program:
+
+  ```bash
+  openclaw gateway status
+  ```
+
+  If it is installed but stopped, run `openclaw gateway start`, which waits until it is ready. If it says no service is installed, run `openclaw gateway install` and then `openclaw gateway start`.
+- **The chat says "No model is configured".** Setup did not save a model. Run `openclaw models set` followed by the model's name, for example `openclaw models set google/gemini-3.8-flash`. This happened to us after setup's access test failed.
+- **You sent a message and nothing came back.** Wait a few minutes the first time. Then type `/status` in the chat. In a second Terminal window, `openclaw models status` shows whether the model and its account are in order.
+- **`openclaw dashboard` asks to install a service.** The page needs the Gateway running. Accept, or run the two Gateway commands above.
+- **The browser shows an update screen.** The browser is too old for the page. Update it, or use the chat inside Terminal.
+- **The page asks for a "Gateway secret", or says the link expired.** Run `openclaw dashboard` again. It makes a fresh link and signs the browser in.
+- **It worked yesterday and not today.** On a Mac the Gateway runs as part of the account it was installed in. Log in to that account, then check `openclaw gateway status`. We have not yet walked a restart on the current version.
 
 ---
 
 **Next:** [Start the assistant safely](https://langenkamp.io/beginning/start/).
 
-**Related:** [Model](https://langenkamp.io/entries/model/) · [Troubleshooting](https://langenkamp.io/beginning/troubleshooting/)
+**Related:** [Dashboard](https://langenkamp.io/entries/dashboard/) · [Gateway](https://langenkamp.io/entries/gateway/) · [OpenClaw's TUI page](https://docs.openclaw.ai/web/tui) · [OpenClaw's dashboard page](https://docs.openclaw.ai/web/dashboard) · [Troubleshooting](https://langenkamp.io/beginning/troubleshooting/)
 
 
 ========================================================================
@@ -474,37 +983,53 @@ Page: https://langenkamp.io/beginning/start/
 
 # Start the assistant safely
 
-*For everyone who has installed OpenClaw and connected a model, local or cloud.*
+*For everyone who has finished setup, with a local or a cloud model.*
+
+Setup has already started your assistant, and it may have left a chat open. This page sets a limit on what the assistant may run before you give it work, and checks that it keeps running.
+
+**How this page was checked.** The commands were read against OpenClaw's documentation on December 27, 2026. We have not yet run the limit commands on the version we walked that day (2026.12.22).
+
+## Know which account it runs in
+
+The assistant can read and change files in the account it runs in. If you followed [The short way on a Mac](https://langenkamp.io/beginning/mac-short/), it has an account of its own, and your documents, mail and saved passwords are out of its reach. If you installed it in your everyday account, it can reach what you can reach there. Give it practice files only until you have set the limits below and seen how it behaves.
 
 ## Limit what the assistant can run
 
-Because you chose Custom setup, you were asked about access. For your first week, also block the assistant from running Terminal commands on its own:
+For your first week, block the assistant from running Terminal commands on its own. Type these three lines in Terminal, pressing Return after each. If the chat is open in that window, open a second window first with Command-N.
 
 ```bash
 openclaw config set tools.exec.mode deny
+openclaw gateway restart
+openclaw exec-policy show
 ```
 
-This blocks the assistant from running shell commands on your computer. It does not by itself restrict file tools, web tools, or every plugin; configure those separately so the assistant can read and write only the practice material you'll use. Do not treat the workspace folder as a security boundary without checking the file-access settings.
+The first line sets the limit. The second restarts the Gateway so the limit takes effect. The third shows the policy now in effect. We have not seen its output on the current version; look for the word `deny`.
 
-After starting the Gateway below, run `openclaw exec-policy show` to see the policy actually in effect. See [permission modes](https://docs.openclaw.ai/tools/permission-modes) for the other settings.
+This blocks the assistant from running shell commands on your computer. It does not by itself restrict file tools, web tools, or every plugin, and the documentation lists one more exception: separate coding programs that an assistant can be set up to start. Do not treat the workspace folder as a security boundary without checking the file-access settings. See [permission modes](https://docs.openclaw.ai/tools/permission-modes) for the other settings.
 
-## Run OpenClaw in the background
+**About the word "full" in setup.** OpenClaw's quick setup records two things with that word. One is about how setup looks for AI apps and keys already on your computer. The other is a tool profile, which the documentation says "does not grant execution permissions". What the assistant may run is decided by the setting above, whichever setup choice you made.
 
-OpenClaw's core is a background program called the **[Gateway](https://langenkamp.io/entries/gateway/)**. If setup left it running inside your Terminal window, press **Control-C** to stop it. Then install it as a background service and open the chat page in your browser:
+## Check that it runs in the background
+
+OpenClaw's core is a background program called the **[Gateway](https://langenkamp.io/entries/gateway/)**. Setup normally installs it as a background service. Check:
 
 ```bash
-openclaw gateway install
 openclaw gateway status
-openclaw dashboard
 ```
 
-The status check should say the Gateway is running and reachable. The last command opens the [dashboard](https://langenkamp.io/entries/dashboard/). Keep any login link private; it may contain a short-lived access token.
+It should say the Gateway is running. The documentation's example shows it listening on port 18789.
 
-## Your first conversation
+- **If it is not installed,** run `openclaw gateway install`, then `openclaw gateway start`, which waits until the Gateway is ready.
+- **If setup left the Gateway running inside a Terminal window** (you answered No to "Keep OpenClaw running in the background?"), press **Control-C** in that window to stop it, then run the two lines above.
 
-1. Send a short message and make sure you get a reply.
-2. Type `/model status` in the chat to confirm this conversation is using the model you chose. Local users should see their local model; cloud users should see their chosen cloud model.
-3. Cloud users: also complete the [first cloud checkpoint](https://langenkamp.io/beginning/cloud-model/#first-cloud-checkpoint).
+## Confirm which model answers
+
+1. Open the chat, in Terminal or in the browser. [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/) shows both.
+2. Send a short message and make sure you get a reply.
+3. Type `/status` in the chat. It shows the model this conversation is using. Local users should see their local model; cloud users should see their chosen cloud model.
+4. Cloud users: also complete the [first cloud checkpoint](https://langenkamp.io/beginning/cloud-model/#first-cloud-checkpoint).
+
+Keep any login link for the browser page private. It works as a password for a short time.
 
 ---
 
@@ -718,7 +1243,30 @@ You're on an Intel Mac, and the standard installer tried to install Homebrew. Us
 
 ## "command not found: openclaw"
 
-If you used the Intel-Mac local-prefix installer, the command lives in `~/.openclaw/bin`. Type `"$HOME/.openclaw/bin/openclaw"` wherever this guide says `openclaw`. For example: `"$HOME/.openclaw/bin/openclaw" gateway status`.
+First open a new Terminal window and try again; a window opened before the install does not know the new command.
+
+If you used the installer on the Intel Mac page or the short Mac page, the command lives in `~/.openclaw/bin`. On the short Mac page, step 8 adds that folder to Terminal's search path; check that you ran it. Otherwise type `"$HOME/.openclaw/bin/openclaw"` wherever this guide says `openclaw`. For example: `"$HOME/.openclaw/bin/openclaw" gateway status`.
+
+## Setup's access test failed
+
+Setup asks "Test AI access now with a live completion?" and may report that the test failed because "the provider is busy or limiting requests". This happened to us with a new Google key. Setup then offers **Fix model/auth setup** or **Continue anyway**. We chose Continue anyway and set the model ourselves; see the next heading. If the message instead names your key, your account or billing, see [Authentication, billing or model-access error](#authentication-billing-or-model-access-error).
+
+## "No model is configured"
+
+Setup finished without saving a model, which can follow a failed access test. List the models your account offers and set one, using your own provider's name and a model from the list:
+
+```bash
+openclaw models list --provider google
+openclaw models set google/gemini-3.8-flash
+```
+
+## The chat or the browser page won't open
+
+See the list at the end of [Two ways to talk to your assistant](https://langenkamp.io/beginning/talking-to-your-assistant/#if-it-doesnt-open).
+
+## Safari closes itself when I sign in
+
+We saw this on a Mac with a new Safari (26.5) on an old macOS (14.6.1): Safari closed each time a password form was submitted. Unticking **Safari → Settings → AutoFill → User names and passwords** cleared it. Updating macOS is the lasting repair.
 
 ## Ollama doesn't answer
 
@@ -746,11 +1294,11 @@ Names such as `gemma4:31b-cloud` run on Ollama's servers, not your computer. For
 
 ## Authentication, billing or model-access error
 
-Keep the error text with any credentials removed. Check which account you selected and the current provider guide ([OpenAI](https://docs.openclaw.ai/providers/openai/setup), [Anthropic](https://docs.openclaw.ai/providers/anthropic)) before switching routes. A paid chat subscription does not automatically pay for API calls. Paying for a different service is not the first troubleshooting step.
+Keep the error text with any credentials removed. Check which account you selected and the current provider guide ([OpenAI](https://docs.openclaw.ai/providers/openai/setup), [Anthropic](https://docs.openclaw.ai/providers/anthropic), [Google](https://docs.openclaw.ai/providers/google)) before switching routes. A paid chat subscription does not automatically pay for API calls. Paying for a different service is not the first troubleshooting step.
 
 ## The shell setting didn't take effect
 
-If you changed `tools.exec.mode` on an OpenClaw installation that was already running, follow the documented restart instructions, then check with `openclaw exec-policy show`. The `ask` mode permits commands already on an allowlist and asks about others; it does not prompt for every command. See [permission modes](https://docs.openclaw.ai/tools/permission-modes).
+If you changed `tools.exec.mode` on an OpenClaw installation that was already running, restart the Gateway with `openclaw gateway restart`, then check with `openclaw exec-policy show`. The `ask` mode permits commands already on an allowlist and asks about others; it does not prompt for every command. See [permission modes](https://docs.openclaw.ai/tools/permission-modes).
 
 ## The assistant printed code instead of creating the file
 
@@ -758,7 +1306,7 @@ If it shows something like `{"name": "write_file", ...}` and no file appears, th
 
 ## The assistant says it did something, but nothing changed
 
-Check the tool activity in the dashboard and open the file yourself. A confident report is not evidence that the assistant read or wrote anything. Check the file path, the workspace location, and file permissions.
+Check the tool activity and open the file yourself. The dashboard shows it; in the chat inside Terminal, tool calls appear as cards, and Control-O expands them. A confident report is not evidence that the assistant read or wrote anything. Check the file path, the workspace location, and file permissions.
 
 ## A new conversation doesn't know what we did
 

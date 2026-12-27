@@ -1,0 +1,548 @@
+{
+  "computers": [
+    {
+      "id": "mac-apple",
+      "label": "Mac with an Apple chip (M1 or later)"
+    },
+    {
+      "id": "mac-intel",
+      "label": "Mac with an Intel processor"
+    },
+    {
+      "id": "windows",
+      "label": "Windows PC"
+    },
+    {
+      "id": "linux",
+      "label": "Linux PC"
+    },
+    {
+      "id": "none",
+      "label": "Chromebook, tablet, or a computer I'm not allowed to install on"
+    }
+  ],
+  "memory": [
+    {
+      "id": "8",
+      "label": "8 GB or less"
+    },
+    {
+      "id": "16",
+      "label": "16 GB"
+    },
+    {
+      "id": "24",
+      "label": "24 to 36 GB"
+    },
+    {
+      "id": "48",
+      "label": "48 to 64 GB"
+    },
+    {
+      "id": "96",
+      "label": "96 GB or more"
+    },
+    {
+      "id": "unknown",
+      "label": "I don't know"
+    }
+  ],
+  "step_sets": {
+    "mac_short": [
+      {
+        "label": "The short way on a Mac",
+        "url": "/beginning/mac-short/"
+      },
+      {
+        "label": "Two ways to talk to your assistant",
+        "url": "/beginning/talking-to-your-assistant/"
+      },
+      {
+        "label": "Start the assistant safely",
+        "url": "/beginning/start/"
+      },
+      {
+        "label": "Give it a first job",
+        "url": "/beginning/first-job/"
+      },
+      {
+        "label": "Memory and continuity",
+        "url": "/beginning/memory/"
+      },
+      {
+        "label": "Stop, back up and recover",
+        "url": "/beginning/recovery/"
+      }
+    ],
+    "mac_local": [
+      {
+        "label": "Get a local model answering",
+        "url": "/beginning/local-model/#part-1-get-one-local-model-answering"
+      },
+      {
+        "label": "Install OpenClaw on an Apple Silicon Mac",
+        "url": "/beginning/mac/"
+      },
+      {
+        "label": "Choose Ollama during setup",
+        "url": "/beginning/local-model/#part-2-choose-ollama-during-openclaw-setup"
+      },
+      {
+        "label": "Two ways to talk to your assistant",
+        "url": "/beginning/talking-to-your-assistant/"
+      },
+      {
+        "label": "Start the assistant safely",
+        "url": "/beginning/start/"
+      },
+      {
+        "label": "Give it a first job",
+        "url": "/beginning/first-job/"
+      },
+      {
+        "label": "Memory and continuity",
+        "url": "/beginning/memory/"
+      },
+      {
+        "label": "Stop, back up and recover",
+        "url": "/beginning/recovery/"
+      }
+    ],
+    "intel_cloud": [
+      {
+        "label": "Install OpenClaw on an Intel Mac",
+        "url": "/beginning/intel-mac/"
+      },
+      {
+        "label": "Connect a cloud model",
+        "url": "/beginning/cloud-model/"
+      },
+      {
+        "label": "Two ways to talk to your assistant",
+        "url": "/beginning/talking-to-your-assistant/"
+      },
+      {
+        "label": "Start the assistant safely",
+        "url": "/beginning/start/"
+      },
+      {
+        "label": "Give it a first job",
+        "url": "/beginning/first-job/"
+      },
+      {
+        "label": "Memory and continuity",
+        "url": "/beginning/memory/"
+      },
+      {
+        "label": "Stop, back up and recover",
+        "url": "/beginning/recovery/"
+      }
+    ],
+    "windows_cloud": [
+      {
+        "label": "Install OpenClaw on Windows",
+        "url": "/beginning/windows/"
+      },
+      {
+        "label": "Connect a cloud model",
+        "url": "/beginning/cloud-model/"
+      },
+      {
+        "label": "Two ways to talk to your assistant",
+        "url": "/beginning/talking-to-your-assistant/"
+      },
+      {
+        "label": "Start the assistant safely",
+        "url": "/beginning/start/"
+      },
+      {
+        "label": "Give it a first job",
+        "url": "/beginning/first-job/"
+      },
+      {
+        "label": "Memory and continuity",
+        "url": "/beginning/memory/"
+      },
+      {
+        "label": "Stop, back up and recover",
+        "url": "/beginning/recovery/"
+      }
+    ],
+    "linux_cloud": [
+      {
+        "label": "Install OpenClaw on Linux",
+        "url": "/beginning/mac/#on-linux"
+      },
+      {
+        "label": "Connect a cloud model",
+        "url": "/beginning/cloud-model/"
+      },
+      {
+        "label": "Two ways to talk to your assistant",
+        "url": "/beginning/talking-to-your-assistant/"
+      },
+      {
+        "label": "Start the assistant safely",
+        "url": "/beginning/start/"
+      },
+      {
+        "label": "Give it a first job",
+        "url": "/beginning/first-job/"
+      },
+      {
+        "label": "Memory and continuity",
+        "url": "/beginning/memory/"
+      },
+      {
+        "label": "Stop, back up and recover",
+        "url": "/beginning/recovery/"
+      }
+    ],
+    "no_install": [
+      {
+        "label": "Chromebooks, tablets and managed computers",
+        "url": "/beginning/choose/#chromebooks-tablets-and-managed-computers"
+      }
+    ]
+  },
+  "costs": {
+    "short": "Google meters the key your assistant uses. We have not settled whether Google's free key is enough: in our test, billing was switched on while the first request was still waiting. Read the cost note on the short page before you add a payment card.",
+    "short_plus_local": "Google meters the key your assistant uses. We have not settled whether Google's free key is enough: in our test, billing was switched on while the first request was still waiting. Read the cost note on the short page before you add a payment card. A local model has no charge per use; you pay in disk space, electricity and your own time.",
+    "cloud": "The provider meters what your assistant uses. A paid chat subscription does not automatically pay for it. Check how you will be billed before you sign in; the cloud page lists the routes.",
+    "local": "A local model has no charge per use. You pay in disk space, electricity and your own time. A cloud model, if you add one later, is metered by its provider.",
+    "none": "Nothing to buy now. Do not assume you need new hardware or a subscription."
+  },
+  "walked": {
+    "walked_8": "Walked by us on Dec 27, 2026 on a MacBook Air, M2, 8 GB, from the install to a first answer. The steps that page marks “not walked” are from the documentation.",
+    "walked_other_size": "The cloud path was walked by us on Dec 27, 2026 on a MacBook Air, M2, 8 GB. We have not walked it on a Mac with this much memory, and the local model advice is from the documentation and Ollama's model page.",
+    "walked_unknown": "The cloud path was walked by us on Dec 27, 2026 on a MacBook Air, M2, 8 GB.",
+    "in_use_128": "We work this way ourselves on a MacBook Pro with 128 GB. We have not walked a fresh install there with the current version, so the steps are from the documentation.",
+    "docs": "From the documentation; we have not walked it on this kind of computer.",
+    "advice": "This is advice with nothing to install, so there was nothing for us to walk."
+  },
+  "private_notes": {
+    "too_small": "A model good enough for an assistant will not run on this computer, so that material should stay out of the assistant. Everything you send a cloud model goes to its provider.",
+    "check_memory": "Check your memory before you decide. With 16 GB or less, a model good enough for an assistant will not run on this computer, and that material should stay out of the assistant.",
+    "local_first": "Set up the local model first and use only it for that material, with no cloud fallback and with web search off. Check where your requests go before you trust it. We have not tested how well a local model of this size does an assistant's work.",
+    "local_only": "Use the local model for that material, with no cloud fallback and with web search off. Check where your requests go before you trust it.",
+    "intel_big": "A local model may run on this Mac, slowly, on the processor alone. We have not tried one on an Intel Mac. Until you have a local model working and tested, keep that material out of the assistant.",
+    "gpu_big": "Whether a good enough local model runs here depends on your graphics card. Until you have a local model working and tested, keep that material out of the assistant.",
+    "no_install": "Keep that material out of any assistant or chat service until you know where the approved route stores and processes your work."
+  },
+  "private_links": {
+    "ask": {
+      "label": "What to ask your instructor",
+      "url": "/beginning/choose/#chromebooks-tablets-and-managed-computers"
+    },
+    "check": {
+      "label": "Check where your requests are going",
+      "url": "/beginning/local-model/#check-where-your-requests-are-going"
+    },
+    "local": {
+      "label": "Connect a local model with Ollama",
+      "url": "/beginning/local-model/"
+    }
+  },
+  "rules": [
+    {
+      "id": "apple-8",
+      "computer": "mac-apple",
+      "memory": [
+        "8"
+      ],
+      "setup": "Use a cloud model, and follow the short way on a Mac.",
+      "why": "8 GB is too little memory to run a useful model on the Mac itself. OpenClaw needs little memory, so your Mac runs the assistant and the provider runs the model.",
+      "cost": "short",
+      "steps": "mac_short",
+      "walked": "walked_8",
+      "private": "too_small",
+      "private_link": "ask"
+    },
+    {
+      "id": "apple-16",
+      "computer": "mac-apple",
+      "memory": [
+        "16"
+      ],
+      "setup": "Use a cloud model for real work, and follow the short way on a Mac. Try a small local model only as an experiment.",
+      "why": "16 GB can load the small <code>gemma4:e2b</code>, a 4.6 GB download. It can answer questions, with no promise that it handles tools well. The cloud model does the work you depend on.",
+      "cost": "short_plus_local",
+      "steps": "mac_short",
+      "also": {
+        "label": "Later, for the experiment: get a local model answering",
+        "url": "/beginning/local-model/#part-1-get-one-local-model-answering"
+      },
+      "walked": "walked_other_size",
+      "private": "too_small",
+      "private_link": "ask"
+    },
+    {
+      "id": "apple-24",
+      "computer": "mac-apple",
+      "memory": [
+        "24"
+      ],
+      "setup": "Start with a cloud model on the short way on a Mac. A local model is worth trying next; begin with <code>gemma4:12b</code>.",
+      "why": "This much memory can hold a mid-sized local model beside your other programs. <code>gemma4:12b</code> is a 7.7 GB download, and a running model needs more memory than its download size.",
+      "cost": "short_plus_local",
+      "steps": "mac_short",
+      "also": {
+        "label": "Next, when you want to try it: connect a local model with Ollama",
+        "url": "/beginning/local-model/"
+      },
+      "walked": "walked_other_size",
+      "private": "local_first",
+      "private_steps": "mac_local",
+      "private_link": "check",
+      "private_setup": "Set up a local model first, beginning with <code>gemma4:12b</code>, and keep the material that must stay on your Mac with it. You can add a cloud model later for work that may leave."
+    },
+    {
+      "id": "apple-48",
+      "computer": "mac-apple",
+      "memory": [
+        "48"
+      ],
+      "setup": "Start with a cloud model on the short way on a Mac. A local model is worth trying next; begin with <code>gemma4:26b</code>.",
+      "why": "This much memory can hold the larger Gemma 4 models: <code>gemma4:26b</code> is a 16 GB download and <code>gemma4:31b</code> is 19 GB. A running model needs more memory than its download size.",
+      "cost": "short_plus_local",
+      "steps": "mac_short",
+      "also": {
+        "label": "Next, when you want to try it: connect a local model with Ollama",
+        "url": "/beginning/local-model/"
+      },
+      "walked": "walked_other_size",
+      "private": "local_first",
+      "private_steps": "mac_local",
+      "private_link": "check",
+      "private_setup": "Set up a local model first, beginning with <code>gemma4:26b</code>, and keep the material that must stay on your Mac with it. You can add a cloud model later for work that may leave."
+    },
+    {
+      "id": "apple-96",
+      "computer": "mac-apple",
+      "memory": [
+        "96"
+      ],
+      "setup": "A local model can be your everyday model; start with <code>gemma4:31b</code>. Keep a cloud model for the hardest work.",
+      "why": "With this much memory the largest Gemma 4 model, a 19 GB download, runs with room to spare. We run local models every day on a MacBook Pro with 128 GB and still send the hardest work to a cloud model.",
+      "cost": "local",
+      "steps": "mac_local",
+      "also": {
+        "label": "To add a cloud model: connect a cloud model",
+        "url": "/beginning/cloud-model/"
+      },
+      "walked": "in_use_128",
+      "private": "local_only",
+      "private_link": "check"
+    },
+    {
+      "id": "apple-unknown",
+      "computer": "mac-apple",
+      "memory": [
+        "unknown"
+      ],
+      "setup": "Find out how much memory your Mac has. Until you know, plan on a cloud model and the short way on a Mac, which works at any memory size.",
+      "why": "Memory decides whether a local model can run. It does not limit a cloud model.",
+      "cost": "short",
+      "steps": "mac_short",
+      "walked": "walked_unknown",
+      "private": "check_memory",
+      "private_link": "ask"
+    },
+    {
+      "id": "intel-small",
+      "computer": "mac-intel",
+      "memory": [
+        "8",
+        "16"
+      ],
+      "setup": "Use a cloud model, and install with the Intel Mac page.",
+      "why": "On an Intel Mac, Ollama runs a model on the processor only, so a local model answers slowly even when it fits in memory. The standard installer can also stop on an Intel Mac; the Intel page uses the one that avoids the problem.",
+      "cost": "cloud",
+      "steps": "intel_cloud",
+      "walked": "docs",
+      "private": "too_small",
+      "private_link": "ask"
+    },
+    {
+      "id": "intel-large",
+      "computer": "mac-intel",
+      "memory": [
+        "24",
+        "48",
+        "96"
+      ],
+      "setup": "Use a cloud model, whatever the memory, and install with the Intel Mac page.",
+      "why": "On an Intel Mac, Ollama runs a model on the processor only, so a local model answers slowly even when it fits in memory. The standard installer can also stop on an Intel Mac; the Intel page uses the one that avoids the problem.",
+      "cost": "cloud",
+      "steps": "intel_cloud",
+      "walked": "docs",
+      "private": "intel_big",
+      "private_link": "local"
+    },
+    {
+      "id": "intel-unknown",
+      "computer": "mac-intel",
+      "memory": [
+        "unknown"
+      ],
+      "setup": "Use a cloud model, and install with the Intel Mac page. On an Intel Mac the answer is the same whatever the memory.",
+      "why": "On an Intel Mac, Ollama runs a model on the processor only, so a local model answers slowly even when it fits in memory. The standard installer can also stop on an Intel Mac; the Intel page uses the one that avoids the problem.",
+      "cost": "cloud",
+      "steps": "intel_cloud",
+      "walked": "docs",
+      "private": "check_memory",
+      "private_link": "ask"
+    },
+    {
+      "id": "windows-8",
+      "computer": "windows",
+      "memory": [
+        "8"
+      ],
+      "setup": "Use a cloud model, and install with the Windows page.",
+      "why": "8 GB is too little memory to run a useful model on the computer itself. OpenClaw needs little memory, so your computer runs the assistant and the provider runs the model.",
+      "cost": "cloud",
+      "steps": "windows_cloud",
+      "walked": "docs",
+      "private": "too_small",
+      "private_link": "ask"
+    },
+    {
+      "id": "windows-16",
+      "computer": "windows",
+      "memory": [
+        "16"
+      ],
+      "setup": "Use a cloud model for real work, and install with the Windows page. Try a small local model only as an experiment.",
+      "why": "16 GB can load the small <code>gemma4:e2b</code>, a 4.6 GB download, with no promise that it handles tools well. On Windows the graphics card also decides how fast a local model answers.",
+      "cost": "cloud",
+      "steps": "windows_cloud",
+      "also": {
+        "label": "Later, for the experiment: get a local model answering",
+        "url": "/beginning/local-model/#part-1-get-one-local-model-answering"
+      },
+      "walked": "docs",
+      "private": "too_small",
+      "private_link": "ask"
+    },
+    {
+      "id": "windows-large",
+      "computer": "windows",
+      "memory": [
+        "24",
+        "48",
+        "96"
+      ],
+      "setup": "Start with a cloud model, and install with the Windows page. Whether a local model is worth adding depends on your graphics card.",
+      "why": "On Windows, memory alone does not decide whether a local model runs well; the graphics card does. A cloud model works on any of these computers, so start there and look at the local page afterwards.",
+      "cost": "cloud",
+      "steps": "windows_cloud",
+      "also": {
+        "label": "Afterwards: connect a local model with Ollama",
+        "url": "/beginning/local-model/"
+      },
+      "walked": "docs",
+      "private": "gpu_big",
+      "private_link": "local"
+    },
+    {
+      "id": "windows-unknown",
+      "computer": "windows",
+      "memory": [
+        "unknown"
+      ],
+      "setup": "Find out how much memory your computer has. Until you know, plan on a cloud model, and install with the Windows page.",
+      "why": "Memory and the graphics card decide whether a local model can run. Neither limits a cloud model.",
+      "cost": "cloud",
+      "steps": "windows_cloud",
+      "walked": "docs",
+      "private": "check_memory",
+      "private_link": "ask"
+    },
+    {
+      "id": "linux-8",
+      "computer": "linux",
+      "memory": [
+        "8"
+      ],
+      "setup": "Use a cloud model, and install with the Linux notes on the Mac page.",
+      "why": "8 GB is too little memory to run a useful model on the computer itself. OpenClaw needs little memory, so your computer runs the assistant and the provider runs the model.",
+      "cost": "cloud",
+      "steps": "linux_cloud",
+      "walked": "docs",
+      "private": "too_small",
+      "private_link": "ask"
+    },
+    {
+      "id": "linux-16",
+      "computer": "linux",
+      "memory": [
+        "16"
+      ],
+      "setup": "Use a cloud model for real work, and install with the Linux notes on the Mac page. Try a small local model only as an experiment.",
+      "why": "16 GB can load the small <code>gemma4:e2b</code>, a 4.6 GB download, with no promise that it handles tools well. On Linux the graphics card also decides how fast a local model answers.",
+      "cost": "cloud",
+      "steps": "linux_cloud",
+      "also": {
+        "label": "Later, for the experiment: get a local model answering",
+        "url": "/beginning/local-model/#part-1-get-one-local-model-answering"
+      },
+      "walked": "docs",
+      "private": "too_small",
+      "private_link": "ask"
+    },
+    {
+      "id": "linux-large",
+      "computer": "linux",
+      "memory": [
+        "24",
+        "48",
+        "96"
+      ],
+      "setup": "Start with a cloud model, and install with the Linux notes on the Mac page. Whether a local model is worth adding depends on your graphics card.",
+      "why": "On Linux, memory alone does not decide whether a local model runs well; the graphics card does. A cloud model works on any of these computers, so start there and look at the local page afterwards.",
+      "cost": "cloud",
+      "steps": "linux_cloud",
+      "also": {
+        "label": "Afterwards: connect a local model with Ollama",
+        "url": "/beginning/local-model/"
+      },
+      "walked": "docs",
+      "private": "gpu_big",
+      "private_link": "local"
+    },
+    {
+      "id": "linux-unknown",
+      "computer": "linux",
+      "memory": [
+        "unknown"
+      ],
+      "setup": "Find out how much memory your computer has. Until you know, plan on a cloud model, and install with the Linux notes on the Mac page.",
+      "why": "Memory and the graphics card decide whether a local model can run. Neither limits a cloud model.",
+      "cost": "cloud",
+      "steps": "linux_cloud",
+      "walked": "docs",
+      "private": "check_memory",
+      "private_link": "ask"
+    },
+    {
+      "id": "no-install",
+      "computer": "none",
+      "memory": [
+        "8",
+        "16",
+        "24",
+        "48",
+        "96",
+        "unknown"
+      ],
+      "setup": "Do not install anything on this computer. Ask your instructor which route is open to you: a lab computer, an approved remote environment, or a permitted cloud service.",
+      "why": "OpenClaw has to be installed, and this computer either blocks that or cannot run it. Until you have an answer, the AI tools that run in a web browser are the ones you can use.",
+      "cost": "none",
+      "steps": "no_install",
+      "walked": "advice",
+      "private": "no_install",
+      "private_link": "ask"
+    }
+  ]
+}
