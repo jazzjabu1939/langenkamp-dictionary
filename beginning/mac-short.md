@@ -92,9 +92,9 @@ curl -fsSL --proto '=https' --tlsv1.2 https://openclaw.ai/install-cli.sh | bash 
 ```
 {: .wrap-command}
 
-<style>.wrap-command pre, .wrap-command code { white-space: pre-wrap; overflow-wrap: anywhere; }</style>
+<style>.main-content .wrap-command pre, .main-content .wrap-command pre > code { white-space: pre-wrap; overflow-wrap: anywhere; }</style>
 
-It is one line, shown here on two. Copy all of it.
+It is one long line, though the page may show it on two. Copy all of it.
 
 **8. Tell Terminal where to find it.** *Walked.* Paste this line and press Return. Then close Terminal and open a new Terminal window.
 
