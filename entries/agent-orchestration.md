@@ -6,7 +6,7 @@ permalink: /entries/agent-orchestration/
 date: 2026-12-22
 seeded: 2026-10-12
 first_published: 2026-12-22
-last_revised: 2026-12-22
+last_revised: 2026-12-28
 summary: "The coordination of several agents, tools, and steps toward one larger task: dividing the work, ordering it, passing results along, and checking the whole."
 published: true
 ---
@@ -23,7 +23,7 @@ Orchestration can itself be reassigned. In December 2026 the streamer xQc, movin
 
 ## See also
 
-[Sub-agent](/entries/sub-agent/) · [Swarm](/entries/swarm/) · [Agent Collective](/entries/agent-collective/) · [Routing Logic](/entries/routing-logic/) · [Work Handoff / Open Engine](/entries/work-handoff-open-engine/) · [We Can Be Friends!](/entries/we-can-be-friends/) · [Verification](/entries/verification/)
+[Sub-agent](/entries/sub-agent/) · [Swarm](/entries/swarm/) · [Agent Collective](/entries/agent-collective/) · [Routing Logic](/entries/routing-logic/) · [Work Handoff / Open Engine](/entries/work-handoff-open-engine/) · [We Can Be Friends!](/entries/we-can-be-friends/) · [Verification](/entries/verification/) · [AI-Native Architecture](/entries/ai-native-architecture/) · [Intelligent Workflow](/entries/intelligent-workflow/)
 
 ## Sources
 

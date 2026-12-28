@@ -71,4 +71,4 @@ The phrase that belongs near this entry is: **by agents, for agents, with people
 
 ## Related entries
 
-*Human in the Loop*, *Human Judgment Layer*, *Commercial Legibility*, *JSON*, *MCP*, *Provenance*, *AI Produced Artifact*, *Cheng*, *Sincerity as Architecture*.
+*Human in the Loop*, *Human Judgment Layer*, *Commercial Legibility*, *JSON*, *MCP*, *Provenance*, *AI Produced Artifact*, *Cheng*, *Sincerity as Architecture*, *[Agent-Native Web](/entries/agent-native-web/)*, *[AI-Native Architecture](/entries/ai-native-architecture/)*.

@@ -6,7 +6,7 @@ permalink: /entries/swarm/
 date: 2026-12-22
 seeded: 2026-12-15
 first_published: 2026-12-22
-last_revised: 2026-12-22
+last_revised: 2026-12-28
 summary: "Many sub-agents set to work on one job at the same time. It can buy speed with tokens and does nothing for an unclear goal."
 published: true
 ---
@@ -25,7 +25,7 @@ The Dictionary uses *swarm* for a burst of parallel work on one job. A group of 
 
 ## See also
 
-[Sub-agent](/entries/sub-agent/) · [Agent Orchestration](/entries/agent-orchestration/) · [Agent Collective](/entries/agent-collective/) · [Token Burn](/entries/token-burn/) · [Routing Logic](/entries/routing-logic/)
+[Sub-agent](/entries/sub-agent/) · [Agent Orchestration](/entries/agent-orchestration/) · [Agent Collective](/entries/agent-collective/) · [Token Burn](/entries/token-burn/) · [Routing Logic](/entries/routing-logic/) · [AI-Native Architecture](/entries/ai-native-architecture/) · [Long-Horizon Agent](/entries/long-horizon-agent/)
 
 ## Sources
 

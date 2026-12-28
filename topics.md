@@ -81,7 +81,7 @@ The pieces that make a running agent.
 - [MCP (Model Context Protocol)](entries/mcp.md) — a standard way for agents to reach tools, data, and external services.
 - [RAG (Retrieval-Augmented Generation)](entries/rag.md) — retrieval of relevant outside material into the model's working context.
 - [Agent Memory](entries/agent-memory.md) — persistent facts, decisions, unfinished work, and lessons carried across sessions.
-- [Memory Palace](entries/memory-palace.md) — an imagined building with a fixed place for each thing to be remembered, after Matteo Ricci; also our name for the memory system we keep for our agents.
+- [Memory Palace](entries/memory-palace.md) — an imagined building with a fixed place for each thing to be remembered, after Matteo Ricci (利瑪竇, 利玛窦); also our name for the memory system we keep for our agents.
 - [Data Freshness](entries/data-freshness.md) — how old a piece of information is at the moment a decision is made on it.
 - [Context Engineering](entries/context-engineering.md) — designing what a model is given to work with at each step: instructions, documents, examples, tools, memory, and earlier results.
 - [Context Management](entries/context-management.md) — the running work, during a task, of deciding what stays in the context window, what is summarised, what is stored outside it, and what is dropped.

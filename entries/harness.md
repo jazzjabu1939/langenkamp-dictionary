@@ -6,7 +6,7 @@ permalink: /entries/harness/
 date: 2026-06-30
 summary: "The surrounding runtime, tools, permissions, memory, approval gates, logs, prompts, and operating rules that determine what an AI model can perceive, do, remember, refuse, and recover from."
 published: true
-last_revised: 2026-09-06
+last_revised: 2026-12-28
 ---
 
 A **harness** is the surrounding system that turns an AI model into a working agent: the runtime, tools, permissions, memory, prompts, approval gates, logs, schedules, recovery paths, and operating rules that determine what the model can perceive, do, remember, refuse, and repair.
@@ -44,4 +44,4 @@ The harness is therefore where AI governance becomes practical. "Be careful" is 
 
 ## See also
 
-[OpenClaw](/entries/openclaw/) · [Agent](/entries/agent/) · *Agentic Loop* (draft) · *Model–Harness Fit* (draft) · *Verification* (draft) · [Covert Channel](/entries/covert-channel/) · [Tool](/entries/tool/) · [Approval Gating](/entries/approval-gating/) · [Gateway](/entries/gateway/) · [Grep Architecture](/entries/grep-architecture/) · [Agent Town Experiment](/entries/agent-town-experiment/) · [Trust Layer](/entries/trust-layer/)
+[OpenClaw](/entries/openclaw/) · [Agent](/entries/agent/) · *Agentic Loop* (draft) · *Model–Harness Fit* (draft) · *Verification* (draft) · [Covert Channel](/entries/covert-channel/) · [Tool](/entries/tool/) · [Approval Gating](/entries/approval-gating/) · [Gateway](/entries/gateway/) · [Grep Architecture](/entries/grep-architecture/) · [Agent Town Experiment](/entries/agent-town-experiment/) · [Trust Layer](/entries/trust-layer/) · [Long-Horizon Agent](/entries/long-horizon-agent/) · [Guardrails](/entries/guardrails/) · [Memory Palace](/entries/memory-palace/)

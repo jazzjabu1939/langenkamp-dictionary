@@ -94,4 +94,4 @@ The two are not mutually exclusive. Many production systems use **both**: fine-t
 
 ---
 
-*[RAG](/entries/rag/)* · *[Embedding](/entries/embedding/)*
+*[RAG](/entries/rag/)* · *[Embedding](/entries/embedding/)* · *[Continual Learning](/entries/continual-learning/)* · *[Catastrophic Forgetting](/entries/catastrophic-forgetting/)* · *[Foundation Model](/entries/foundation-model/)*

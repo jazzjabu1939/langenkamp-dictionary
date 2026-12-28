@@ -4,7 +4,7 @@ kind: reference
 title: "MCP (Model Context Protocol)"
 permalink: /entries/mcp/
 date: 2026-05-12
-last_revised: 2026-09-06
+last_revised: 2026-12-28
 summary: "An open protocol for connecting AI applications to tools, data sources, and reusable prompts."
 published: true
 ---
@@ -58,3 +58,4 @@ MCP is a current example of an old strategic pattern. EDI in supply chains, FIX 
 - *[Gateway](/entries/gateway/)*
 - *[RAG (Retrieval-Augmented Generation)](/entries/rag/)*
 - *[Agent Memory](/entries/agent-memory/)*
+- *[Agent-Native Web](/entries/agent-native-web/)*

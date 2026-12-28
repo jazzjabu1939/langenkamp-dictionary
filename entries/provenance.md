@@ -4,7 +4,7 @@ kind: glossary
 title: "Provenance"
 permalink: /entries/provenance/
 date: 2026-05-16
-last_revised: 2026-09-06
+last_revised: 2026-12-28
 summary: "The evidence trail showing where an output, claim, file, memory, or decision came from and how it changed."
 draft: false
 published: true
@@ -27,3 +27,4 @@ Provenance does **not** prove truth. A perfectly traceable claim can still come 
 - *[AI Writing](/entries/ai-writing/)*
 - *[RAG](/entries/rag/)*
 - *[Hallucination](/entries/hallucination/)*
+- *[AI Agent Identity and Certification](/entries/ai-agent-identity-and-certification/)*
