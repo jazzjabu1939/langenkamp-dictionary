@@ -3,9 +3,10 @@ layout: default
 kind: glossary
 title: "Biological Hallucination / Machine Hallucination"
 permalink: /entries/biological-hallucination-machine-hallucination/
+summary: "One word with two meanings: in clinical use, a perception-like experience with no external stimulus; in AI, generated content that is false or unsupported by its source."
 date: 2026-09-13
 seeded: 2026-05-23
-last_revised: 2026-09-13
+last_revised: 2026-12-28
 first_published: 2026-09-13
 draft: false
 published: true

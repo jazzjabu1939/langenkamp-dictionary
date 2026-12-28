@@ -3,9 +3,10 @@ layout: default
 kind: glossary
 title: "Human-Agent Care Horizon"
 permalink: /entries/human-agent-care-horizon/
+summary: "The Dictionary's term for the possibility that people and AI agents, working together, can expand the practical support available to those living with cognitive difficulties and to the people who care for them. An ambition, not a treatment claim."
 date: 2026-09-13
 seeded: 2026-05-23
-last_revised: 2026-09-13
+last_revised: 2026-12-28
 first_published: 2026-09-13
 draft: false
 published: true

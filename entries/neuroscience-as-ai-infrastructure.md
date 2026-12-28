@@ -3,9 +3,10 @@ layout: default
 kind: glossary
 title: "Neuroscience as AI Infrastructure"
 permalink: /entries/neuroscience-as-ai-infrastructure/
+summary: "The proposition that shared tools for measuring, mapping, and modelling brains can become foundations for AI research as well as for understanding biological intelligence. A Dictionary framing, not an established discipline."
 date: 2026-09-13
 seeded: 2026-05-23
-last_revised: 2026-09-13
+last_revised: 2026-12-28
 first_published: 2026-09-13
 draft: false
 published: true
