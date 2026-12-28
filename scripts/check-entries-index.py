@@ -145,6 +145,9 @@ def main() -> int:
     # 1. entries.json against the entry files
     try:
         index = json.loads(src.read("/entries.json"))
+    except OSError as e:  # the live site, before the index is published, or no connection
+        print(f"could not read entries.json from {args.url or args.site}: {e}", file=sys.stderr)
+        return 2
     except ValueError as e:
         print(f"entries.json is not valid JSON: {e}", file=sys.stderr)
         return 1
