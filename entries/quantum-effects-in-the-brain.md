@@ -3,7 +3,7 @@ layout: default
 kind: reference
 title: "Quantum Effects in the Brain"
 permalink: /entries/quantum-effects-in-the-brain/
-date: 2026-05-09
+date: 2026-06-22
 summary: "A family of hypotheses proposing that functionally important quantum processes help produce consciousness; Orch OR is the best-known and remains unconfirmed."
 published: true
 seeded: 2026-05-09
