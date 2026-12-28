@@ -221,7 +221,7 @@
     "advice": "This is advice with nothing to install, so there was nothing for us to walk."
   },
   "private_label": "I plan to work with restricted records, such as other students’ grades (FERPA) or patient records (HIPAA).",
-  "private_help": "This means records covered by a law, a school or workplace rule, or a confidentiality agreement. Your own essays and public sources do not count. If you are unsure, tick the box and check before you share anything. A cloud service receives what you or the assistant send it, so follow your course rules and share only material you are allowed to share.",
+  "private_help": "This means records covered by a law, a school or workplace rule, or a confidentiality agreement. Your own essays and public sources do not by themselves need this box. Tick it if the material includes restricted information or is covered by one of those rules. If you are unsure, tick the box and check before you share anything. A cloud service receives what you or the assistant send it, so follow your course rules and share only material you are allowed to share.",
   "private_heading": "Check the approved route before using those records.",
   "private_common": "Ask your school or employer which tools and accounts are approved for these records. An approved cloud service may be allowed; this personal setup is not automatically approved. Until you know, practise with invented material only.",
   "private_meantime": "In the meantime:",

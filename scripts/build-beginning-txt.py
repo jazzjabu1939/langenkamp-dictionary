@@ -103,6 +103,9 @@ def page_text(rel: str) -> str:
                   body, flags=re.M)
     body = re.sub(r"^\{% include setup-chooser\.html %\}\s*$", lambda m: chooser_text(), body, flags=re.M)
     body = re.sub(r'<a id="[^"]*"></a>', "", body)
+    # Presentation-only lines (a kramdown class and its style rule) have no place in plain text.
+    body = re.sub(r"^\{: \.[\w-]+\}\s*$\n?", "", body, flags=re.M)
+    body = re.sub(r"^<style>.*?</style>\s*$\n?", "", body, flags=re.M)
     body = re.sub(r"^\*Part of \[On Beginning\].*\*\s*$\n?", "", body, flags=re.M)
     # Site-relative links become absolute so an assistant can follow them.
     body = re.sub(r"\]\(/", f"]({SITE}/", body)
