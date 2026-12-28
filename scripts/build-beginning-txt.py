@@ -79,8 +79,10 @@ def chooser_text() -> str:
         lines.append(f"  Steps, in order: {steps}")
         if r.get("also"):
             lines.append(f"  Also: [{r['also']['label']}]({r['also']['url']})")
-        note = strip_tags(r.get("private_setup", "")) + " " + data["private_notes"][r["private"]]
-        lines.append(f"  If you handle records you are required to protect: {note.strip()}")
+        note = data["private_heading"] + " " + data["private_common"] + " " + data["private_notes"][r["private"]]
+        if r.get("private_setup"):
+            note += " " + data["private_meantime"] + " " + strip_tags(r["private_setup"])
+        lines.append(f"  If you plan to work with restricted records: {note.strip()}")
         if r.get("private_cost"):
             lines.append(f"  Cost in that case: {data['costs'][r['private_cost']]}")
         if r.get("private_steps"):

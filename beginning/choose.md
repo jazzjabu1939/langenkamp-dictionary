@@ -13,11 +13,11 @@ description: "Pick your computer and its memory to get a recommended setup, then
 
 ## Start with your computer
 
-Choose your computer and its memory. Tick the box only if you will give the assistant records you are required to protect, such as student records or patient information. The card then gives a recommended setup, the reason, what it costs, the pages to follow in order, and whether we have walked that path ourselves.
+Choose your computer and its memory. Tick the box if you plan to work with restricted records, such as other students' grades or patient records. The card then gives a recommended setup, the reason, what it costs, the pages to follow in order, and whether we have walked that path ourselves.
 
 {% include setup-chooser.html %}
 
-The recommendations are deliberately cautious. Where we have not tried a path on a kind of computer, the card says so. The sections below give the reasoning.
+The recommendations are deliberately cautious. Where we have not tried a path on a kind of computer, the card says so. The box is about records under a rule. If you would simply like your own material to stay on your computer, you can still set up a local model. The sections below give the reasoning.
 
 **Last checked:** model names and download sizes were read from Ollama's [Gemma 4 page](https://ollama.com/library/gemma4) on December 27, 2026.
 

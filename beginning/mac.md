@@ -21,7 +21,7 @@ description: "Install OpenClaw on a Mac mini, MacBook, iMac or Mac Studio with a
 
 - **Decide on cloud or local.** If you haven't yet, see [Choose your setup](/beginning/choose/).
 - **Local model users:** first finish [Part 1 of Connect a local model](/beginning/local-model/#part-1-get-one-local-model-answering), so Ollama is installed and your model has answered once. Then come straight back here. OpenClaw's setup finds models that Ollama has loaded in the last few minutes.
-- **Think about which account to install in.** The assistant can read and change files in the account it runs in. In a separate standard account, as on [the short page](/beginning/mac-short/#part-2-a-separate-account-for-the-assistant), it starts with none of your own files, and macOS keeps your account's private files from it.
+- **Think about which account to install in.** The assistant can read and change files in the account it runs in. In a separate standard account, as on [the short page](/beginning/mac-short/#part-2-a-separate-account-for-the-assistant), it starts with none of your own files, and macOS keeps your account's private files from it, subject to macOS permissions and any access you grant. Shared folders, external disks and anything you sign in to inside that account are still within its reach.
 - **On a Mac mini:** the steps are the same as on any other Mac. Do your first week with a display and keyboard attached. Running it unattended can come later.
 
 ## Install

@@ -21,7 +21,9 @@
   .setup-chooser .sc-result p { margin: 0 0 0.6rem; }
   .setup-chooser .sc-result ol { margin: 0 0 0.6rem; }
   .setup-chooser .sc-setup { font-size: 1.08rem; font-weight: 600; }
-  .setup-chooser .sc-private { background: #f5efea; border-radius: 4px; padding: 0.55rem 0.75rem; }
+  .setup-chooser .sc-private { background: #f5efea; border-radius: 4px; padding: 0.55rem 0.75rem; margin: 0 0 0.7rem; }
+  .setup-chooser .sc-private p:last-child { margin-bottom: 0; }
+  .setup-chooser .sc-result .sc-meantime { margin-bottom: 0.2rem; }
   .setup-chooser .sc-walked { font-size: 0.95rem; }
   .setup-chooser .sc-note { font-size: 0.9rem; color: #5a544e; margin: 0.8rem 0 0; }
   .setup-chooser .sc-check-help { grid-column: 1 / -1; margin: -0.4rem 0 0 1.85rem; }
@@ -54,9 +56,9 @@
     </div>
     <div class="sc-check">
       <input type="checkbox" id="sc-private" name="private" autocomplete="off" aria-describedby="sc-private-help">
-      <label for="sc-private">I will give it records I am required to protect, such as student records (FERPA) or patient information (HIPAA).</label>
+      <label for="sc-private">{{ sc.private_label }}</label>
     </div>
-    <p class="sc-note sc-check-help" id="sc-private-help">Most people leave this unticked. A cloud model receives whatever you send it, and for your own coursework, your own writing and public material that is fine. Tick the box only if a law, your employer or an agreement limits where the material may go.</p>
+    <p class="sc-note sc-check-help" id="sc-private-help">{{ sc.private_help }}</p>
   </div>
   <p class="sc-note" id="sc-hint">Not sure? On a Mac, <strong>Apple menu → About This Mac</strong> shows both the chip and the memory. If your memory falls between two choices, pick the lower one.</p>
   <div class="sc-result" id="sc-result" role="region" aria-live="polite" aria-atomic="true" aria-label="Recommended setup">
@@ -80,7 +82,7 @@
       <th scope="col">Memory</th>
       <th scope="col">Recommended setup, why, and what it costs</th>
       <th scope="col">Steps, in order</th>
-      <th scope="col">If you handle records you are required to protect</th>
+      <th scope="col">If you plan to work with restricted records</th>
       <th scope="col">Have we walked it?</th>
     </tr>
   </thead>
@@ -92,7 +94,7 @@
       <td>{% for mid in r.memory %}{% assign mem = sc.memory | where: "id", mid | first %}{{ mem.label }}{% unless forloop.last %}; {% endunless %}{% endfor %}</td>
       <td><p><strong>{{ r.setup }}</strong></p><p>{{ r.why }}</p><p>{{ sc.costs[r.cost] }}</p></td>
       <td><ol>{% for s in sc.step_sets[r.steps] %}<li><a href="{{ s.url }}">{{ s.label }}</a></li>{% endfor %}</ol>{% if r.also %}<p><a href="{{ r.also.url }}">{{ r.also.label }}</a></p>{% endif %}</td>
-      <td>{% if r.private_setup %}<p><strong>{{ r.private_setup }}</strong></p>{% endif %}<p>{{ sc.private_notes[r.private] }}</p>{% if r.private_cost %}<p>Cost in that case: {{ sc.costs[r.private_cost] }}</p>{% endif %}{% if r.private_steps %}<p>Steps for that case:</p><ol>{% for s in sc.step_sets[r.private_steps] %}<li><a href="{{ s.url }}">{{ s.label }}</a></li>{% endfor %}</ol>{% endif %}{% if r.private_link %}{% assign pl = sc.private_links[r.private_link] %}<p><a href="{{ pl.url }}">{{ pl.label }}</a></p>{% endif %}</td>
+      <td><p><strong>{{ sc.private_heading }}</strong> {{ sc.private_common }}</p><p>{{ sc.private_notes[r.private] }}</p>{% if r.private_setup %}<p>{{ sc.private_meantime }} {{ r.private_setup }}</p>{% endif %}{% if r.private_cost %}<p>Cost in that case: {{ sc.costs[r.private_cost] }}</p>{% endif %}{% if r.private_steps %}<p>Steps for that case:</p><ol>{% for s in sc.step_sets[r.private_steps] %}<li><a href="{{ s.url }}">{{ s.label }}</a></li>{% endfor %}</ol>{% endif %}{% if r.private_link %}{% assign pl = sc.private_links[r.private_link] %}<p><a href="{{ pl.url }}">{{ pl.label }}</a></p>{% endif %}</td>
       <td>{{ sc.walked[r.walked] }}</td>
     </tr>
     {%- endfor %}
@@ -125,6 +127,9 @@
       also: (isPrivate && rule.private_steps) ? null : (rule.also || null),
       walked: data.walked[rule.walked],
       privateNote: isPrivate ? data.private_notes[rule.private] : null,
+      privateHeading: isPrivate ? data.private_heading : null,
+      privateCommon: isPrivate ? data.private_common : null,
+      meantime: isPrivate ? data.private_meantime : null,
       privateLink: (isPrivate && rule.private_link) ? data.private_links[rule.private_link] : null,
       showMemoryHelp: memory === "unknown" && computer !== "none"
     };
@@ -153,10 +158,11 @@
       return;
     }
     var html = "<h3>Recommended setup</h3>";
-    html += '<p class="sc-setup">' + rec.setup + "</p>";
     if (rec.privateNote) {
-      html += '<p class="sc-private"><strong>Records you are required to protect:</strong> ' + rec.privateNote + (rec.privateLink ? " " + link(rec.privateLink) + "." : "") + "</p>";
+      html += '<div class="sc-private"><p><strong>' + rec.privateHeading + "</strong> " + rec.privateCommon + "</p><p>" + rec.privateNote + (rec.privateLink ? " " + link(rec.privateLink) + "." : "") + "</p></div>";
+      html += '<p class="sc-meantime"><strong>' + rec.meantime + "</strong></p>";
     }
+    html += '<p class="sc-setup">' + rec.setup + "</p>";
     html += "<p><strong>Why:</strong> " + rec.why + "</p>";
     html += "<p><strong>What it costs:</strong> " + rec.cost + "</p>";
     html += "<p><strong>Steps, in order:</strong></p><ol>";

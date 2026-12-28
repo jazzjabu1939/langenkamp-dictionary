@@ -90,6 +90,11 @@ Click Install, then Agree, and wait for it to finish. If it says the tools are a
 ```bash
 curl -fsSL --proto '=https' --tlsv1.2 https://openclaw.ai/install-cli.sh | bash -s -- --no-onboard
 ```
+{: .wrap-command}
+
+<style>.wrap-command pre, .wrap-command code { white-space: pre-wrap; overflow-wrap: anywhere; }</style>
+
+It is one line, shown here on two. Copy all of it.
 
 **8. Tell Terminal where to find it.** *Walked.* Paste this line and press Return. Then close Terminal and open a new Terminal window.
 

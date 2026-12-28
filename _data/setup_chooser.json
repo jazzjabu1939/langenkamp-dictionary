@@ -220,14 +220,19 @@
     "docs": "From the documentation; we have not walked it on this kind of computer.",
     "advice": "This is advice with nothing to install, so there was nothing for us to walk."
   },
+  "private_label": "I plan to work with restricted records, such as other students’ grades (FERPA) or patient records (HIPAA).",
+  "private_help": "This means records covered by a law, a school or workplace rule, or a confidentiality agreement. Your own essays and public sources do not count. If you are unsure, tick the box and check before you share anything. A cloud service receives what you or the assistant send it, so follow your course rules and share only material you are allowed to share.",
+  "private_heading": "Check the approved route before using those records.",
+  "private_common": "Ask your school or employer which tools and accounts are approved for these records. An approved cloud service may be allowed; this personal setup is not automatically approved. Until you know, practise with invented material only.",
+  "private_meantime": "In the meantime:",
   "private_notes": {
-    "too_small": "A model good enough for an assistant will not run on this computer, so that material should stay out of the assistant. Everything you send a cloud model goes to its provider.",
-    "check_memory": "Check your memory before you decide. With 16 GB or less, a model good enough for an assistant will not run on this computer, and that material should stay out of the assistant.",
-    "local_first": "Set up the local model first and use only it for that material, with no cloud fallback, and with web search and memory embeddings left off. Check where your requests go before you trust it. We have not tested how well a local model of this size does an assistant's work.",
-    "local_only": "Use the local model for that material, with no cloud fallback, and with web search and memory embeddings left off. Check where your requests go before you trust it.",
-    "intel_big": "A local model may run on this Mac, slowly, on the processor alone. We have not tried one on an Intel Mac. Until you have a local model working and tested, keep that material out of the assistant.",
-    "gpu_big": "Whether a good enough local model runs here depends on your graphics card. Until you have a local model working and tested, keep that material out of the assistant.",
-    "no_install": "Keep that material out of any assistant or chat service until you know where the approved route stores and processes your work."
+    "too_small": "For ordinary practice this guide recommends a cloud model on this computer. We have not tested a local assistant that would suit this hardware.",
+    "check_memory": "Find your computer's memory before you choose a local model.",
+    "local_first": "A local model keeps the model's processing on this computer, but tools, cloud fallbacks and connected services can still send material elsewhere. Have the whole setup checked before you use restricted records. We have not tested how well a local model of this size does an assistant's work.",
+    "local_only": "A local model keeps the model's processing on this computer, but tools, cloud fallbacks and connected services can still send material elsewhere. Have the whole setup checked before you use restricted records.",
+    "intel_big": "A local model may run on this Mac, slowly, on the processor alone. We have not tried one on an Intel Mac. A local model keeps the model's processing on this computer, but tools, cloud fallbacks and connected services can still send material elsewhere. Have the whole setup checked before you use restricted records.",
+    "gpu_big": "Whether a good enough local model runs here depends on your graphics card. A local model keeps the model's processing on this computer, but tools, cloud fallbacks and connected services can still send material elsewhere. Have the whole setup checked before you use restricted records.",
+    "no_install": "Do not upload restricted records to a personal chat account while you wait for an answer."
   },
   "private_links": {
     "ask": {
@@ -294,7 +299,7 @@
       "private": "local_first",
       "private_steps": "mac_local",
       "private_link": "check",
-      "private_setup": "Set up a local model first, beginning with <code>gemma4:12b</code>, and keep the material that must stay on your Mac with it. You can add a cloud model later for work that may leave.",
+      "private_setup": "You can try a local model on this Mac with invented material while you check the approved route for restricted records. Begin with <code>gemma4:12b</code>.",
       "private_cost": "local"
     },
     {
@@ -315,7 +320,7 @@
       "private": "local_first",
       "private_steps": "mac_local",
       "private_link": "check",
-      "private_setup": "Set up a local model first, beginning with <code>gemma4:26b</code>, and keep the material that must stay on your Mac with it. You can add a cloud model later for work that may leave.",
+      "private_setup": "You can try a local model on this Mac with invented material while you check the approved route for restricted records. Begin with <code>gemma4:26b</code>.",
       "private_cost": "local"
     },
     {
@@ -325,7 +330,7 @@
         "96"
       ],
       "setup": "A local model can be your everyday model; start with <code>gemma4:31b</code>. Keep a cloud model for the hardest work.",
-      "why": "With this much memory the largest Gemma 4 model, a download of 19 to 20 GB, fits with memory left over for a long conversation. We run one on a MacBook Pro with 128 GB and still send the hardest work to a cloud model.",
+      "why": "This much memory makes the largest Gemma 4 model, a download of 19 to 20 GB, worth testing as an everyday model. Whether it fits depends on the model's format, the length of the conversation and your other programs. We run one on a MacBook Pro with 128 GB and still send the hardest work to a cloud model.",
       "cost": "local",
       "steps": "mac_local",
       "also": {
