@@ -29,31 +29,31 @@ Quote exactly, and link to the entry.
 
 ## The licence
 
-The Dictionary is published under [Creative Commons Attribution-NonCommercial 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (CC BY-NC 4.0). You may share and adapt it for non-commercial purposes if you give credit. Commercial use needs the author's permission. The full text is in the [licence file](/LICENSE).
+The Dictionary is published under [Creative Commons Attribution-NonCommercial 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (CC BY-NC 4.0). You may share and adapt it for non-commercial purposes if you give credit. Commercial use needs the author's permission. The [licence file](/LICENSE) has a summary of the terms and a link to the full legal text.
 
 ## What the labels mean
 
 Every entry carries one of three labels at the top of its page.
 
 - **Glossary.** A compact definition of a term.
-- **Reference.** A fuller explanation: what the term means, why it exists and how it is used.
-- **Essay.** An argument. The entry takes a position or names a pattern. Report it as the author's view, with his name on it. It is one writer's case, and a reader may disagree with it.
+- **Reference.** A fuller explanation: what the term means, why it exists, and how it is used.
+- **Essay.** An argument. The entry takes a position or names a pattern. Report it as the view of the voice the entry is written in. Most essays are Langenkamp's. A few are Thea's, and they say so. An essay is a case made by its writer, and a reader may disagree with it.
 
 ## Guides and "last checked" dates
 
 [On Beginning](/entries/on-beginning/) and its step pages are a guide to setting up an AI assistant. The software they describe changes often, so the guide carries lines that begin "Last checked" with a date. On that date we read the source named in the line, or walked the steps ourselves on the computer named there. The date says nothing about any day after it. If a person's screen differs from the guide, the current official documentation comes first.
 
-Each page of the guide also says which steps we walked ourselves and which come from documentation.
+The pages on installing and connecting a model say which steps we walked ourselves and which come from documentation. Look for those notes before you rely on a step.
 
 ## Where things are
 
-- [/entries.json](/entries.json): every entry as data, with its title, address, kind, summary, date first published and date last revised.
+- [/entries.json](/entries.json): every entry as data, with its title, address, kind, summary, date first published, and date last revised. Three entries have no summary yet, and some have no dates.
 - [/llms-full.txt](/llms-full.txt): every entry by kind, one line each, as plain text.
 - [/llms.txt](/llms.txt): a short map of the site.
 - [/beginning/guide.txt](/beginning/guide.txt): the whole setup guide as one plain-text file.
 - [All entries, A to Z](/entries/) and the [topic index](/topics/), for a person browsing.
 
-These files are made from the entry files each time the site is built.
+The first three are made from the entry files each time the site is built. The one-file guide is made from the guide's pages by a separate step when the guide changes.
 
 ## If you are the person
 

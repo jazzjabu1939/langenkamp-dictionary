@@ -14,7 +14,7 @@ sitemap: false
 {%- assign glossary = entries | where: "kind", "glossary" -%}
 # The Langenkamp Dictionary: every entry
 
-> A working reference for the language of business, culture and agentic AI, by Matthew D. Langenkamp. This file lists all {{ entries.size }} entries by kind, each with its one-sentence summary. The short map of the site is {{ "/llms.txt" | absolute_url }}.
+> A working reference for the language of business, culture and agentic AI, by Matthew D. Langenkamp. This file lists all {{ entries.size }} entries by kind, each with its summary where the entry has one. The short map of the site is {{ "/llms.txt" | absolute_url }}.
 
 How to cite an entry, the licence, and what the three kinds mean: {{ "/for-assistants/" | absolute_url }}
 The same list as data, with the dates first published and last revised: {{ "/entries.json" | absolute_url }}

@@ -26,7 +26,7 @@ sitemap: false
 
 ## Entries
 
-- [Every entry, one line each]({{ "/llms-full.txt" | absolute_url }}): {{ essays.size }} essays, {{ references.size }} reference entries and {{ glossary.size }} glossary entries, each with its one-sentence summary.
-- [Every entry as data]({{ "/entries.json" | absolute_url }}): title, address, kind, summary, date first published and date last revised.
+- [Every entry, one line each]({{ "/llms-full.txt" | absolute_url }}): {{ essays.size }} essays, {{ references.size }} reference entries and {{ glossary.size }} glossary entries, each with its summary where the entry has one.
+- [Every entry as data]({{ "/entries.json" | absolute_url }}): title, address, kind, summary, date first published, and date last revised.
 - [All entries, A to Z]({{ "/entries/" | absolute_url }})
 - [Topic index]({{ "/topics/" | absolute_url }})
