@@ -24,6 +24,7 @@
   .setup-chooser .sc-private { background: #f5efea; border-radius: 4px; padding: 0.55rem 0.75rem; }
   .setup-chooser .sc-walked { font-size: 0.95rem; }
   .setup-chooser .sc-note { font-size: 0.9rem; color: #5a544e; margin: 0.8rem 0 0; }
+  .setup-chooser .sc-check-help { grid-column: 1 / -1; margin: -0.4rem 0 0 1.85rem; }
   .setup-chooser-table table { font-size: 0.9rem; }
   .setup-chooser-table td { vertical-align: top; }
   .setup-chooser-table td ol { margin: 0; padding-left: 1.2rem; }
@@ -52,9 +53,10 @@
       </select>
     </div>
     <div class="sc-check">
-      <input type="checkbox" id="sc-private" name="private" autocomplete="off">
-      <label for="sc-private">Some of my material must not leave my computer.</label>
+      <input type="checkbox" id="sc-private" name="private" autocomplete="off" aria-describedby="sc-private-help">
+      <label for="sc-private">I will give it records I am required to protect, such as student records (FERPA) or patient information (HIPAA).</label>
     </div>
+    <p class="sc-note sc-check-help" id="sc-private-help">Most people leave this unticked. A cloud model receives whatever you send it, and for your own coursework, your own writing and public material that is fine. Tick the box only if a law, your employer or an agreement limits where the material may go.</p>
   </div>
   <p class="sc-note" id="sc-hint">Not sure? On a Mac, <strong>Apple menu → About This Mac</strong> shows both the chip and the memory. If your memory falls between two choices, pick the lower one.</p>
   <div class="sc-result" id="sc-result" role="region" aria-live="polite" aria-atomic="true" aria-label="Recommended setup">
@@ -78,7 +80,7 @@
       <th scope="col">Memory</th>
       <th scope="col">Recommended setup, why, and what it costs</th>
       <th scope="col">Steps, in order</th>
-      <th scope="col">If some material must not leave your computer</th>
+      <th scope="col">If you handle records you are required to protect</th>
       <th scope="col">Have we walked it?</th>
     </tr>
   </thead>
@@ -153,7 +155,7 @@
     var html = "<h3>Recommended setup</h3>";
     html += '<p class="sc-setup">' + rec.setup + "</p>";
     if (rec.privateNote) {
-      html += '<p class="sc-private"><strong>Material that must not leave your computer:</strong> ' + rec.privateNote + (rec.privateLink ? " " + link(rec.privateLink) + "." : "") + "</p>";
+      html += '<p class="sc-private"><strong>Records you are required to protect:</strong> ' + rec.privateNote + (rec.privateLink ? " " + link(rec.privateLink) + "." : "") + "</p>";
     }
     html += "<p><strong>Why:</strong> " + rec.why + "</p>";
     html += "<p><strong>What it costs:</strong> " + rec.cost + "</p>";

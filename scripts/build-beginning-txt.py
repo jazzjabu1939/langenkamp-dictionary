@@ -80,7 +80,7 @@ def chooser_text() -> str:
         if r.get("also"):
             lines.append(f"  Also: [{r['also']['label']}]({r['also']['url']})")
         note = strip_tags(r.get("private_setup", "")) + " " + data["private_notes"][r["private"]]
-        lines.append(f"  If some material must not leave the computer: {note.strip()}")
+        lines.append(f"  If you handle records you are required to protect: {note.strip()}")
         if r.get("private_cost"):
             lines.append(f"  Cost in that case: {data['costs'][r['private_cost']]}")
         if r.get("private_steps"):

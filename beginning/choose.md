@@ -13,7 +13,7 @@ description: "Pick your computer and its memory to get a recommended setup, then
 
 ## Start with your computer
 
-Choose your computer and its memory. Tick the box if some of your material must stay on your computer. The card then gives a recommended setup, the reason, what it costs, the pages to follow in order, and whether we have walked that path ourselves.
+Choose your computer and its memory. Tick the box only if you will give the assistant records you are required to protect, such as student records or patient information. The card then gives a recommended setup, the reason, what it costs, the pages to follow in order, and whether we have walked that path ourselves.
 
 {% include setup-chooser.html %}
 
