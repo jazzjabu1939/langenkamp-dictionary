@@ -4,11 +4,11 @@ kind: essay
 title: "The Olang' Trap"
 permalink: /entries/olang-trap/
 date: 2026-05-12
-summary: "Marcus Olang's name for the injury of having formal Kenyan English mistaken for machine prose, extended here as a warning about detector bias and the limits of stylistic suspicion."
+summary: "The Dictionary's name for what Marcus Olang' described: formal Kenyan English mistaken for machine prose. A warning about detector bias and the limits of stylistic suspicion."
 draft: false
 published: true
 first_published: 2026-05-12
-last_revised: 2026-09-07
+last_revised: 2026-12-28
 ---
 
 # The Olang' Trap
