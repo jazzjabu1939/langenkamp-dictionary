@@ -43,7 +43,7 @@ Every entry carries one of three labels at the top of its page.
 
 [On Beginning](/entries/on-beginning/) and its step pages are a guide to setting up an AI assistant. The software they describe changes often, so the guide carries lines that begin "Last checked" with a date. On that date we read the source named in the line, or walked the steps ourselves on the computer named there. The date says nothing about any day after it. If a person's screen differs from the guide, the current official documentation comes first.
 
-The pages on installing and connecting a model say which steps we walked ourselves and which come from documentation. Look for those notes before you rely on a step.
+Many pages of the guide carry a note saying which steps we walked ourselves and which come from documentation. Some pages have no such note. Where a page has one, pass it on.
 
 ## Where things are
 
