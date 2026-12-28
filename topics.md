@@ -81,6 +81,8 @@ The pieces that make a running agent.
 - [MCP (Model Context Protocol)](entries/mcp.md) — a standard way for agents to reach tools, data, and external services.
 - [RAG (Retrieval-Augmented Generation)](entries/rag.md) — retrieval of relevant outside material into the model's working context.
 - [Agent Memory](entries/agent-memory.md) — persistent facts, decisions, unfinished work, and lessons carried across sessions.
+- [Memory Palace](entries/memory-palace.md) — an imagined building with a fixed place for each thing to be remembered, after Matteo Ricci; also our name for the memory system we keep for our agents.
+- [Data Freshness](entries/data-freshness.md) — how old a piece of information is at the moment a decision is made on it.
 - [Context Engineering](entries/context-engineering.md) — designing what a model is given to work with at each step: instructions, documents, examples, tools, memory, and earlier results.
 - [Context Management](entries/context-management.md) — the running work, during a task, of deciding what stays in the context window, what is summarised, what is stored outside it, and what is dropped.
 - [Gateway](entries/gateway.md) — the always-on coordinator process.
@@ -89,6 +91,9 @@ The pieces that make a running agent.
 - [Sub-agent](entries/sub-agent.md) — delegated AI sessions for parallel or focused work.
 - [Agent Orchestration](entries/agent-orchestration.md) — coordinating several agents, tools, and steps toward one larger task: dividing the work, ordering it, passing results along, and checking the whole.
 - [Swarm](entries/swarm.md) — many sub-agents set to work on one job at the same time; it can buy speed with tokens and does nothing for an unclear goal.
+- [AI-Native Architecture](entries/ai-native-architecture.md) — software built from the start around a model, with agents, a layer that hands out their work, and a loop that governs them; asserted to be better, not yet shown.
+- [Intelligent Workflow](entries/intelligent-workflow.md) — a sequence of work that software carries out itself, choosing each next step; ask what decides when a person is asked.
+- [Long-Horizon Agent](entries/long-horizon-agent.md) — an agent that works on one task for hours or days alone; 99 per cent a step gives about 37 per cent over a hundred steps.
 - [Agent Collective](entries/agent-collective.md) — a persistent group whose shared roles, memory, communication, and governance make the group a meaningful unit of action.
 - [Heartbeat](entries/heartbeat.md) — periodic, automated nudges that make agents proactive.
 - [Cron Job](entries/cron-job.md) — a task a computer is set to start automatically at fixed times; neither the schedule nor a successful start shows that it worked.
@@ -110,6 +115,7 @@ The pieces that make a running agent.
 - [The Experimental Party](entries/experimental-party.md) — the King Party Hat error: putting a local model atop the stack without orchestration.
 - [King Party Hat](entries/king-party-hat.md) — the named error behind *The Experimental Party*: mistaking local ownership for authority architecture.
 - [Trust Layer](entries/trust-layer.md) — governance, verification, observability, and human judgment between raw AI capability and trusted delegated action.
+- [AI Agent Identity and Certification](entries/ai-agent-identity-and-certification.md) — credentials of its own for each agent, with permissions cut to the task, and trust earned from a verified record of the job.
 - [Incremental Construction](entries/incremental-construction.md) — the workflow for steering MoE routing through verified-layer-at-a-time building.
 - [Root Node Problems](entries/root-node-problems.md) — failures that propagate from the agent's coordinator layer.
 - [Stepping on the Same Rake](entries/stepping-on-the-same-rake.md) — repeated small local-agent failures as early warning signals that the workflow needs repair before larger autonomy is trusted.
@@ -167,6 +173,7 @@ The August 2026 cluster on Chinese open-weight models, cybersecurity capability,
 - [Covert Channel](entries/covert-channel.md) — communication through shared state, timing, or another system resource not intended as a message path.
 - [Prompt Injection](entries/prompt-injection.md) — outsider text read by an AI system as instructions; the lethal trifecta of private data, untrusted content, and a way out.
 - [Sandbox](entries/sandbox.md) — a restricted environment in which a program runs with access only to the files, network connections, and system resources it has been given.
+- [Guardrails](entries/guardrails.md) — the checks on what goes into a model, what comes out, and what it may do; the word promises a barrier, and many guardrails are judgments that can be wrong.
 - [Pwned](entries/pwned.md) — security slang for a system, account, or dataset successfully compromised.
 - [Discovery-Patch Race](entries/discovery-patch-race.md) — the contest among vulnerability discovery, exploitation, patch creation, and deployment.
 - [Patch Gap](entries/patch-gap.md) — the lag between a fix becoming available and reaching exposed systems.
@@ -182,6 +189,8 @@ How models are built, sized, distributed, and used.
 - [Model](entries/model.md) — the trained AI system itself, running locally or in the cloud.
 - [Local Model](entries/local-model.md) — a model stored and run on your own computer.
 - [Cloud Model](entries/cloud-model.md) — a model run on a provider's servers and reached over the internet.
+- [Foundation Model](entries/foundation-model.md) — a large model trained on broad data and then adapted to many uses; named at Stanford in 2021.
+- [Training Cutoff](entries/training-cutoff.md) — the date after which a model's training data stops; the model can be confidently out of date.
 - [Fallback](entries/fallback.md) — a backup model used when the main one fails, and a quiet route by which data can leave.
 - [Claude](entries/claude.md) — Anthropic's family; named for Claude Shannon.
 - [Claude Opus](entries/claude-opus.md) — the most-capable tier.
@@ -204,6 +213,9 @@ How models are built, sized, distributed, and used.
 - [Sparse Routing](entries/sparse-routing.md) — the routing pattern underlying MoE.
 - [Sliding Window Attention](entries/sliding-window-attention.md) — the attention pattern used by Gemma; trade-off for speed.
 - [Fine-tuning](entries/fine-tuning.md) — when to retrain a model, and when not to.
+- [Continual Learning](entries/continual-learning.md) — a model that goes on learning after it is deployed; most agents today keep notes and the model stays the same.
+- [Catastrophic Forgetting](entries/catastrophic-forgetting.md) — the loss of an ability a network already had, caused by training it on something new.
+- [Neuro-Architected AI](entries/neuro-architected-ai.md) — a forecast of models wired on the pattern of the brain, with fast and slow modes of work; no working system named.
 
 ## AI tooling and infrastructure
 
@@ -211,6 +223,7 @@ The products built on top of the models.
 
 - [Grok Bot](entries/grok-bot.md) — SpaceXAI's persistent cloud-computer agents and a case in event-driven work, concentrated tool access, and approval architecture.
 - [Agentic Native Design](entries/agentic-native-design.md) — building sites, documents, and workflows so humans can use them naturally and agents can understand, search, cite, and act without scraping guesswork.
+- [Agent-Native Web](entries/agent-native-web.md) — a second interface to an online service, built for agents beside the one built for people.
 - [ChatGPT](entries/chatgpt.md) — OpenAI's consumer product; the market-defining AI experience.
 - [NotebookLM](entries/notebooklm.md) — Google's source-grounded research notebook and artifact-generation surface.
 - [Claude Desktop](entries/claude-desktop.md) — Anthropic's native desktop application.
@@ -224,6 +237,8 @@ The products built on top of the models.
 - [MCP (Model Context Protocol)](entries/mcp.md) — the open standard for connecting agents to tools.
 - [RAG (Retrieval-Augmented Generation)](entries/rag.md) — the dominant pattern for "AI that knows my stuff."
 - [Vector database](entries/vector-database.md) — the storage and retrieval infrastructure for embeddings.
+- [Medallion Architecture](entries/medallion-architecture.md) — data in three layers of refinement: bronze for the raw record, silver for cleaned and joined, gold for ready to use.
+- [Streamhouse](entries/streamhouse.md) — a data architecture in which each new event is captured, refined, and served continuously; defined by the companies that sell it.
 - [Jekyll](entries/jekyll.md) — the static-site generator that turns the Dictionary's Markdown files into langenkamp.io.
 - [JSON](entries/json.md) — the structured data format that APIs, tools, agents, and configuration files use to pass values around.
 - [Apply Patch](entries/apply-patch.md) — a structured, reviewable way to change selected parts of a file without rewriting the whole thing.
@@ -283,6 +298,7 @@ The practitioner's craft of using AI assistants without breaking your own learni
 - [English major](entries/english-major.md) — why the new bottleneck is specification, not syntax.
 - [Spec-driven Development](entries/spec-driven-development.md) — building software from a written specification of what it must do and how success will be judged.
 - [Kind Prompting](entries/kind-prompting.md) — speaking to an agent plainly, patiently, and without anger, for the sake of the person speaking; loving speech (愛語) applied to a new listener.
+- [AI Pairing](entries/ai-pairing.md) — a person and a model taking turns on the same project file, inside the tool the person already uses.
 - [Demonstration Prompt](entries/demonstration-prompt.md) — giving an agent a recording, picture, or example that shows the wanted result, usually with a few words about what to copy.
 - [Delusional Prompt](entries/delusional-prompt.md) — a request set far beyond what seems possible, meant to make the agent rethink the design; it needs a check the agent cannot alter, limits, and leave to report failure.
 - [Can't help you understand](entries/cant-help-you-understand.md) — the hard limit on what an AI can do for your comprehension.
@@ -362,6 +378,7 @@ The Dictionary's framework for reading the present and predicting near-future sh
 - [Grey Swans](entries/grey-swans.md) — the events that *should* be predictable but aren't to the dominant observers.
 - [Single-Arrow Fallacy](entries/single-arrow-fallacy.md) — the Robin Hood / Sherwood Forest metaphor for explanatory monoculture.
 - [Move 37](entries/move-37.md) — the AlphaGo move that named the *machine-discovered-something-new* moment.
+- [Autonomous Scientific Discovery](entries/autonomous-scientific-discovery.md) — agents carrying out the cycle of hypothesis, experiment, and analysis, so that the laboratory tests only the most promising candidates.
 - [Convergence (Cloud Theory)](entries/convergence.md) — the older note on convergent patterns.
 - [Cloud Theory](entries/cloud-theory.md) — the plain-language handle for convergence patterns seen from multiple directions.
 - [Oracle Bones](entries/oracle-bones.md) — the Dictionary's metaphor for forecasting practice.
