@@ -1,13 +1,32 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- comment -%}
+  The short map of the site for an assistant. Made by the site build; the counts
+  come from the files in entries/. The full list of entries is /llms-full.txt.
+{%- endcomment -%}
+{%- assign entries = site.pages | where_exp: "p", "p.permalink contains '/entries/'" | where_exp: "p", "p.permalink != '/entries/'" | where_exp: "p", "p.published != false" | where_exp: "p", "p.draft != true" -%}
+{%- assign essays = entries | where: "kind", "essay" -%}
+{%- assign references = entries | where: "kind", "reference" -%}
+{%- assign glossary = entries | where: "kind", "glossary" -%}
 # The Langenkamp Dictionary
 
-> A working reference for the language of business, culture and agentic AI, by Matthew D. Langenkamp. Entries live at https://langenkamp.io/entries/<slug>/.
+> A working reference for the language of business, culture and agentic AI, by Matthew D. Langenkamp. It has {{ entries.size }} entries, each on its own page at {{ "/entries/" | absolute_url }}<slug>/.
 
 ## Guides
 
-- [On Beginning, complete text](https://langenkamp.io/beginning/guide.txt): the full guide to setting up an AI assistant with OpenClaw and a cloud or local model, in one plain-text file.
-- [On Beginning](https://langenkamp.io/entries/on-beginning/): the same guide as web pages, starting from the hub.
+- [On Beginning, complete text]({{ "/beginning/guide.txt" | absolute_url }}): the full guide to setting up an AI assistant with OpenClaw and a cloud or local model, in one plain-text file.
+- [On Beginning]({{ "/entries/on-beginning/" | absolute_url }}): the same guide as web pages, starting from the hub.
 
-## Index
+## For assistants
 
-- [All entries](https://langenkamp.io/entries/)
-- [Topic index](https://langenkamp.io/topics/)
+- [For assistants]({{ "/for-assistants/" | absolute_url }}): how to cite an entry, the licence, what the three kinds of entry mean, and what a "last checked" date means.
+
+## Entries
+
+- [Every entry, one line each]({{ "/llms-full.txt" | absolute_url }}): {{ essays.size }} essays, {{ references.size }} reference entries and {{ glossary.size }} glossary entries, each with its one-sentence summary.
+- [Every entry as data]({{ "/entries.json" | absolute_url }}): title, address, kind, summary, date first published and date last revised.
+- [All entries, A to Z]({{ "/entries/" | absolute_url }})
+- [Topic index]({{ "/topics/" | absolute_url }})

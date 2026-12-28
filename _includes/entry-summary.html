@@ -1,0 +1,7 @@
+{%- comment -%}
+  An entry's summary as plain text: Markdown emphasis and links removed, one line.
+  Used wherever a summary is given to machines (the entry's page head, /entries.json,
+  /llms-full.txt), so that all three say the same thing.
+  Call with: include entry-summary.html summary=page.summary
+{%- endcomment -%}
+{{- include.summary | markdownify | strip_html | normalize_whitespace | strip | replace: "&amp;", "&" | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" -}}

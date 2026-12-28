@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
 
-{% seo %}
+{% if page.summary and page.permalink contains '/entries/' and page.permalink != '/entries/' %}{% include entry-head.html %}{% else %}{% seo %}{% endif %}
 
     {% if site.google_analytics %}
     <!-- Google Analytics -->
@@ -697,7 +697,8 @@
           <div class="footer-row">
             Licensed under <a href="{{ '/LICENSE' | relative_url }}">CC BY-NC 4.0</a> &middot;
             <a href="{{ site.github.repository_url }}">View source on GitHub</a> &middot;
-            <a href="{{ site.github.repository_url }}/issues">Suggest a term</a>
+            <a href="{{ site.github.repository_url }}/issues">Suggest a term</a> &middot;
+            <a href="{{ '/for-assistants/' | relative_url }}">For assistants</a>
           </div>
           <div class="footer-row">
             <em>A personal, non-commercial site. Views are my own and do not represent the University of Massachusetts Amherst.</em>

@@ -1,0 +1,41 @@
+---
+layout: null
+permalink: /llms-full.txt
+sitemap: false
+---
+{%- comment -%}
+  Every published entry, by kind, one line each with its summary. Made by the site
+  build from the files in entries/. The short map is /llms.txt.
+  Check with: python3 scripts/check-entries-index.py
+{%- endcomment -%}
+{%- assign entries = site.pages | where_exp: "p", "p.permalink contains '/entries/'" | where_exp: "p", "p.permalink != '/entries/'" | where_exp: "p", "p.published != false" | where_exp: "p", "p.draft != true" | sort_natural: "title" -%}
+{%- assign essays = entries | where: "kind", "essay" -%}
+{%- assign references = entries | where: "kind", "reference" -%}
+{%- assign glossary = entries | where: "kind", "glossary" -%}
+# The Langenkamp Dictionary: every entry
+
+> A working reference for the language of business, culture and agentic AI, by Matthew D. Langenkamp. This file lists all {{ entries.size }} entries by kind, each with its one-sentence summary. The short map of the site is {{ "/llms.txt" | absolute_url }}.
+
+How to cite an entry, the licence, and what the three kinds mean: {{ "/for-assistants/" | absolute_url }}
+The same list as data, with the dates first published and last revised: {{ "/entries.json" | absolute_url }}
+
+## Essays ({{ essays.size }})
+
+An essay argues a position or names a pattern. Cite it as the author's argument.
+{% for p in essays %}
+- [{% include plain-text.html text=p.title %}]({{ p.url | absolute_url }}){% if p.summary %}: {% include plain-text.html text=p.summary %}{% endif %}
+{%- endfor %}
+
+## Reference entries ({{ references.size }})
+
+A reference entry explains what a term means, why it exists and how it is used.
+{% for p in references %}
+- [{% include plain-text.html text=p.title %}]({{ p.url | absolute_url }}){% if p.summary %}: {% include plain-text.html text=p.summary %}{% endif %}
+{%- endfor %}
+
+## Glossary entries ({{ glossary.size }})
+
+A glossary entry is a compact definition.
+{% for p in glossary %}
+- [{% include plain-text.html text=p.title %}]({{ p.url | absolute_url }}){% if p.summary %}: {% include plain-text.html text=p.summary %}{% endif %}
+{%- endfor %}

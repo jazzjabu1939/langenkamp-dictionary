@@ -1,0 +1,29 @@
+---
+layout: null
+permalink: /entries.json
+sitemap: false
+---
+{%- comment -%}
+  Every published entry as data. Made by the site build from the files in entries/,
+  by the same rule the A to Z page uses, so there is nothing to keep up by hand.
+  Check with: python3 scripts/check-entries-index.py
+{%- endcomment -%}
+{%- assign entries = site.pages | where_exp: "p", "p.permalink contains '/entries/'" | where_exp: "p", "p.permalink != '/entries/'" | where_exp: "p", "p.published != false" | where_exp: "p", "p.draft != true" | sort_natural: "title" -%}
+{
+  "name": {{ site.title | jsonify }},
+  "url": {{ "/" | absolute_url | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "author": {{ site.author | jsonify }},
+  "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "how_to_cite": {{ "/for-assistants/" | absolute_url | jsonify }},
+  "note": "One record per published entry. kind is glossary (a compact definition), reference (a fuller explanation) or essay (an argued position). Dates are YYYY-MM-DD; null means the entry's file records no such date.",
+  "count": {{ entries.size }},
+  "entries": [
+{%- for p in entries -%}
+{%- assign fp = p.date | default: p.first_published -%}
+{%- capture name -%}{% include plain-text.html text=p.title %}{%- endcapture -%}
+{%- if p.summary -%}{%- capture s -%}{% include plain-text.html text=p.summary %}{%- endcapture -%}{%- endif %}
+    {"title": {{ name | strip | jsonify }}, "url": {{ p.url | absolute_url | jsonify }}, "kind": {{ p.kind | jsonify }}, "summary": {% if p.summary %}{{ s | strip | jsonify }}{% else %}null{% endif %}, "first_published": {% if fp %}{{ fp | date: "%Y-%m-%d" | jsonify }}{% else %}null{% endif %}, "last_revised": {% if p.last_revised %}{{ p.last_revised | date: "%Y-%m-%d" | jsonify }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+  ]
+}

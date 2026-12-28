@@ -1,0 +1,63 @@
+{%- comment -%}
+  Head tags for a Dictionary entry that has its own summary.
+
+  The layout uses this in place of the Jekyll SEO tag on those pages. The SEO tag
+  gives every entry the site's tagline as its description and has no place for a
+  revision date. This file writes the same tags in the same order, with three
+  differences:
+    1. the description is the entry's own summary;
+    2. last_revised, where the entry has it, is given as the modified date;
+    3. the structured data says what the page is: a defined term in the
+       Dictionary (kind: glossary) or an article (kind: reference, kind: essay),
+       with author, licence and the site as the containing work.
+  Dates are given as the day only (2026-10-03), because the entry files record a
+  day and no time. The first date is the file's date, or first_published where
+  there is no date.
+  Nothing here is shown on the page.
+{%- endcomment -%}
+{%- capture entry_summary -%}{% include plain-text.html text=page.summary %}{%- endcapture -%}
+{%- assign entry_summary = entry_summary | strip -%}
+{%- capture entry_name -%}{% include plain-text.html text=page.title %}{%- endcapture -%}
+{%- assign entry_name = entry_name | strip -%}
+{%- assign entry_title = entry_name | escape -%}
+{%- assign entry_url = page.url | absolute_url -%}
+{%- assign entry_site_url = "/" | absolute_url -%}
+{%- assign entry_published = page.date | default: page.first_published -%}
+{%- assign entry_licence = "https://creativecommons.org/licenses/by-nc/4.0/" -%}
+{%- if page.kind == "glossary" -%}{%- assign entry_genre = "Glossary entry" -%}
+{%- elsif page.kind == "essay" -%}{%- assign entry_genre = "Essay" -%}
+{%- else -%}{%- assign entry_genre = "Reference entry" -%}{%- endif -%}
+<!-- Begin entry head (_includes/entry-head.html, in place of the Jekyll SEO tag) -->
+<title>{{ entry_title }} | {{ site.title | escape_once }}</title>
+<meta name="generator" content="Jekyll v{{ jekyll.version }}" />
+<meta property="og:title" content="{{ entry_title }}" />
+<meta name="author" content="{{ site.author | escape_once }}" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="{{ entry_summary | escape }}" />
+<meta property="og:description" content="{{ entry_summary | escape }}" />
+<link rel="canonical" href="{{ entry_url }}" />
+<meta property="og:url" content="{{ entry_url }}" />
+<meta property="og:site_name" content="{{ site.title | escape_once }}" />
+<meta property="og:type" content="article" />
+{%- if entry_published %}
+<meta property="article:published_time" content="{{ entry_published | date: "%Y-%m-%d" }}" />
+{%- endif %}
+{%- if page.last_revised %}
+<meta property="article:modified_time" content="{{ page.last_revised | date: "%Y-%m-%d" }}" />
+{%- endif %}
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="{{ entry_title }}" />
+<script type="application/ld+json">
+{%- capture entry_work -%}
+"description":{{ entry_summary | jsonify }},"url":{{ entry_url | jsonify }},"author":{"@type":"Person","name":{{ site.author | jsonify }}},"license":{{ entry_licence | jsonify }},"genre":{{ entry_genre | jsonify }}
+{%- if entry_published -%},"datePublished":{{ entry_published | date: "%Y-%m-%d" | jsonify }}{%- endif -%}
+{%- if page.last_revised -%},"dateModified":{{ page.last_revised | date: "%Y-%m-%d" | jsonify }}{%- endif -%}
+,"isPartOf":{"@type":"WebSite","@id":{{ entry_site_url | append: "#website" | jsonify }},"name":{{ site.title | jsonify }},"url":{{ entry_site_url | jsonify }}}
+{%- endcapture -%}
+{%- if page.kind == "glossary" %}
+{"@context":"https://schema.org","@type":"DefinedTerm","@id":{{ entry_url | append: "#term" | jsonify }},"name":{{ entry_name | jsonify }},"description":{{ entry_summary | jsonify }},"url":{{ entry_url | jsonify }},"inDefinedTermSet":{"@type":"DefinedTermSet","@id":{{ entry_site_url | append: "#dictionary" | jsonify }},"name":{{ site.title | jsonify }},"url":{{ entry_site_url | jsonify }}},"mainEntityOfPage":{"@type":"WebPage","@id":{{ entry_url | jsonify }},"name":{{ entry_name | jsonify }},{{ entry_work }}}}
+{%- else %}
+{"@context":"https://schema.org","@type":"Article","headline":{{ entry_name | jsonify }},"name":{{ entry_name | jsonify }},"mainEntityOfPage":{"@type":"WebPage","@id":{{ entry_url | jsonify }}},{{ entry_work }}}
+{%- endif -%}
+</script>
+<!-- End entry head -->

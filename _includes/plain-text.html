@@ -1,0 +1,9 @@
+{%- comment -%}
+  A title or a summary as plain text on one line: Markdown emphasis and links
+  removed, quotation marks made typographic, as the Jekyll SEO tag does for a
+  page description. Used wherever an entry's title or summary is given to
+  machines (the entry's page head, /entries.json, /llms-full.txt), so that all
+  of them say the same thing.
+  Call with: include plain-text.html text=page.summary
+{%- endcomment -%}
+{{- include.text | markdownify | strip_html | normalize_whitespace | strip | replace: "&amp;", "&" | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" -}}
