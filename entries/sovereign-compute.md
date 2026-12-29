@@ -175,6 +175,7 @@ It is not yet the default, and it may never be the default for most consumers. B
 - [GenXClaw](/entries/genxclaw/) — the temperamental case for owning the machine; the home-sovereign-compute thread
 - [FERPA Compliance Posture](/entries/ferpa-compliance-posture/) — the legal case in academic work
 - [Opus Addict](/entries/opus-addict/) — the underlying tension that reliance on a frontier closed-tier model creates, and which Sovereign Compute is one attempted answer to
+- [Sally (the Sovereignty Experiment)](/entries/sally/) — a second agent on local models only, set up to learn what an assistant loses when its rented model is taken away
 - [Inverted Funnel](/entries/inverted-funnel/) and [Commercial Legibility](/entries/commercial-legibility/) — the demand-side counterparts to the supply-side bifurcation argued here
 - [Closed Source](/entries/closed-source/) and [Open Source](/entries/open-source/) — the model-licensing layer beneath the deployment-tier layer
 - [On Beginning](/entries/on-beginning/) — practical entry point for a reader who decides Sovereign Compute is for them
