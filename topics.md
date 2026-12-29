@@ -390,6 +390,7 @@ The Dictionary's framework for reading the present and predicting near-future sh
 Patterns from broader business and strategy thinking that show up in the AI era.
 
 - [Meta](entries/meta.md) — a common word adopted as a company name; who bears the cost.
+- [Coyotes Eat Apples](entries/coyotes-eat-apples.md) — a category name says how a thing is classed; only watching shows what it lives on.
 - [Commercial Legibility](entries/commercial-legibility.md) — MCP, A2A, and the affirmative case for protocols-of-agent-infrastructure.
 - [Implementation Layer War](entries/implementation-layer-war.md) — the struggle over who owns the workflow layer where model capability becomes institutional work.
 - [Inverted Funnel](entries/inverted-funnel.md) — the funnel-internalised-inside-the-agent argument.
