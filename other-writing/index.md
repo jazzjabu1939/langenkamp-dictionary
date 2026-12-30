@@ -89,6 +89,7 @@ The Dictionary is the main room. This is the side table: essays, weekly briefs, 
 ## Current AI in Higher Education issues
 
 <!-- NEWSLETTER_CURRENT_START -->
+- **[December 30, 2026](/newsletter/2026-12-30/)** · Vol. 40 - December in Review and Six Predictions for 2027
 - **[December 1, 2026](/newsletter/2026-12-01/)** · Vol. 39 - Business Schools Add AI Courses, “AI-Proof” Questions and a UC License
 - **[November 12, 2026](/newsletter/2026-11-12/)** · Vol. 38 - Oral Exams, Policy Drafts and an AI-Taught MBA
 - **[October 29, 2026](/newsletter/2026-10-29/)** · Vol. 37 - What Counts as a Student’s Own Work
@@ -96,7 +97,6 @@ The Dictionary is the main room. This is the side table: essays, weekly briefs, 
 - **[October 7, 2026](/newsletter/2026-10-07/)** · Vol. 35 - Assignments, AI Use, and University Policy
 - **[September 25, 2026](/newsletter/2026-09-25/)** · Vol. 34 - Judgment in the AI University
 - **[September 18, 2026](/newsletter/2026-09-18/)** · Vol. 33 - AI Permission and Evidence of Learning
-- **[September 7, 2026](/newsletter/2026-09-07/)** · Vol. 32 - The End of the Single AI Policy
 <!-- NEWSLETTER_CURRENT_END -->
 - **[Full AI in Higher Education archive](/newsletter/)**
 
