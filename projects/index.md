@@ -37,7 +37,7 @@ The Dictionary defines things. This page collects things we have built: working 
   <a class="writing-card" href="/capstone/graphic-simulations/">
     <span class="writing-kicker">Teaching Tool · Live</span>
     <strong>Capstone Graphic Simulations</strong>
-    <span>Three pixel-art models for Capstone teams: The Second Shift, Spreading the Overhead and Big Al Comes Calling. Plant economics, economies of scale and the debt spiral.</span>
+    <span>Four pixel-art models for Capstone teams: The Second Shift, Spreading the Overhead, Big Al Comes Calling and The Demand Whiteboard. Plant economics, economies of scale, the debt spiral and segment demand.</span>
   </a>
 
   <a class="writing-card" href="/tools/consciousness-calculator/">

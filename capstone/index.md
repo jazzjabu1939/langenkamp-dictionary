@@ -34,7 +34,7 @@ This is an independent teaching guide. For simulation rules and industry-specifi
 
 **[Open the Capstone Graphic Simulations](/capstone/graphic-simulations/)**
 
-Three pixel-art models you can run in your browser: **The Second Shift** (plant and production economics: price, second-shift labor, automation, inventory), **Spreading the Overhead** (economies of scale: sales, promotion and administration cost per unit as volume grows) and **Big Al Comes Calling** (inventory, debt, emergency loans and your ability to invest). Teaching models with labeled estimates; your Capstone decision screens remain the authority.
+Four pixel-art models you can run in your browser: **The Second Shift** (plant and production economics: price, second-shift labor, automation, inventory), **Spreading the Overhead** (economies of scale: sales, promotion and administration cost per unit as volume grows), **Big Al Comes Calling** (inventory, debt, emergency loans and your ability to invest) and **The Demand Whiteboard** (customer demand in one segment: how buyers divide their purchases among competing products). Teaching models with labeled estimates; your Capstone decision screens remain the authority.
 
 ## Two Ways to Compete
 
