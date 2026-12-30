@@ -89,6 +89,7 @@ The experiment asks a question about me as much as about her. If the model under
 - *[Local Model](/entries/local-model/)*
 - *[Fallback](/entries/fallback/)*
 - *[SOUL.md](/entries/soul-md/)*
+- *[Claudia (the Specialisation Experiment)](/entries/claudia/)*
 - *[Thea Fleet](/entries/thea-fleet/)*
 - *[We Can Be Friends!](/entries/we-can-be-friends/)*
 

@@ -265,6 +265,7 @@ The technical and economic case for running AI on hardware you own.
 - [Sovereign Compute Calculator](entries/sovereign-compute-calculator.md) — the practical companion tool.
 - [Sovereignty Impulse](entries/sovereignty-impulse.md) — the moment convenience gives way to owned, inspectable infrastructure.
 - [Sally (the Sovereignty Experiment)](entries/sally.md) — a second agent on local models only, and the history of an experiment that has not yet been run.
+- [Claudia (the Specialisation Experiment)](entries/claudia.md) — a second agent meant to take routine work at lower cost; the cost test was never run, and she proved useful as a second reader.
 - [The Nine Tripod Cauldrons / 九鼎](entries/nine-tripod-cauldrons.md) — durable artefacts that make sovereignty operational, paired with the warning that possession alone does not establish legitimate authority.
 - [RAM](entries/ram.md) — random-access memory as consumer spec, data-center bottleneck, and AI-era strategic constraint.
 - [M5 Max](entries/m5-max.md) — the operator's primary workstation.
